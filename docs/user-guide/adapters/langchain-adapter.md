@@ -36,6 +36,59 @@ Store API keys via the secrets manager:
 
 Keys are resolved from the caller's secret store at invocation time. A backend that requires a key but can't resolve one fails fast with an error naming the secret it expected — it does not silently continue.
 
+### Azure OpenAI
+
+Models deployed on **Azure OpenAI in Foundry Models** work through `langchain:openai` with configuration only. Three things differ from OpenAI:
+
+- **`url`** is your resource's v1 endpoint: `https://<resource>.openai.azure.com/openai/v1/`. Use the `/openai/v1/` path; the older `/openai/deployments/...` path needs an `api-version` query parameter that this client does not send.
+- **`model`** is the *deployment name* you chose in Azure, not the underlying model id. Naming each deployment after its model (for example `gpt-5.4-mini`) keeps agent configs readable.
+- **`apiKey`** is the resource key (Keys and Endpoint in the portal, or `az cognitiveservices account keys list`). Store it under its own name so it doesn't shadow a real OpenAI key, and point `apiKey` at it:
+
+```json
+{ "operation": "v/ops/secret/set", "input": { "name": "AZURE_OPENAI_API_KEY", "value": "<resource key>" } }
+```
+
+```json
+{
+  "operation": "v/ops/langchain/openai",
+  "input": {
+    "url": "https://<resource>.openai.azure.com/openai/v1/",
+    "model": "gpt-5.4-mini",
+    "apiKey": "s/AZURE_OPENAI_API_KEY",
+    "prompt": "What is the capital of France?"
+  }
+}
+```
+
+Tool calling and structured output (`responseFormat` with a schema) work as they do against OpenAI. An unknown deployment name fails with the provider's `DeploymentNotFound` (HTTP 404); a wrong key fails with HTTP 401.
+
+For agents, put the same three fields in the agent config — see [LLM Backends](../agents/llm-backends#azure-openai). To spare callers the endpoint and key name, publish an operation with them as defaults:
+
+```json
+{
+  "name": "Azure OpenAI Chat",
+  "description": "Chat with a model deployed on our Azure OpenAI resource.",
+  "operation": {
+    "adapter": "langchain:openai",
+    "secretKey": "AZURE_OPENAI_API_KEY",
+    "default": {
+      "url": "https://<resource>.openai.azure.com/openai/v1/",
+      "model": "gpt-5.4-mini"
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "prompt": { "type": "string" },
+        "messages": { "type": "array" },
+        "model": { "type": "string", "description": "Azure deployment name" }
+      }
+    }
+  }
+}
+```
+
+Callers of that operation send only `prompt` or `messages`; the key comes from their own `AZURE_OPENAI_API_KEY` secret.
+
 ## Usage
 
 ### Simple Prompt
