@@ -48,6 +48,21 @@ Any other OpenAI-compatible provider or local gateway is reachable through `v/op
 
 The named operations above are this pattern packaged, with the provider's own defaults and declared traits attached.
 
+### Azure OpenAI
+
+An agent on a model deployed in **Azure OpenAI in Foundry Models** uses the same pattern. Set `url` to the resource's v1 endpoint, `model` to the Azure *deployment name*, and `apiKey` to a secret reference holding the resource key:
+
+```json
+{
+  "llmOperation": "v/ops/langchain/openai",
+  "model": "gpt-5.4-mini",
+  "url": "https://<resource>.openai.azure.com/openai/v1/",
+  "apiKey": "s/AZURE_OPENAI_API_KEY"
+}
+```
+
+Store the key first with `v/ops/secret/set` under `AZURE_OPENAI_API_KEY`. Without `apiKey` the operation looks for `OPENAI_API_KEY`. See [LangChain Adapter: Azure OpenAI](../adapters/langchain-adapter#azure-openai) for direct calls and for publishing an operation with these defaults.
+
 ## Configuration
 
 Set the backend via `llmOperation` in agent config. The `model` is optional — omit it to use the backend default:
