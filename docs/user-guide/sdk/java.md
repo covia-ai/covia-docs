@@ -16,14 +16,14 @@ The Java SDK is published to [Maven Central](https://central.sonatype.com/artifa
 <dependency>
     <groupId>ai.covia</groupId>
     <artifactId>covia-core</artifactId>
-    <version>0.12.0</version>
+    <version>0.12.1</version>
 </dependency>
 ```
 
 ### Gradle
 
 ```groovy
-implementation 'ai.covia:covia-core:0.12.0'
+implementation 'ai.covia:covia-core:0.12.1'
 ```
 
 ### Development snapshots
