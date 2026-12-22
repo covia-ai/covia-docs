@@ -29,7 +29,7 @@ Right-click an agent for **Open**, **Agent info**, **Permissions…**, **Copy id
 
 ## Making an agent
 
-**Create here** opens the **New agent** dialog: **Name**, **Starting point**, **Model**, **Instructions**, and **What it may do**. The instructions open every turn, scheduled runs included, and you can change them later on the agent's **Agent** tab. The model uses the keys already stored in **Settings → Models**. **What it may do** says in a sentence what the starting point allows, for example "It can read your workspace and files, keep notes, and ask you things in the Inbox. It checks with you before it overwrites or deletes anything. The full list is on its page."
+**Create here** opens the **New agent** dialog: **Name**, **Starting point**, **Instructions**, **What it may do**, and **Model**. The instructions open every turn, scheduled runs included, and you can change them later on the agent's **Agent** tab. The model uses the keys already stored in **Settings → Models**. **What it may do** says in a sentence what the starting point allows, for example "It can read your workspace and files, keep notes, and ask you things in the Inbox. It checks with you before it overwrites or deletes anything. The full list is on its page."
 
 The agent's id is the name you typed, with any character a path cannot carry turned into `-`. The id never changes.
 
@@ -48,11 +48,13 @@ Every agent may also run operations (each still checks what it touches), read yo
 
 **Overwrites and deletes wait for you.** Every write and delete a template allows goes through Tau's change check: making something new goes straight through, and an overwrite or a delete waits for your **Approve** in the [Inbox](./inbox.md), scheduled runs included. The agent's own notes and the shared memory never ask, but a write under a path that only looks like them asks like any other overwrite. Sends through a connected platform's token, and calls to an MCP server's write tools once you have switched them on, are not checked this way.
 
+An overwrite or a delete in a place the card can name also offers **Always allow**: that agent may then make that kind of change in that file folder, drive, or top-level workspace item, and everything inside it, without asking. Replacing and deleting are allowed separately, and the agent's page undoes it (see [Agent info](#agent-info)).
+
 **Unrestricted (not recommended)** is a separate tick box: "Lets it do anything you can, without checking with you first." It is not offered for a private agent, and it is greyed out while anything is connected in **Settings → Connections**, with the reason in amber and an **Open Connections** button (see [Connect your tools](../guides/connect-your-tools.md#unrestricted-and-connections)). Permissions that would let an agent use your keys at any address are refused in the same way.
 
 ### What every agent you make shares
 
-Every agent Tau makes for you gets the same setup: the skill sources `w/skills`, `v/skills/tau`, and `v/skills/root` (in that order), a small set of starting tools (reading the venue, editing memory, reporting skill feedback, compacting its chat), your shared memory `w/memory`, its own private `n/memory`, and a context load that tells it who you are and the time. Each agent can take tasks, so a request, a schedule, or another agent can hand it work.
+Every agent Tau makes for you gets the same setup: the skill sources `w/skills` and `v/skills/tau-root` (in that order), a small set of starting tools (reading the venue, editing memory, reporting skill feedback, compacting its chat), your shared memory `w/memory`, its own private `n/memory`, and a context load that tells it who you are and the time. Each agent can take tasks, so a request, a schedule, or another agent can hand it work.
 
 What it knows about you in `w/memory` is shared with your other agents. Its `n/memory` is its own.
 
@@ -62,6 +64,7 @@ What it knows about you in `w/memory` is shared with your other agents. Its `n/m
 
 - **At the top:** its name, whether it is running (with **Stop**), its **Agent ID** as a short fingerprint with a copy button, **Permissions** (**Scoped** or **Unrestricted**) with **Change permissions**, and its **Model**.
 - **What it may do:** each permission in plain words, such as "Read your workspace", "Write to your file folders (asks you first before overwriting or deleting)", or, for a connection, "Use the key GITHUB_TOKEN without seeing it, only with api.github.com". For your main assistant it adds **Doesn't ask first** and **Needs an extra grant**. A private agent has a **Privacy** row.
+- **Always allowed:** each place where you answered **Always allow**, such as "Replace anything in the vault", with **Ask me first again**. It shows only once there is one.
 - **Unrestricted:** **Make it Unrestricted…** asks first and says that its deletes and overwrites will then not ask, scheduled runs included. While something is connected the row reads **Not available**, with the reason and **Open Connections**. An agent that is already Unrestricted offers **Use the scoped set…**.
 - **Details** (folded): the technical rows, including its id, Agent ID, owner, model, operation, system prompt (with **Edit instructions**), and what loads in every turn.
 
@@ -83,13 +86,13 @@ Your venue also runs a small team of system agents, owned by the venue itself ra
 
 | Agent | Role |
 |---|---|
-| **Odin**, the administrator | makes changes that need administrator rights (adding users, managing adapters, restarting Tau (including a relaunch), and compacting the store); the others answer to him |
-| **Thor**, the guardian | responds to reported threats, and can stop and restrict agents |
+| **Odin**, the administrator | makes changes that need administrator rights (adding users, managing adapters, restarting Tau (including a relaunch), and compacting the store), and makes and renews access tokens when asked; the others answer to him |
+| **Thor**, the guardian | responds to reported threats, can stop and restrict agents, revokes access tokens, and can leave you a security notice |
 | **Njord** | a specialist with a narrow role of his own, outside the scope of these pages |
 | **Eir**, the healer | repairs faults in Tau itself; Tau asks her when its own repair fails, and when agents need upgrading to Tau's current setup |
-| **Hermod**, the messenger | keeps the envoys that remote agents deal with (see [Remote agents](../guides/remote-agents.md)) |
+| **Hermod**, the messenger | keeps the envoys that remote agents deal with, and their tokens (see [Remote agents](../guides/remote-agents.md)) |
 
-Your agents reach them through narrow operations (`v/ops/tau/ask-odin`, `v/ops/tau/alert-thor`, `v/ops/tau/ask-eir`, `v/ops/tau/ask-hermod`). A system agent asks you for decisions through the Inbox, like any agent. Thor, Eir, and Hermod report the changes they make to Odin. What each may do is set by capabilities the venue checks; Odin can also relaunch Tau into another build and load modules, which runs native code outside those checks (see [The security model](./security-model.md#limits-worth-knowing)).
+Your agents reach them through narrow operations (`v/ops/tau/ask-odin`, `v/ops/tau/alert-thor`, `v/ops/tau/ask-eir`, `v/ops/tau/ask-hermod`), which only you, your agents, your tokens, and the venue itself can call. A system agent asks you for decisions through the Inbox, like any agent: adding a user, issuing a grant, and relaunching Tau from a different build each wait for your approval there. For access tokens, envoys, and answering requests, you choose what each may do without you (see [What agents may do](./permissions-and-tokens.md#what-agents-may-do)). Thor, Eir, and Hermod report the changes they make to Odin. What each may do is set by capabilities the venue checks; Odin can also relaunch Tau into another build and load modules, which runs native code outside those checks (see [The security model](./security-model.md#limits-worth-knowing)).
 
 ## Outside agents
 

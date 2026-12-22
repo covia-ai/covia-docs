@@ -17,6 +17,22 @@ The first time Tau by Covia opens, a short setup makes your identity and your en
 
 What stays local and what does not: your data is stored on this computer, and Tau sends no telemetry. When you use a hosted model, the context of each message goes to that model's provider. Platforms, MCP servers, and search providers you connect receive what your agent sends them.
 
+## Bring over an older install \{#bring-over-older-install}
+
+Tau used to be called Brightside, and kept its data in `~/.brightside` (`%USERPROFILE%\.brightside` on Windows). If that folder holds an install and Tau is not set up yet, Tau asks **Bring over your Brightside data?** before setup:
+
+- **Bring it over** copies the folder to `~/.tau`, checks that the copy is complete, and then renames the original to `~/.brightside-before-tau`. Your identity, chats, memory, skills, and saved keys carry on, and your passphrase and recovery phrase stay the same. Tau then says **Your data is here** and where the original is. Remove the original once Tau has run well for a while.
+- **Start fresh** goes on to setup with a new identity and leaves the old folder alone. Once that setup is finished, Tau does not offer again.
+- **Quit** changes nothing, and Tau asks again next time.
+
+Quit the old build completely first. A large store can take a few minutes to copy. If the copy can't be made, the old folder stays as it was, and Tau says why: see [Your data wasn't brought over](../help/troubleshooting.md#not-brought-over).
+
+Afterwards, check these:
+
+- Your assistant keeps its old Agent ID, `Brightside`. Leave `chat.agentId` in `config.json` as it is: changing it makes a new, empty assistant beside the old one.
+- Outside tools whose settings name the old folder need to point at `~/.tau`. Check each one in **Settings → Access**.
+- On Windows, if the old build started when you signed in, turn it off in Task Manager, under **Startup apps**.
+
 ## Set up
 
 Each screen has **Back** and a main button; **Enter** presses the main button. Nothing is saved until **Finish**.
@@ -43,7 +59,7 @@ Once the chat is up, Tau opens **Settings → Models** in front of it.
 1. Under **Model**, pick a **Provider** and a **Model**. The first model listed for each provider is its default.
 2. Paste the provider's key in **API key**. **Get a `<Provider>` key →** (or **Get an** …, before a vowel) opens the provider's page for making one. For a provider that needs no key, the field reads `No key needed for this provider`.
 3. Choose **Test**. Tau sends the model one short request with that key. The key is not saved by testing.
-4. Choose **Save**. The note reads `Saved. The new key applies from the next message.` If you pick a model and leave the page without saving, Tau asks **Use `<model>`?** with **Save** and **Discard**.
+4. Choose **Save**. The note reads `Saved. The new key applies from the next message.` After a test that works, **Save and start chatting** does the same and opens your chat. If you leave the page without saving, Tau asks **Use `<model>`?** (or **Save your `<Provider>` key?**, when you only typed a key) with **Save** and **Discard**.
 
 The key is stored encrypted in your venue's secret store, never in `config.json`.
 
@@ -75,7 +91,7 @@ If a reply takes a while, a small stop control appears on the "thinking" bubble 
 
 Stopping reverses nothing that already happened.
 
-Right-click a message, a conversation, or an agent to see what you can do with it. **Cmd+N** (Ctrl+N on Windows and Linux) starts a new chat; **Cmd+K** opens the command palette. Everything else is under **Settings** (the gear at the foot of the sidebar, or **Cmd+,**). Shortcuts: [Keyboard shortcuts](../reference/keyboard-shortcuts.md).
+Right-click a message, a conversation, or an agent to see what you can do with it. **Cmd+N** (Ctrl+N on Windows and Linux) starts a new chat; **Cmd+K** opens the command palette. **Search** in the top line opens the palette too. Everything else is under **Settings** (at the foot of the sidebar, or **Cmd+,**). Shortcuts: [Keyboard shortcuts](../reference/keyboard-shortcuts.md).
 
 ## Check it worked
 
@@ -89,7 +105,7 @@ Your agent can already read public web pages. To let it work with the tools you 
 
 - **Platforms**: paste a token for GitHub, Linear, Notion, Slack, and many more. Tau tests it at once and keeps it to that platform's address.
 - **MCP servers**: add a remote MCP server, or sign in to one in your browser, and choose which of its tools your agents may use.
-- **Web search**: add a Tavily or Exa key so your agent can search.
+- **Web search**, a group under **Platforms**: add a Tavily or Exa key so your agent can search.
 
 Start with read-only tokens. See [Connect your tools](../guides/connect-your-tools.md) for every step.
 
@@ -111,7 +127,7 @@ Choose **Forgot passphrase?** on the **Welcome back** window. In **Recover Tau**
 
 ### Lock
 
-**Lock** asks for the passphrase again. Choose **Settings → General → Account → Lock**, or press **Cmd+L** (Ctrl+L). Tau keeps running behind the **Welcome back** window: named tokens you made for outside tools keep working, and a kept login for local tools is removed until you open Tau with the passphrase again. Lock always asks, even with a stored passphrase.
+**Lock** asks for the passphrase again. Choose **Settings → General → Account → Lock**, or **Lock** in the menu under your name at the top right, or press **Cmd+L** (Ctrl+L). Tau keeps running behind the **Welcome back** window: named tokens you made for outside tools keep working, and a kept login for local tools is removed until you open Tau with the passphrase again. Lock always asks, even with a stored passphrase.
 
 To stop Tau completely, choose **Quit Tau** (**Cmd+Q**, Ctrl+Q). Closing the window also quits, unless you ticked **Keep running in the tray when I close the window** in **Settings → General → System tray**.
 

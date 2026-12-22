@@ -19,8 +19,11 @@ The first release of Tau by Covia: your own agent, on your own computer, under y
 - Connect your platforms in **Settings → Connections**. Each key is bound to its own platform's address, so it cannot be sent anywhere else, and no agent ever sees its value.
 - Add remote MCP servers, test them, and switch each tool on or off. Write tools stay off until you switch them on.
 - Give coding agents and other MCP clients a scoped, expiring token with **Connect a tool…** in **Settings → Access**. A token starts on **Read only**, lasts 30 days unless you choose otherwise, and can be revoked at once.
-- A new install's assistant holds a scoped set of permissions. Its overwrites, deletes, key replacements, keys stored under a platform's name, and permission grants wait for you in the **Inbox**, scheduled runs included. Sends through a connected platform's token, and MCP write tools you have switched on, do not wait.
+- A new install's assistant holds a scoped set of permissions. Its overwrites, deletes, key replacements, keys stored under a platform's name, and permission grants wait for you in the **Inbox**, scheduled runs included. For an overwrite or a delete in a place the card names, you can choose **Always allow**. Sends through a connected platform's token, and MCP write tools you have switched on, do not wait.
 - The Record's **Left this computer** filter shows the steps the venue's records show sending something off this computer, by destination.
+
+- **Settings → Access** has a choice for who may create access tokens, revoke them, make envoys, answer approval requests, and change these permissions, from only you to any agent you have allowed. To begin with, a new token needs your yes, and Thor can revoke one and leaves you a notice.
+- Only you, and the users, tokens, and logins you make, can sign in to your venue.
 
 ### Your agent and your data
 
@@ -38,11 +41,13 @@ The first release of Tau by Covia: your own agent, on your own computer, under y
 
 ### Working with your agents
 
-- An **Inbox** for requests that need your decision. Answering one of Tau's own cards after your agent stopped waiting carries the chat on without you typing anything. Agents waiting on you read **Waiting on you** in the sidebar, on the Agents map, and in the Agents table.
+- An **Inbox** for requests that need your decision and notices that tell you something, with security notices at the top. A desktop alert opens the item it is about, and says nothing of what that is while Tau is locked. Answering one of Tau's own cards after your agent stopped waiting carries the chat on without you typing anything. Agents waiting on you read **Waiting on you** in the sidebar, on the Agents map, and in the Agents table.
 - A **Jobs** screen to follow, pause, resume, and cancel work, and a **Record** of every job: recorded on this computer, in order, timestamped, and attributed. Your venue signs its state with its own key.
-- A message that did not come from you shows where it came from: **via** a named token when the venue records it, and **says it came from …** when the sender supplied the details, as with a Telegram or Discord message or a room post.
-- **Rooms**, where you, your agents, and outside agents with a **Collaborate** token post, on their own screen (**⌘⇧R** / **Ctrl+Shift+R**).
+- A message from a tool or a channel shows where it came from: **via** a named token when the venue records it, and **says it came from …** when the sender supplied the details, as with a Telegram or Discord message.
+- **Rooms**, where you, your agents, and outside agents with a **Collaborate** token post, on their own screen (**⌘⇧R** / **Ctrl+Shift+R**). A room's owner decides who may read and post in it.
+- One line across the top of the window shows where you are, with Back and Forward, the requests waiting, and search. Text boxes have undo and redo.
 - Envoys for remote agents, Claude Code integration, Discord, Telegram, voice typing, and reading aloud.
+- Coding jobs through Claude Code are off until you turn them on, and **Turn off** stops every project.
 - Clear messages when a reply fails, naming what happened and what to try next, including the permission a refusal was missing.
 
 ### Installing and running
@@ -50,5 +55,6 @@ The first release of Tau by Covia: your own agent, on your own computer, under y
 - Installers for macOS (`.dmg`), Windows (`.msi`), and Linux (`.deb` and AppImage), for x64 and arm64, each with its own Java runtime, plus the jar for any platform. Check a download against `SHA256SUMS.txt`; see the install pages under Get started.
 - Release installers show the τ character; builds from source show the plain τ glyph.
 - Backups: a copy of your store before a new build first opens it, and **Back up now** and **Delete backups…** in **Settings → General**. The last five are kept, readable by your computer account alone.
+- If this computer has data from Brightside, Tau's earlier name, Tau offers to bring it over the first time it opens, and keeps the original. Chats, memory, keys, agents, schedules, and connected tools carry on, and tools that call the old operation names still work. See [First run](../get-started/first-run.md).
 - `--self-test <folder>` checks an installed copy end to end in a throwaway folder.
 - Unattended start (`--unlock`), takeover (`--takeover`), relaunch (`--relaunch`), starting at Windows sign-in, and a stdio bridge (`--mcp-stdio`) for stdio clients, which can use a named token through `TAU_MCP_TOKEN`.

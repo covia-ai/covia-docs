@@ -39,15 +39,15 @@ Tau and the Covia runtime it embeds are under the Eclipse Public License 2.0. Th
 
 ### Can my agents approve their own requests? \{#approvals}
 
-You answer the requests in your Inbox; an agent raises a request and waits for your answer. Tau's own checks also wait there: for an agent on scoped permissions, an overwrite, a delete, replacing a stored key, or giving an agent permissions asks you first, and a private chat asks before it searches or opens a new site. Other tool calls do not stop for the Inbox: sends through a connected platform's token, and MCP tools once you switch them on, run without asking. Named tokens you give to outside tools carry only the access you choose. See [Inbox](../concepts/inbox.md) and [Permissions and tokens](../concepts/permissions-and-tokens.md).
+No. An agent raises a request and waits for the answer, and to begin with only you can give it. **Settings → Access** has a setting, **Answer approval requests**, that lets others answer some requests for you; even then, nobody can approve a request they made or had a hand in. Tau's own checks also wait in your Inbox: for an agent on scoped permissions, an overwrite, a delete, replacing a stored key, or giving an agent permissions asks you first (you can choose **Always allow** for an overwrite or a delete in a place the card names), and a private chat asks before it searches or opens a new site. Other tool calls do not stop for the Inbox: sends through a connected platform's token, and MCP tools once you switch them on, run without asking. Named tokens you give to outside tools carry only the access you choose. See [Inbox](../concepts/inbox.md) and [Permissions and tokens](../concepts/permissions-and-tokens.md).
 
 ### Can I undo something an agent did? \{#undo}
 
-No. Tau has no undo. Every job is recorded on this computer, in order, timestamped, and attributed, so you can see what was done and by whom ([Record and jobs](../concepts/record-and-jobs.md)). Stopping a reply stops further work and reverses nothing. Backups are copies of your store; restoring one is a manual file copy that brings back the whole store as it was ([Backups and recovery](../guides/backups-and-recovery.md)).
+No. Undo and redo work on what you type in Tau's text boxes, and nothing an agent has done is reversed by them. Every job is recorded on this computer, in order, timestamped, and attributed, so you can see what was done and by whom ([Record and jobs](../concepts/record-and-jobs.md)). Stopping a reply stops further work and reverses nothing. Backups are copies of your store; restoring one is a manual file copy that brings back the whole store as it was ([Backups and recovery](../guides/backups-and-recovery.md)).
 
 ### Does it speak A2A? \{#a2a}
 
-Not yet. Tau's venue does not turn on A2A, and A2A in Tau is not available yet. Other agents connect over MCP with a named token, or as a remote agent through an envoy. See [Other MCP clients](../guides/connect-other-mcp-clients.md) and [Remote agents](../guides/remote-agents.md).
+Yes, for agents that call yours. An outside A2A client can reach one of your agents at that agent's A2A address, with a named token: choose **A2A agent** in **Connect a tool…** (**Settings → Access**). Tau has no screen for adding an outside A2A agent yet; the `a2a` skill covers calling one, for an agent you allow to send to its address. Other agents can also connect over MCP, or as a remote agent through an envoy. See [A2A](../reference/mcp.md#a2a), [Other MCP clients](../guides/connect-other-mcp-clients.md), and [Remote agents](../guides/remote-agents.md).
 
 ### Can more than one person share one install? \{#multiple-users}
 

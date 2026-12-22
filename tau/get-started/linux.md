@@ -81,7 +81,7 @@ echo "exit code: $?"
 
 The self-test starts a throwaway Tau in that folder on a free port, so a Tau you already have running is left alone. It runs headless, uses the offline echo bot, and uses a fixed throwaway passphrase. Each check prints `PASS`, `FAIL`, or `SKIP` (with the reason) and is appended to `~/tau-check/self-test-report.txt`. The last line is `RESULT PASS` or `RESULT FAIL (<n> failed)`.
 
-Every run checks the Java in use and whether the build carries the character art (a build without it, such as one from source, reports `SKIP` on that line). The first run also checks that the venue answers on `127.0.0.1` and on no other address this computer has, that a website's browser request is refused while a page on this computer is allowed, that setup saves an identity, that one chat turn comes back, that a Read only named token lists tools over MCP and is refused once revoked, that a room post reads back, and that the venue closes. Run the same command again and the second run checks that the store reopens without a repair and the first run's chat is still there.
+Every run checks the Java in use and whether the character art that comes with the build can be read (that line reports `SKIP` when there is none beside the jar). The first run also checks that the venue answers on `127.0.0.1` and on no other address this computer has, that a website's browser request is refused while a page on this computer is allowed, that setup saves an identity, that one chat turn comes back, that a Read only named token lists tools over MCP and is refused once revoked, that a room post reads back, and that the venue closes. Run the same command again and the second run checks that the store reopens without a repair and the first run's chat is still there.
 
 | Exit code | Meaning |
 |---|---|
@@ -143,7 +143,7 @@ To run Tau with no tray icon at all, set `TAU_NO_TRAY=1`. Every flag is in the [
 
 ## Uninstall
 
-1. Quit Tau (**Ctrl+Q**, or **Quit Tau** in the tray menu).
+1. Quit Tau (**Ctrl+Q**, or **Exit** in the tray menu).
 2. For the deb: `sudo apt remove tau`. For the AppImage: delete the file.
 3. If you added the autostart entry above, delete it.
 

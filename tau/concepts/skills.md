@@ -17,21 +17,31 @@ An agent sees a skills index: one description line per skill. The description is
 - **Unloading** removes its tools and children, but instructions already in the conversation stay in its history.
 - **Pinned** skills load in every session and are rebuilt after compaction. Agents made from the Research, Software development, and Writing & editing templates pin `research`, `coding`, and `writing`.
 
-To see what an agent can discover, open the **Skills** screen (**⌘8** / **Ctrl+8**) and choose the agent. Each skill shows its **Name**, **Path**, the skillset or parent it is filed under, **What it is for** (its description), **Tools it grants**, and **What it reveals**. A skill marked shadowed has a skill of the same name earlier in the search order. To see what a session has loaded, open the chat's **Context** view, tabs **Skills** and **Loaded** (see [Chats and sessions](./chats-and-sessions.md#the-context-view)).
+To see what an agent can discover, open the **Skills** screen (**⌘8** / **Ctrl+8**) while that agent is the one you have open. Each skill shows its **Name**, **Path**, **Directory** (the skillset or parent it is filed under), **What it is for** (its description), **Tools it grants**, and **What it reveals**. A skill marked shadowed has a skill of the same name earlier in the search order. To see what a session has loaded, open the chat's **Context** view, tabs **Skills** and **Loaded** (see [Chats and sessions](./chats-and-sessions.md#the-context-view)).
 
 ## Where skills come from
 
-An agent searches three skillsets, in this order. The first one with a skill of a given name wins, so a skill of yours shadows a shipped skill of the same name.
+An agent on Tau's standard setup searches two skillsets, in this order. The first one with a skill of a given name wins, so a skill of yours shadows a shipped skill of the same name.
 
 | Source | Path | Written by |
 |---|---|---|
 | Your agent's own skills, including imported folders | `w/skills/<name>` | your agent, and Tau's importer |
-| Tau's shipped skills | `v/skills/tau/...` | the venue, at every start |
-| The venue's own library | `v/skills/root` | the venue |
+| Tau's shipped skills | `v/skills/tau-root` | the venue, at every start |
 
 ### Shipped skills
 
-Tau ships its skill library inside the app and installs it under `v/skills/tau/...` each time the venue starts (for example `v/skills/tau/files/vault` or `v/skills/tau/coding/self-improvement`). Its areas include: conversations; speech and voice typing; files and structured data; research, writing, planning, and coding (with Claude Code); automation and scheduling; asking you through the Inbox; diagnostics, including Tau's logs; administration and security; access tokens; remote agents and their envoys; and connected services. Only the venue writes `v/`, so you cannot edit a shipped skill in place; write one of your own with the same name to shadow it.
+Tau ships its skill library inside the app and installs it under `v/skills/tau/...` each time the venue starts (for example `v/skills/tau/files/vault` or `v/skills/tau/coding/self-improvement`). An agent's index starts with a few entry skills, and loading one reveals the skills in it. The main ones are:
+
+| Entry skill | What it leads to |
+|---|---|
+| `interactions` | talking with you, past chats, voice, asking for approval, delegating to agents, rooms, and remote agents |
+| `work` | writing, research, coding, planning, files, and automation |
+| `integrations` | connected services, websites with APIs, messaging bots, and MCP tool servers |
+| `covia-grid` | operations across venues, jobs, assets, and lattice data |
+| `system` | finding your way round Tau's window, diagnostics and logs, administration, writing skills, and self-improvement |
+| `security` | secrets, privacy, permissions, and access tokens |
+
+Some of the skills they reveal come from the venue's own library, such as `v/skills/root/agents`. Only the venue writes `v/`, so you cannot edit a shipped skill in place; write one of your own with the same name to shadow it.
 
 ### Skills your agent writes
 

@@ -40,6 +40,8 @@ In a chat that is not private, your agent reads pages and searches without askin
 - **A long or encoded address always asks**, even on a trusted or allowed site, because an address can carry data. The card names the reason, for example "its query is long".
 - **An allowed site asks again** once about 2,000 characters have gone to it in addresses from this chat.
 
+These questions cover web pages and searches. What your agent sends through a platform or MCP server you connected goes without a card.
+
 The question arrives as a card in your [Inbox](./inbox.md):
 
 | Card | Choices |
@@ -51,7 +53,7 @@ A card waits up to a day. When you answer, Tau tells the chat what you chose and
 
 Only **Block** blocks. A card that closes without an answer, because it expired or was withdrawn, records nothing, and the same request asks again with a new card.
 
-When nobody is there to ask, for example a scheduled task, the search or page is refused and a note arrives in your Inbox: **A search was not run** or **A page on `<site>` was not opened**, with **Got it**. A schedule that sends a message into an existing chat counts as a run with nobody there too. To let a scheduled task read a site, add it to your trusted sites.
+When nobody is there to ask, for example a scheduled task, the search or page is refused and a notice arrives in your Inbox, without an alert: **A search was not run** or **A page on `<site>` was not opened**, with **Open Web reading**. A schedule that sends a message into an existing chat counts as a run with nobody there too. To let a scheduled task read a site, add it to your trusted sites.
 
 Allowed sites last until the chat is closed or Tau restarts. **Sites allowed in chats** on the Web reading tab lists them; **Forget** makes that chat ask again.
 
@@ -60,7 +62,7 @@ Allowed sites last until the chat is closed or Tau restarts. **Sites allowed in 
 A private agent runs on a model on this computer and has no way off it. Make one from **New agent** with the starting point **Private (stays on this computer)**: "Runs on a model on this computer and cannot reach the internet, tool servers, Claude Code or your other agents."
 
 - It needs [Ollama](../guides/local-models.md) on this computer. The form links to **Get Ollama**, offers **Check again**, and asks which local model to use in **Model**.
-- It can read your workspace and files, keep its own notes, and ask you things in the Inbox. It checks with you before it overwrites or deletes a file.
+- It can read your workspace and files, keep its own notes, and ask you things and leave you notices in the Inbox. It checks with you before it overwrites or deletes a file, unless you chose **Always allow** there. A desktop alert about it says only which agent it is from.
 - Its chat shows **Stays on this computer** beside the model.
 - Its [Agent info](./agents.md#agent-info) page shows a **Privacy** row. If its permissions are widened or its model no longer runs on this computer, the row says **No longer private**.
 

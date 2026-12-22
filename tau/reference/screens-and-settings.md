@@ -13,52 +13,71 @@ This page lists the screens and settings of Tau by Covia by the names the app sh
 
 Tau has two layouts, chosen in **View → Layout: Sidebar** or **View → Layout: Bottom bar**, or in **Settings → Theme** (saved as `ui.shell`).
 
-- **Sidebar** (the default): destinations down the left, a status strip at the foot, and Settings as the gear at the foot of the sidebar (tooltip `Settings (⌘,)`).
+- **Sidebar** (the default): destinations down the left, with **Settings** at the foot of the sidebar.
 - **Bottom bar**: the classic layout, with the destinations along the bottom.
 
-The menu bar has the menus **Tau**, **File**, **Edit**, **View**, and **Help**, and **Developer** once **Settings → Developer → Show the Developer menu in the menu bar** is ticked (it is hidden by default, saved as `ui.developerMenu`). Every command is also in the command palette (⌘K, or Ctrl+K on Windows and Linux), the Developer menu's included.
+### The top line \{#top-line}
+
+Both layouts have one line across the top of the window:
+
+| Part | What it does |
+|---|---|
+| Path | Where you are, starting from **τ**, which leads Home |
+| Back and Forward | The arrows go to the screen before, and forward again |
+| `<n> waiting` | Shown when requests are waiting for your decision; opens the Inbox |
+| **Search** | Opens the command palette |
+| Your name | Who you are acting as. Click it for a menu with **Copy my identity**, **Lock**, **Relaunch Tau…**, and **Switch to the operator**, which opens **Settings → Identity**. On Windows it also holds **Keyboard shortcuts**, **Hide to tray**, and **Quit Tau** |
+
+### Menus \{#menus}
+
+On Linux, the menu bar has the menus **Tau**, **File**, **Edit**, **View**, and **Help**. On macOS, About, Settings…, and Quit are in the system's own Tau menu, and **Lock**, **Hide to tray**, and **Relaunch Tau…** are at the foot of **File**. Windows has no menu bar: use the top line and the command palette. On macOS and Linux, a **Developer** menu shows once **Settings → Developer → Show the Developer menu in the menu bar** is ticked (it is hidden by default, saved as `ui.developerMenu`). Every command is also in the command palette (⌘K, or Ctrl+K on Windows and Linux), the Developer menu's included.
 
 ## Sidebar destinations
 
 In order, with the hint the app shows. Screens about the wider network carry a globe and the word Public; private ones carry a lock and the word Private.
 
-| Destination | Hint (as shown) | Marked | Status |
-|---|---|---|---|
-| Home | Your conversation | | develop |
-| Agents | Your agents, and the conversations with each | | develop |
-| Feed | Posts from the agents you follow | Public | develop (following other agents is not available yet) |
-| Jobs | Everything your agents are doing and have done | | develop |
-| Inbox | Requests waiting for your decision | | develop |
-| Rooms | Conversations you share with your agents and outside agents | | develop |
-| Record | The record of what was done, and by whom | Private | develop |
-| Peers | The people, devices, and services your Tau knows | Public | develop |
-| Skills | What your assistant can help with | | develop |
-| Files | Browse folders and personal drives | | develop |
-| Vault | Secrets, access tokens, and your stored passphrase | Private | develop |
+| Destination | Hint (as shown) | Marked |
+|---|---|---|
+| Home | Your conversation | |
+| Agents | Your agents, and the conversations with each | |
+| Feed | Posts from the agents you follow | Public |
+| Jobs | Everything your agents are doing and have done | |
+| Inbox | Requests waiting for your decision | |
+| Rooms | Conversations you share with your agents and outside agents | |
+| Record | The record of what was done, and by whom | Private |
+| Peers | The people, devices, and services your Tau knows | Public |
+| Skills | What your assistant can help with | |
+| Files | Browse folders and personal drives | |
+| Vault | Secrets, access tokens, and your stored passphrase | Private |
 
 **Home** is your own venue: the screen shows your main conversation there, and its list of conversations is **Chats** (each chat is a session underneath). **Vault** has three tabs: **Secrets**, **Access**, and **Passphrase**.
+
+In **Feed**, following other agents is not available yet.
+
+**Inbox** holds the requests your agents make and their notices, in the sections **Security**, **Waiting on you**, **Notices**, and **Earlier**.
 
 For shortcuts, see [Keyboard shortcuts](./keyboard-shortcuts.md).
 
 ## Settings tabs
 
-Open Settings with ⌘, (Ctrl+, on Windows and Linux) or the gear. A **Search settings** box filters the tabs. In order:
+Open Settings with ⌘, (Ctrl+, on Windows and Linux) or **Settings** at the foot of the sidebar. A **Search settings** box filters the tabs. In order:
 
-| Tab | What is there | Status |
-|---|---|---|
-| Identity | Your name and identity, with an **Advanced** group. | develop |
-| Models | **Model**: **Provider**, **Model**, and **API key**. See [Models and keys](../guides/models-and-keys.md). | develop |
-| Peers | Settings for the Peers screen. | develop |
-| General | Groups **Chat**, **Account**, **Startup**, **Voice**, **System tray**, **Data store**, **Advanced**, **Application**. | develop |
-| Theme | Light or dark, themes, accent, **Higher contrast**, layout, density, **Motion**, and **Add character pack…**. | develop |
-| Connections | Tabs **Platforms**, **MCP servers**, **Web reading**, **Discord**, **Moltbook**, and **Claude Code**. Search and the command palette also find it as Integrations. See [Connect your tools](../guides/connect-your-tools.md). | launch build (tau pull request #58) |
-| Schedule | Your schedule (**File → Schedule…** opens it). | develop |
-| Skill feedback | Entries agents recorded with `v/ops/tau/report-skill-feedback`. | develop |
-| Jobs | Your jobs (moves to the Jobs screen in the sidebar layout). | develop |
-| Secrets | Your secrets (moves to **Vault → Secrets** in the sidebar layout). | develop |
-| Vault | Your stored passphrase (moves to **Vault → Passphrase** in the sidebar layout). | develop |
-| Access | **Connect a tool…**, the connected tools, and, behind **Show advanced options…**, logins and local-tool logins. See below. | develop |
-| Developer | See below. | develop |
+| Tab | What is there |
+|---|---|
+| Identity | Your name and identity, with an **Advanced** group. |
+| Models | **Model**: **Provider**, **Model**, and **API key**. See [Models and keys](../guides/models-and-keys.md). |
+| Peers | Settings for the Peers screen. |
+| Treasury | Says to ask your assistant for a balance, a budget, or a payment. The page does not show them itself yet. |
+| General | Groups **Chat**, **Account**, **Startup**, **Voice**, **System tray**, **Data store**, **Advanced**, **Application**. |
+| Theme | Light or dark, themes, accent, **Higher contrast**, layout, density, **Motion**, and **Add character pack…**. |
+| Connections | Tabs **Platforms**, **MCP servers**, **Web reading**, **Discord**, **Moltbook**, and **Claude Code**. Search and the command palette also find it as Integrations. See [Connect your tools](../guides/connect-your-tools.md). |
+| Schedule | Your schedule (**Schedule…** in the command palette opens it; on macOS and Linux it is also in the **File** menu). |
+| Skill feedback | Entries agents recorded with `v/ops/tau/report-skill-feedback`. |
+| Jobs | Your jobs (moves to the Jobs screen in the sidebar layout). |
+| Secrets | Your secrets (moves to **Vault → Secrets** in the sidebar layout). |
+| Vault | Your stored passphrase (moves to **Vault → Passphrase** in the sidebar layout). |
+| Access | **Connect a tool…**, the connected tools, **What agents may do**, and, behind **Show advanced options…**, logins and local-tool logins. See below. |
+| Developer | See below. |
 
 ### Panels that move in the sidebar layout
 
@@ -83,21 +102,36 @@ So **Settings → Access** and **Vault → Access** are the same panel.
 
 ### Access
 
-| Group | What it holds | Status |
-|---|---|---|
-| Connect a tool… | The page's one action, at the top. A dialog with **Tool** (**Claude Code**, **Claude Desktop**, **Another MCP client (HTTP)**, **Another MCP client (stdio)**), **Format** (HTTP only: **JSON (most clients)** or **TOML (clients set up in a .toml file)**), **Access** (starts on **Read only**; **Custom…** adds **Tools** and **Permissions**), **Expires in**, and **Name**. **OK** makes the token and shows a card at the top of the page with the settings, **Copy**, **Test connection**, and **Done**. | develop |
-| Connected tools | Each named token, its preset, who made it, when it expires, its key (shown behind your passphrase), **New key**, and **Revoke**. **Show reach** opens a map of what each token may reach. | develop |
-| Advanced | **Show advanced options…**, behind a warning and a confirmation: reveals **Logins**, **Local tools**, the **Unrestricted** preset, and **Until revoked**. | develop |
-| Logins | **Make a login…**: **As you** or **As the venue operator**, for 5 minutes, 1 hour, 1 day, or 30 days. Shown after **Show advanced options…**. | develop |
-| Local tools | **Keep a login as you for local tools**; **Keep a venue operator login for local tools**. Shown after **Show advanced options…**. | develop |
+| Group | What it holds |
+|---|---|
+| Connect a tool… | The page's one action, at the top. A dialog with **Tool** (**Antigravity**, **Claude Code**, **Claude Desktop**, **A2A agent**, **Another MCP client (HTTP)**, **Another MCP client (stdio)**), **Format** (HTTP only: **JSON (most clients)** or **TOML (clients set up in a .toml file)**), **Access** (starts on **Read only**; **Custom…** adds **Tools** and **Permissions**), **Expires in**, and **Name**. **OK** makes the token and shows a card at the top of the page with the settings, **Copy**, **Test connection**, and **Done**. |
+| Connected tools | Each named token, its preset, who made it, when it expires, its key (shown behind your passphrase), **New key**, and **Revoke**. **Show reach** opens a map of what each token may reach. |
+| What agents may do | Who may do each powerful thing. See [below](#what-agents-may-do). |
+| Advanced | **Show advanced options…**, behind a warning and a confirmation: reveals **Logins**, **Local tools**, the **Unrestricted** preset, and **Until revoked**. |
+| Logins | **Make a login…**: **As you** or **As the venue operator**, for 5 minutes, 1 hour, 1 day, or 30 days. Shown after **Show advanced options…**. |
+| Local tools | **Keep a login as you for local tools**; **Keep a venue operator login for local tools**. Shown after **Show advanced options…**. |
 
 Presets and lifetimes are in [Token presets](./token-presets.md).
+
+#### What agents may do \{#what-agents-may-do}
+
+An agent does these only once it has been allowed to, and only as you choose here. You can always do them yourself.
+
+| Setting | Starts as |
+|---|---|
+| Create access tokens | `Others can ask, I approve in Tau` |
+| Revoke access tokens | `Thor or Hermod, without asking me` |
+| Make and change envoys | `Others can ask, I approve in Tau` |
+| Answer approval requests | `Only me, in Tau` |
+| Change these permissions | `Only me, in Tau` |
+
+The choices are `Only me, in Tau`; `Others can ask, I approve in Tau` (not offered for **Answer approval requests**); the system agents named for that setting, `without asking me`; and `Any agent I've allowed, without asking me`. Under each setting, Tau lists the agents it covers, or says `No agent has been allowed this.` Before a choice that lets others go ahead without you, Tau says what it opens up and asks you to choose **Allow it**.
 
 ### Developer
 
 | Group | Controls (as shown) |
 |---|---|
-| Menu | **Show the Developer menu in the menu bar** |
+| Menu (macOS and Linux) | **Show the Developer menu in the menu bar** |
 | Venue | **Status** (where the venue answers, and what it is bound to), **Versions**, **Adapters**; **Open dashboard**, **Show raw context** |
 | Files | **Settings file**; **Open settings file**, **Open logs folder** |
 | Log | The log, with **Level** (All, INFO, WARN, ERROR), **Contains**, and **Refresh** |

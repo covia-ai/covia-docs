@@ -30,7 +30,7 @@ Exit code `1`, and the report ends `RESULT FAIL (<n> failed)`. Read `self-test-r
 | Step | What a failure means |
 |---|---|
 | `runtime` | Names the Java in use; an installed copy should use its bundled runtime |
-| `character` | A release installer's character art could not be read. A build without it, such as one from source, reports `SKIP` here, which is expected |
+| `character` | The build's character art could not be read. A jar with no `character` folder beside it reports `SKIP` here |
 | `venue` / `run` | The venue did not start; the detail and `logs/tau.log` in the folder give the cause |
 | `loopback` | The venue answered on an address other than `127.0.0.1`, or not at all |
 | `web-origins` | A website's browser request was allowed, or a page on this computer was refused |
@@ -39,7 +39,7 @@ Exit code `1`, and the report ends `RESULT FAIL (<n> failed)`. Read `self-test-r
 | `token` / `token-revoked` | A Read only token could not list tools over MCP, or still worked after being revoked |
 | `room` | A room post was not read back |
 | `close` | The venue or its store did not close cleanly at the end of the run |
-| `clean-close` / `history` | (second run) the store needed a repair, or the first run's chat was missing |
+| `clean-close` / `identity` / `history` | (second run) the store needed a repair, or the first run's identity or chat was missing |
 
 `SKIP` lines are checks that could not run on this computer (for example, `loopback` when the computer has no other address); they do not fail the run. If a check fails on a clean install, report it with the whole report attached.
 
@@ -62,6 +62,10 @@ From `--unlock`, exit code `0`. Something already answers on the port, so `--unl
 ### `Tau is not set up yet; run it without --unlock first.` \{#unlock-not-set-up}
 
 From `--unlock`, exit code `1`. The data folder has no identity yet. Open Tau normally once and [complete setup](../get-started/first-run.md).
+
+### `There is data from before the rename in <folder>: open Tau without --unlock to bring it over.` \{#unlock-older-data}
+
+From `--unlock`, which has nobody to ask. The folder holds an install from before Tau took its present name. `--unlock` then exits with code `1`, because Tau itself [is not set up yet](#unlock-not-set-up). Open Tau normally and choose whether to [bring it over](../get-started/first-run.md#bring-over-older-install).
 
 ### `No passphrase is remembered; unlock once with 'Store my passphrase in plaintext on this computer' ticked, or run without --unlock.` \{#unlock-no-passphrase}
 
@@ -94,11 +98,35 @@ In `tau.log`. Another process still holds the store without answering on the por
 Two processes cannot share the store, so Tau checks the port before showing a window.
 
 - **On a computer that is already set up**, Tau asks `Tau is already running on this computer.` and `Take over from it?`, with **Take Over** and **Cancel** and a checkbox **Always take over without asking**. **Take Over** asks the running copy to stop cleanly (using your identity's key, after you enter the passphrase) and waits until it has released the store. **Cancel** exits. The `--takeover` flag takes over without asking.
-- **During first setup**, a new install cannot take over (it does not hold the running copy's key), so Tau says `Tau seems to be running on this computer already (something answers on port <port>).` and exits. Quit the other Tau (tray icon, then **Quit**) and start again, or give this copy another `venue.port` in its `config.json` to run two.
+- **During first setup**, a new install cannot take over (it does not hold the running copy's key), so Tau says `Tau seems to be running on this computer already (something answers on port <port>).` and exits. Quit the other Tau (tray icon, then **Exit**) and start again, or give this copy another `venue.port` in its `config.json` to run two.
+
+If taking over is refused, the running copy is left alone and the message says why:
+
+- `Tau is already running on this computer and couldn't be taken over. Quit it (tray icon ▸ Quit) and try again.`: quit the running copy yourself. The item in the tray menu is **Exit**.
+- `The Tau already running keeps its data in a newer format (version <n>) than this build reads (version <n>), so it was left running. Start a build on a newer Covia instead.`: this build is older than the one running. Keep using the running one, or start a newer build. A variant names one part of the data and ends `Start a newer build instead.`
+
+### `Your data wasn't brought over` \{#not-brought-over}
+
+The copy of an older install's folder could not be made. The old folder is as it was, and the dialog gives the reason, with **Try again**, **Start fresh**, and **Quit**.
+
+| Reason | What to do |
+|---|---|
+| `The old build is still running. Quit it completely, from its tray icon, and try again.` | Quit the old build, then choose **Try again** |
+| `There isn't enough free disk space: the copy needs <size> and <size> is free.` | Free some space, then choose **Try again** |
+| `Something changed the old folder while it was being copied. Make sure the old build has quit.` | Quit the old build and anything else using the folder, then choose **Try again** |
+| `The old config.json can't be read, so Tau can't tell where its data is.` | Correct `config.json` in the old folder, then choose **Try again** |
+| `The old config.json keeps its data store outside the folder, at <path>. It has to be moved by hand.` | Quit, and move the store by hand. **Start fresh** leaves it where it is and makes a new identity |
+| `Another Tau is already bringing this data over, or is being set up. Let it finish, then try again.` | Wait for the other window to finish |
+| `Another Tau has just set up <folder>.` | Quit, and open Tau again |
+| `The copy didn't finish: <reason>` | Read the reason, then choose **Try again** |
+
+### `Another Tau has been set up here since this one started, so nothing was saved.` \{#set-up-elsewhere}
+
+During first setup. Another copy of Tau finished setup in the same data folder first. The message continues `Quit, and open Tau again.` It then opens with the passphrase of the copy that is set up.
 
 ### `The Tau already running on this computer has a different identity, so this one can't ask it to stop.` \{#different-identity}
 
-The running copy uses another data folder (another identity). Only a copy with the same identity can ask it to stop. Quit it from its tray icon and try again, or run this copy on another port.
+The running copy uses another data folder (another identity). Only a copy with the same identity can ask it to stop. The message continues `Quit it (tray icon ▸ Quit) and try again.` Quit it with **Exit** in its tray menu and try again, or run this copy on another port.
 
 ### `Something is listening on port <port> but it isn't answering as Tau.` \{#port-in-use}
 
@@ -125,6 +153,12 @@ Tools you connected point at the old port, so update their URLs (`http://127.0.0
 ### `This data store was written by a newer Tau. Nothing was changed` \{#newer-store}
 
 The store was upgraded by a newer build, and this build cannot read it. Nothing was changed. Start the newer Tau. An older build cannot undo an upgrade; to go back, restore the backup taken before the upgrade (see [Backups and recovery](../guides/backups-and-recovery.md)).
+
+### `Tau couldn't relaunch.` \{#couldnt-relaunch}
+
+From **Relaunch Tau…**, followed by the reason. The running Tau carries on. `Wait until Home is ready, then try again.` means Tau is still starting.
+
+**Relaunch Tau…** reopens the same version. When an agent or a tool asks Tau to relaunch from another build, the request waits in your Inbox, and nothing starts until it is approved.
 
 ## The data store
 
@@ -167,6 +201,10 @@ Tau's MCP endpoint (`http://127.0.0.1:8085/mcp` by default) needs a key on every
 
 Setup per client: [Claude Code](../guides/connect-claude-code.md), [Codex](../guides/connect-codex.md), [Cursor](../guides/connect-cursor.md), [Claude Desktop](../guides/connect-claude-desktop.md), [other MCP clients](../guides/connect-other-mcp-clients.md). Tokens: [Permissions and tokens](../concepts/permissions-and-tokens.md).
 
+### `User is not registered at this venue: <did>` \{#user-not-registered}
+
+Only you, and users you add, can sign in to your venue. The request was signed with a key that belongs to neither. Give the tool a named token instead: **Connect a tool…** in **Settings → Access**.
+
 ### Connect a tool: test results \{#connect-a-tool-results}
 
 **Test connection**, on the card that **Connect a tool…** shows, sends one `tools/list` request with the key.
@@ -197,9 +235,17 @@ The full message is `Tau MCP connection failed. Unlock Tau, enable 'Keep a login
 
 With `TAU_MCP_TOKEN` set in the client's `env`, the bridge sends that key and needs no kept login. A value containing a space or line break is ignored.
 
-### `A2A is not configured on this venue` \{#a2a-not-configured}
+### An agent or a tool may not do something \{#may-not}
 
-The answer to `POST /a2a` or `GET /.well-known/agent-card.json`. Tau does not turn on the A2A protocol: its venue has no `a2a` settings, and A2A in Tau is not available yet. Connect agents over MCP instead ([other MCP clients](../guides/connect-other-mcp-clients.md), [Remote agents](../guides/remote-agents.md)).
+Creating or revoking access tokens, managing envoys, answering your approval requests, and changing these permissions are each governed by a setting in **Settings → Access → What agents may do**. In every case below, nothing was changed.
+
+| Message | What to do |
+|---|---|
+| `<name> may not <action>: it has not been granted that.` | Do it yourself in Tau, or grant it to that agent |
+| `Nobody but the owner may <action>, and only in Tau itself: no agent, and no access token or login.` | Do it yourself in Tau, or change the setting the message names |
+| `The yes to <action> was not given in Tau, and the owner's settings count no other.` | Have the agent ask again, and approve it in your Inbox in Tau |
+
+All the settings: [What agents may do](../reference/screens-and-settings.md#what-agents-may-do).
 
 ## Models
 
@@ -328,7 +374,7 @@ Before copying, Tau removes anything shaped like a key, a token, a signed login,
 
 Removing the data folder deletes your identity, conversations, memory, skills, saved keys, and tokens. Without a backup and your recovery phrase, it cannot be reversed. Backups live inside the data folder (`~/.tau/backups`), so copy any you want to keep somewhere else first.
 
-1. Quit Tau (**Quit Tau** in **Settings → General**, the tray menu, or **Cmd+Q** / Ctrl+Q). Check no Tau is still running.
+1. Quit Tau (**Quit Tau** in **Settings → General**, **Exit** in the tray menu, or **Cmd+Q** / Ctrl+Q). Check no Tau is still running.
 2. If you turned on **Start Tau when I sign in to Windows**, turn it off first, or remove the `Tau` value under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` afterwards.
 3. Remove the folder:
 

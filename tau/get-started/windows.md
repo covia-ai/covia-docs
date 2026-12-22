@@ -68,7 +68,7 @@ Get-Content "$env:USERPROFILE\tau-check\self-test-report.txt"
 
 Use a folder that is empty or does not exist yet. The self-test starts a throwaway Tau in that folder on a free port, so a Tau you already have running is left alone. It uses the offline echo bot and a fixed throwaway passphrase. Each check is written to `self-test-report.txt` as `PASS`, `FAIL`, or `SKIP` (with the reason), and the last line is `RESULT PASS` or `RESULT FAIL (<n> failed)`.
 
-Every run checks the Java in use and whether the build carries the character art (a build without it, such as one from source, reports `SKIP` on that line). The first run also checks that the venue answers on `127.0.0.1` and on no other address this PC has, that a website's browser request is refused while a page on this computer is allowed, that setup saves an identity, that one chat turn comes back, that a Read only named token lists tools over MCP and is refused once revoked, that a room post reads back, and that the venue closes. Run the same command again and the second run checks that the store reopens without a repair and the first run's chat is still there.
+Every run checks the Java in use and whether the character art that comes with the build can be read (that line reports `SKIP` when there is none beside the jar). The first run also checks that the venue answers on `127.0.0.1` and on no other address this PC has, that a website's browser request is refused while a page on this computer is allowed, that setup saves an identity, that one chat turn comes back, that a Read only named token lists tools over MCP and is refused once revoked, that a room post reads back, and that the venue closes. Run the same command again and the second run checks that the store reopens without a repair and the first run's chat is still there.
 
 | Exit code | Meaning |
 |---|---|
@@ -127,7 +127,7 @@ Every flag is in the [CLI reference](../reference/cli.md).
 ## Uninstall
 
 1. If you turned on **Start Tau when I sign in to Windows**, turn it off first, so the sign-in entry is removed.
-2. Quit Tau (**Ctrl+Q**, or **Quit Tau** in the tray menu).
+2. Quit Tau (**Ctrl+Q**, or **Exit** in the tray menu).
 3. Open **Settings → Apps → Installed apps**, find **Tau**, and choose **Uninstall**. Or, from an elevated PowerShell: `msiexec /x tau-<version>-windows-x64.msi /qn`.
 
 Your data folder `%USERPROFILE%\.tau` stays. To remove your data as well, quit Tau and delete the folder yourself. Without a backup and your recovery phrase this cannot be reversed.

@@ -33,7 +33,7 @@ The tools and permissions behind each preset are in [Token presets](../reference
 ## Connect a tool (in the app)
 
 1. Open **Vault → Access** (or **Settings → Access**, which opens the same page) and choose **Connect a tool…**.
-2. Set **Tool** to **Another MCP client (HTTP)** or **Another MCP client (stdio)**. For HTTP, set **Format** to **JSON (most clients)** or **TOML (clients set up in a .toml file)**.
+2. Set **Tool** to **Another MCP client (HTTP)** or **Another MCP client (stdio)**. For HTTP, set **Format** to **JSON (most clients)** or **TOML (clients set up in a .toml file)**. The list also has **Antigravity** and **A2A agent**, described [below](#antigravity-and-a2a-agents).
 3. Set **Access** (it starts on **Read only**) and **Expires in** (1 day, 7 days, 30 days, or 90 days; 30 days by default).
 4. Check **Name**. Tau fills in `mcp-client` for HTTP and `mcp-stdio` for stdio (with `-2`, `-3` added if taken). Use lower-case letters, digits, and hyphens, up to 64; the client's turns show under this name.
 5. Choose **OK**. Tau makes the token and shows a card at the top of the page with the settings and where they go: "Add this to the client's MCP settings" (JSON and stdio) or "Add this to the client's TOML settings file, then restart it" (TOML).
@@ -74,7 +74,7 @@ If your client asks for the pieces separately, they are:
 | URL | `http://127.0.0.1:8085/mcp` |
 | Header | `Authorization: Bearer <key>` |
 
-A named token is accepted at `/mcp` only, not at Tau's other HTTP routes.
+A named token is accepted at `/mcp` and at Tau's A2A endpoints, not at its other HTTP routes.
 
 ### stdio shape
 
@@ -91,6 +91,22 @@ A named token is accepted at `/mcp` only, not at Tau's other HTTP routes.
 ```
 
 **Connect a tool…** writes the Java and jar of the copy of Tau you are running. The paths per OS for an installed copy are in [Connect Claude Desktop](./connect-claude-desktop.md). From source, use Java 25 or later and your built `target/tau.jar`. If Tau is not running, the bridge can start it only when a passphrase is remembered and **Keep a login as you for local tools** (under **Show advanced options…**) is ticked, so open Tau first.
+
+### Antigravity and A2A agents
+
+With **Tool** set to **Antigravity**, the token is named `antigravity` and the card shows the JSON HTTP shape above: "Add this to ~/.gemini/config/mcp_config.json, then refresh under Plugins → Installed → MCP Servers".
+
+With **Tool** set to **A2A agent**, the token is named `a2a-agent` and the card shows the settings for an A2A v1.0 client. They point at your assistant's own A2A endpoint:
+
+```json
+{
+  "url": "http://127.0.0.1:8085/a2a/<your DID>/g/<Agent ID>",
+  "agentCard": "http://127.0.0.1:8085/a2a/<your DID>/g/<Agent ID>/.well-known/agent-card.json",
+  "headers": { "Authorization": "Bearer <key>" }
+}
+```
+
+The token works there only for agents its permissions cover. **Read only** covers none. **Test connection** checks the key at the MCP endpoint.
 
 ## Check it worked
 
@@ -123,14 +139,14 @@ To call a tool the same way, send `"method":"tools/call"` with `"params":{"name"
 
 ## Change the key, or revoke the token
 
-Under **Connected tools** on the Access page, **New key** replaces the key (the old one stops at once), **Revoke** stops the token at once, and the eye button shows the key again after asking for your passphrase.
+Under **Connected tools** on the Access page, **New key** replaces the key (the old one stops at once), **Revoke** stops the token at once, and the eye button shows the key again after asking for your passphrase. A token listed as made by one of your agents has no **New key**.
 
 ## If it goes wrong
 
 | What you see | What to do |
 |---|---|
 | HTTP 401 from `/mcp` | Make a new key, and check the header reads exactly `Authorization: Bearer <key>`. |
-| A refusal from `/api/v1/...` with a named token | Expected: a named token works at `/mcp` only. Use the MCP endpoint, or see [HTTP API](../reference/http-api.md). |
+| A refusal from `/api/v1/...` with a named token | Expected: a named token works at the MCP and A2A endpoints only. Use the MCP endpoint, or see [HTTP API](../reference/http-api.md). |
 | A browser page cannot call the endpoint | Tau allows browser pages only from this computer by default; see `venue.corsOrigins` in [config.json](../reference/config-json.md). |
 | A tool call is refused | The token's preset does not include that operation or permission. |
 

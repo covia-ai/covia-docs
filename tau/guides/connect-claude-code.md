@@ -136,7 +136,14 @@ Every named token is listed under **Connected tools** on the Access page, with i
 
 To remove the server from Claude Code, run `claude mcp remove tau --scope local` in the same project. (This is Claude Code's own command; check `claude mcp --help` if it differs.)
 
-Your assistant can list and revoke your named tokens when you ask. Making tokens stays with you in Settings.
+A token listed as made by one of your agents has no **New key**: the agent that made it renews it. You can still revoke it here.
+
+You can also ask in chat. Your assistant can list your named tokens, and passes the rest on:
+
+- **To make or renew one**, it asks Odin. Tau asks you to approve before anything is made. The key never appears in the chat: it is on the Access page, behind your passphrase.
+- **To revoke one**, it asks Thor, who can do it without asking you first. A notice in your [Inbox](../concepts/inbox.md) says which token was revoked, by whom, and why.
+
+Those are the starting choices. Change them on the Access page under **What agents may do**, with **Create access tokens** and **Revoke access tokens**.
 
 ## If it goes wrong
 

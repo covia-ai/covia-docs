@@ -64,9 +64,9 @@ This is the file Tau writes when none exists, quoted exactly from the code (`App
 	// anonymous access disabled, users auto-created, MCP endpoint enabled,
 	// plus confined files and code (writable) and logs (read-only) roots.
 	// Claude Code projects go under "adapters": {"claudecode": {"projects":
-	// {...}}} here; Tau's own source is one by default (docs/CONFIGURATION.md).
+	// {...}}} here; Tau's own source is one by default (docs/INTEGRATIONS.md).
 	// Voice typing transcribes on this computer; "adapters": {"speech": {...}}
-	// can choose another engine or model (docs/CONFIGURATION.md).
+	// can choose another engine or model (docs/VOICE.md).
 	"venue": {
 		"name": "Tau",
 		"port": 8085
@@ -94,7 +94,7 @@ This is the file Tau writes when none exists, quoted exactly from the code (`App
 }
 ```
 
-The `docs/CONFIGURATION.md` it mentions is in the Tau source repository.
+The `docs/` files it mentions are in the Tau source repository. Where its comment says "users auto-created", the default in force is `venue.users.autoCreate: false`, described [below](#default-venue-settings).
 
 ## Top-level keys
 
@@ -131,13 +131,14 @@ The key spellings marked "Covia constant" are the values of Covia's `Config` and
 | `venue.port` | integer | `8085` | The HTTP port for the REST API, the MCP endpoint, and the dashboard. The `--mcp-stdio` bridge reads only this key. | Covia constant |
 | `venue.bindAddress` | string | `"127.0.0.1"` | The address the venue listens on. Loopback only, so other computers cannot reach it. The venue also opens IPv6 loopback, `::1`. | Covia constant |
 | `venue.store` | string | `<data folder>/venue.etch` | The encrypted store. | Covia constant |
-| `venue.users.autoCreate` | boolean | `true` | Users are created on first sign-in. | Covia constant |
+| `venue.users.autoCreate` | boolean | `false` | Only you and the users you add can sign in. `true` creates a user on first sign-in, for local testing; Tau ignores it, with a warning in the log, when `venue.bindAddress` reaches beyond this computer. | Covia constant |
 | `venue.auth.public.enabled` | boolean | `false` | Anonymous access is off: HTTP and MCP requests need a key. | Covia constant |
 | `venue.corsOrigins` | string | `"loopback"` | Browser pages may call the venue only from this computer. See the note below. | Covia constant |
 | `venue.maxToolIterations` | integer | `1000` | How many tool calls one turn may make before it is cut off (Covia's own default is 30). | Covia constant |
 | `venue.logging` | object | `{"audit": true, "access": true}` | Writes `audit.log` (sign-ins, refusals, token issue, secret writes) and `access.log` (one line per HTTP request) under `logs/`. | Covia constant |
 | `venue.file.roots` | object | `files` at `<data folder>/files`, `code` at `<data folder>/code`, `logs` at `<data folder>/logs` with `"readOnly": true` | Folders on this computer the venue's file tools may reach. `file-roots.json` is laid over this (see below). | Covia constant |
 | `venue.mcp` | object | `{}` | Present, so the MCP endpoint at `/mcp` is on. | Covia constant |
+| `venue.a2a` | object | `{}` | Present, so the A2A endpoints are on. Its `defaultChatOp`, which would answer messages sent to the venue itself, is unset. See [mcp](./mcp.md#a2a). | from Tau's code |
 | `venue.adapters.speech` | object | `{"engine": "local", "local": {"fetchNatives": true}}` | Voice typing transcribes on this computer. | Covia constant (`adapters`) |
 | `venue.adapters.token.keepRawTokens` | boolean | `true` | The venue keeps each named token's key sealed, so Settings can show it again. | Covia constant (`adapters`); `keepRawTokens` from Tau's code |
 | `venue.adapters.claudecode.projects` | object | Tau adds a project `tau` at `<data folder>/code/tau` | Folders Claude Code may work in when your assistant hands it a task. A `tau` project of your own replaces the default. | Covia constant (`adapters`) |
@@ -180,7 +181,6 @@ See [Connect your tools](../guides/connect-your-tools.md#web-reading) for the ta
 | Key | Default when unset | Effect |
 |---|---|---|
 | `venue.adapters.langchain.ollamaUrl` | the `OLLAMA_BASE_URL` environment variable, then `http://localhost:11434` | Where Covia looks for Ollama. An operation's own `url` input wins over all three. |
-| `venue.a2a` | absent | Tau does not configure A2A. Without this block the venue answers A2A requests with `A2A is not configured on this venue`. See [mcp](./mcp.md#a2a). |
 
 ### Examples
 
@@ -224,7 +224,7 @@ Point Covia at an Ollama server on another port:
 
 | Key | Type | Default | Effect |
 |---|---|---|---|
-| `chat.agentId` | string | `"Tau"` | The id of the agent the chat window talks to. It is created on first use at `<your DID>/g/<agentId>`. Set it before starting if an existing assistant has another id. |
+| `chat.agentId` | string | `"Tau"` | The id of the agent the chat window talks to. It is created on first use at `<your DID>/g/<agentId>`. Set it before starting if an existing assistant has another id. An assistant brought over from an older install keeps its id, `Brightside`, without this key. |
 | `chat.operation` | string | `"v/ops/llmagent/chat"` | The agent's transition operation. |
 | `chat.llmOperation` | string | `"v/models/anthropic/claude-sonnet-5-5"` | The model operation used for replies. A model chosen in **Settings → Models** is kept in the store and wins over this key. `"v/test/ops/llm"` is the offline echo bot. |
 | `chat.systemPrompt` | string | unset | Replaces Tau's default persona. Leave it out to keep the default, a private assistant on your own computer that treats anyone but you as an outside party and asks you, through the Inbox when you are away, before sharing your private material or doing anything irreversible, outward-facing, or costly. |
@@ -233,30 +233,30 @@ These settings are applied again at every start.
 
 ## prefs.properties
 
-Choices made in the app are saved in `prefs.properties` in the data folder. You do not need to edit it; delete a line to return to the default.
+Choices made in the app are saved in `prefs.properties` in the data folder. You do not need to edit it; delete a line to return to the default. The commands named below are in Search (⌘K or Ctrl+K), and in the **View** menu on macOS and Linux.
 
-| Key | Values | Set from | Status |
-|---|---|---|---|
-| `ui.mode` | `dark`, `light`, `system` | **Settings → Theme**, **View → Theme** | develop |
-| `ui.theme.dark` | a theme id | **Settings → Theme** | develop |
-| `ui.theme.light` | a theme id | **Settings → Theme** | develop |
-| `ui.accent` | `#RRGGBB` | **Settings → Theme** | develop |
-| `ui.higherContrast` | `true`, `false` | **Settings → Theme → Higher contrast** | develop |
-| `ui.shell` | `rail` (sidebar, the default), `classic` (bottom bar) | **View → Layout: Sidebar / Layout: Bottom bar** | develop |
-| `ui.rail.collapsed` | `true`, `false` | **View → Sidebar: collapse or expand** | develop |
-| `ui.density` | `comfortable`, `compact` | **View → Density** | develop |
-| `ui.window.bounds` | `x,y,width,height` | the window | develop |
-| `ui.window.maximised` | `true`, `false` | the window | develop |
-| `ui.peers.examples` | `on`, `off` | **Peers → Show examples** | develop |
-| `ui.developerMenu` | `shown`, or absent (hidden) | **Settings → Developer → Show the Developer menu in the menu bar** | develop |
-| `ui.homeSteps` | `shown`, or absent (hidden) | **View → Steps from Home: show or hide** | develop |
-| `ui.reveal.<name>` | which folding panels, such as the Jobs timeline, were left open | the panel | develop |
-| `ui.motion` | `full`, `reduced`, `off`, `system` | **Settings → Theme → Motion** | develop |
-| `startup.takeOver` | `true`, `false` | **Settings → General → Startup**, or **Always take over without asking** | develop |
-| `startup.unlock` | `true`, `false` | **Settings → General → Startup** | develop |
-| `startup.atSignIn` | `true`, `false` | **Settings → General → Startup** (Windows only) | develop |
-| `tray.keepOpen` | `true`, `false` | **Settings → General → System tray → Keep running in the tray when I close the window** | develop |
-| `toolToken.keep` | `true`, `false` | A copy of **Settings → Access → Keep a login as you for local tools**, which the store holds. Tau writes it at each start and each change so the `--mcp-stdio` bridge can read it before the store is open and start Tau when it is not running. | develop |
+| Key | Values | Set from |
+|---|---|---|
+| `ui.mode` | `dark`, `light`, `system` | **Settings → Theme** |
+| `ui.theme.dark` | a theme id | **Settings → Theme** |
+| `ui.theme.light` | a theme id | **Settings → Theme** |
+| `ui.accent` | `#RRGGBB` | **Settings → Theme** |
+| `ui.higherContrast` | `true`, `false` | **Settings → Theme → Higher contrast** |
+| `ui.shell` | `rail` (sidebar, the default), `classic` (bottom bar) | **Settings → Theme → Layout** |
+| `ui.rail.collapsed` | `true`, `false` | the command **Sidebar: collapse or expand** |
+| `ui.density` | `comfortable`, `compact` | **Settings → Theme → Density** |
+| `ui.window.bounds` | `x,y,width,height` | the window |
+| `ui.window.maximised` | `true`, `false` | the window |
+| `ui.peers.examples` | `on`, `off` | **Peers → Show examples** |
+| `ui.developerMenu` | `shown`, or absent (hidden) | **Settings → Developer → Show the Developer menu in the menu bar** (macOS and Linux) |
+| `ui.homeSteps` | `shown`, or absent (hidden) | the command **Steps from Home: show or hide** |
+| `ui.reveal.<name>` | which folding panels, such as the Jobs timeline, were left open | the panel |
+| `ui.motion` | `full`, `reduced`, `off`, `system` | **Settings → Theme → Motion** |
+| `startup.takeOver` | `true`, `false` | **Settings → General → Startup**, or **Always take over without asking** |
+| `startup.unlock` | `true`, `false` | **Settings → General → Startup** |
+| `startup.atSignIn` | `true`, `false` | **Settings → General → Startup** (Windows only) |
+| `tray.keepOpen` | `true`, `false` | **Settings → General → System tray → Keep running in the tray when I close the window** |
+| `toolToken.keep` | `true`, `false` | A copy of **Settings → Access → Keep a login as you for local tools**, which the store holds. Tau writes it at each start and each change so the `--mcp-stdio` bridge can read it before the store is open and start Tau when it is not running. |
 
 Older installs also wrote `voice.readRepliesAloud`, `voice.sendAfterPauseSeconds`, and `tray.minimise`. Tau now keeps those choices in the encrypted store: at start it copies any such line into the store and removes it from the file.
 

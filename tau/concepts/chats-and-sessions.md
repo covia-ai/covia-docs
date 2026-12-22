@@ -17,11 +17,11 @@ Tau by Covia shows your conversations as **Chats**. Underneath, each chat is a C
 
 A chat belongs to one agent. A message from you, a turn from a tool using one of your named tokens, a post a room tells the agent about, or a task from another agent can each start or continue a session.
 
-A message that did not come from you is captioned with where it came from. A turn from a named token reads **via** the token's name, taken only from the venue's own record. A Telegram or Discord message, or a room post, reads **says it came from …**, because the sender supplied those details and the venue does not vouch for them. See [Permissions and tokens](./permissions-and-tokens.md#attribution-via).
+A message from a connected tool or a channel is captioned with where it came from. A turn from a named token reads **via** the token's name, taken only from the venue's own record. A Telegram or Discord message reads **says it came from …**, because the sender supplied those details and the venue does not vouch for them. See [Permissions and tokens](./permissions-and-tokens.md#attribution-via).
 
 ## Sending and stopping
 
-**Enter** sends; **Shift+Enter** or **Ctrl+Enter** adds a new line. While the agent is working, its progress shows in a bubble with the reply's running time, and a tool call that has run for ten seconds gets a row of its own with its name and its own time. The stop control asks **Stop this reply?** with three choices:
+**Enter** sends; **Shift+Enter** or **Ctrl+Enter** adds a new line. While the agent is working, its progress shows in a bubble with the reply's running time, and a tool call that has run for ten seconds gets a row of its own with its name, its own time, and **Stop step**, which ends that step alone; the reply carries on without its result. The stop control asks **Stop this reply?** with three choices:
 
 | Choice | What happens |
 |---|---|
@@ -40,7 +40,7 @@ Every chat has read-only views beside it. On Home the tab row is hidden; choose 
 | **Chat** | the conversation |
 | **Overview** | a summary of this session |
 | **Context** | exactly what the agent's model receives for this chat |
-| **Agent** | the agent the chat belongs to: its Agent ID, instructions, model, and what loads in every turn |
+| **Agent** | the agent the chat belongs to: its Agent ID, permissions, instructions, model, what loads in every turn, and the changes you have **Always allowed**, each with **Ask me first again** |
 | **Record** | not available yet ("This chat's record is coming"); every job is already on the Record and Jobs screens |
 
 ### The Context view
@@ -57,7 +57,7 @@ The **Context** tab is the most useful view when an agent does something unexpec
 | **Loaded** | the context entries loaded for this session and what each put into the context |
 | **Raw** | the whole assembly as JSON |
 
-**Show Context → Raw** (**⌘⇧I** / **Ctrl+Shift+I**, in the **Developer** menu) jumps straight to the raw view. Looking at any of these views changes nothing and runs no job.
+**Show Context → Raw** (**⌘⇧I** / **Ctrl+Shift+I**, in the **Developer** menu on macOS and Linux, or from Search on Windows) jumps straight to the raw view. Looking at any of these views changes nothing and runs no job.
 
 ## Long chats
 

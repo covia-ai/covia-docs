@@ -9,7 +9,7 @@ sidebar_position: 11
 
 Everything Tau by Covia keeps for you (conversations, memory, skills, agents, and the secret stores with your provider keys) lives in one encrypted file, `venue.etch`, in your data folder. Your identity lives in `identity.enc`, opened by your passphrase or recreated from your recovery phrase. This guide covers keeping copies of those, putting a copy back, and what happens after a crash.
 
-Restoring is a manual copy of files. Tau has no undo, and no restore button.
+Restoring is a manual copy of files: there is no restore button, and Tau can't undo a restore.
 
 ## Before you start
 
@@ -56,7 +56,7 @@ Not in backups: `skills/`, `files/`, and `code/`. They sit outside the store as 
 
 ## Back up by hand
 
-1. Quit Tau (**Tau → Quit Tau**, ⌘Q or Ctrl+Q, or **Quit** from the tray icon), so the store records a clean close.
+1. Quit Tau (**Quit Tau** in **Settings → General**, ⌘Q or Ctrl+Q, or **Exit** from the tray icon), so the store records a clean close.
 2. Copy the whole data folder somewhere safe.
 3. Leave out `unlock.passphrase`, unless the copy is itself protected as well as your passphrase is: anyone who reads that file can open your vault. `tool-token.json` and `operator-token.json` are removed when Tau quits and are not needed.
 
@@ -89,7 +89,7 @@ Keep the `unclean` file until you are sure nothing is missing. **Settings → Ge
 
 To be stopped instead, set `"repairStore": false`. The launch then ends with: `Tau's data store wasn't closed cleanly last time. Set "repairStore": true in config.json to have it repaired on launch, or restore a backup of venue.etch.`
 
-If Tau was stopped part-way through compacting its store, it refuses to open it ("Tau was stopped part-way through compacting its data store, and can't open it until that is put right by hand.") Keep every `venue.etch` file as it is and ask for help; see [Troubleshooting](../help/troubleshooting.md).
+If Tau was stopped part-way through compacting its store, it refuses to open it ("Tau was stopped part-way through compacting its data store, and can't open it until that is put right by hand.") Your data is still in the store. Keep every `venue.etch` file as it is and ask for help; see [Troubleshooting](../help/troubleshooting.md#interrupted-compaction).
 
 ## Forgotten passphrase
 
@@ -130,7 +130,7 @@ Paste this into your coding agent:
 
 ```text
 Help me back up Tau by Covia safely.
-1. Check whether Tau is running. If it is, ask me to quit it (Tau → Quit Tau) before copying anything; do not kill the process.
+1. Check whether Tau is running. If it is, ask me to quit it (Settings → General → Quit Tau) before copying anything; do not kill the process.
 2. Copy the data folder (~/.tau, or %USERPROFILE%\.tau on Windows) to a destination I choose, excluding unlock.passphrase, tool-token.json, and operator-token.json.
 3. List what was copied and its total size. Do not open, print, or upload venue.etch, identity.enc, or any secret file.
 4. If a backups/ folder exists, list its folders and tell me the newest one.

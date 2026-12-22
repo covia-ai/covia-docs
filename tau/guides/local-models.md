@@ -21,7 +21,7 @@ Tau by Covia can send your agent's model calls to Ollama running on your compute
 2. Pull a model, for example:
 
    ```bash
-   ollama pull qwen3
+   ollama pull qwen3:8b
    ```
 
    Use any model name from Ollama's library. The name you pull is the model id you give Tau.
@@ -35,11 +35,11 @@ Tau by Covia can send your agent's model calls to Ollama running on your compute
 
 1. Open **Settings → Models** (⌘, on macOS, Ctrl+, elsewhere, then **Models**).
 2. In the **Model** group, set **Provider** to **Ollama (local)**. The **API key** field reads "No key needed for this provider".
-3. Set **Model**. The list offers **Qwen (local)** and the models Ollama reports as installed. The field is editable ("Which model to use: pick one, or type the id of any model Ollama (local) serves"), so you can also type any model id exactly as `ollama list` shows it, such as `qwen3` or `llama3.1:8b`.
+3. Set **Model**. The list offers the models Ollama reports as installed. With none installed, or Ollama not running, it suggests `qwen3:8b` and shows how to get it: "If Ollama isn't running, start it; then run ollama pull qwen3:8b in a terminal.", with a **Get Ollama →** link. The field is editable ("Which model to use: pick one, or type the id of any model Ollama (local) serves"), so you can also type any model id exactly as `ollama list` shows it, such as `qwen3:8b` or `llama3.1:8b`.
 4. Choose **Test**. Tau sends the model one short request. `Works: the model replied in N s.` means it answered.
 5. Choose **Save**. The new model applies from your next message.
 
-The `ollama` commands on this page are Ollama's own and were not checked for this page; Ollama's documentation lists the models it serves. **Qwen (local)** asks Ollama for the model named `qwen`. Pull that name first (`ollama pull qwen`) if you choose it, or type the id of a model you have.
+The `ollama` commands on this page are Ollama's own and were not checked for this page; Ollama's documentation lists the models it serves.
 
 The composer's model chip shows "On this computer" for an Ollama model, where hosted models show "Your key".
 
@@ -73,7 +73,7 @@ This order is the Covia runtime's behaviour (its Ollama operation documents it),
 
 ## Use a local model for one agent only
 
-When you make a new agent (**+ Agent** on the Agents screen, or **File → New agent**), the **New agent** form has its own provider and model choice, with the same options. Pick **Ollama (local)** there to run that agent locally while your main assistant keeps another model.
+When you make a new agent (**+ Agent** on the Agents screen, or **New agent** in the File menu; on Windows, which has no menu bar, in the command palette, Ctrl+K), the **New agent** form has its own provider and model choice, with the same options. Pick **Ollama (local)** there to run that agent locally while your main assistant keeps another model.
 
 ## Check it worked
 
@@ -91,7 +91,7 @@ When you make a new agent (**+ Agent** on the Agents screen, or **File → New a
 | A reply fails with `Ollama isn't running on this computer.` | Start Ollama, then send again. |
 | A reply fails with `Ollama doesn't have <model> yet.` | Run `ollama pull <model>` as the message says, then send again. |
 | The agent replies but never uses tools | The model does not support tool calling. Choose one that does. |
-| Your installed model is not in the list | Type its id in the **Model** field; the list is only a shortcut. |
+| Your installed model is not in the list | The list is what Ollama reports, so check Ollama is running. You can also type the id in the **Model** field. |
 
 More fixes: [Troubleshooting](../help/troubleshooting.md).
 

@@ -7,7 +7,7 @@ sidebar_position: 10
 
 # Token presets in Tau by Covia
 
-A named token in Tau by Covia is a key for one tool, accepted at the [MCP endpoint](./mcp.md) only. It carries a fixed list of tools and a set of capabilities that its calls act within, and its turns show under the token's name. A preset is a ready-made set of both. This page lists them exactly as the code defines them, plus the logins Tau can issue.
+A named token in Tau by Covia is a key for one tool, accepted at the [MCP endpoint](./mcp.md) and the [A2A endpoints](./mcp.md#a2a) only. It carries a fixed list of tools, which limits what an MCP client sees, and a set of capabilities that its calls act within at both, and its turns show under the token's name. A preset is a ready-made set of both. This page lists them exactly as the code defines them, plus the logins Tau can issue.
 
 For when to use which, see [Permissions and tokens](../concepts/permissions-and-tokens.md).
 
@@ -46,7 +46,7 @@ Your assistant can run commands on this computer through Claude Code, so a token
 | Description (as shown) | `Read your workspace, and read, follow and post in collaboration rooms` |
 | Tools | `v/ops/room/read` (`room_read`), `v/ops/room/wait` (`room_wait`), `v/ops/room/post` (`room_post`), `v/ops/covia/read` (`covia_read`), `v/ops/covia/list` (`covia_list`) |
 | Capabilities | `crud/read` on `x/room`; `room/post` on `x/room`; `crud/read` on `w/` |
-| Can | Read, wait on, and post in every room, and read your workspace. Its posts show the token's name. |
+| Can | Read, wait on, and post in every room of yours, and read your workspace. Its posts show the token's name. |
 | Cannot | Create, change, prune, or delete rooms, write to your workspace, or ask your agents anything except through the rooms they follow. |
 
 This is the preset for an outside agent working with yours in [rooms](../concepts/rooms.md).
@@ -77,7 +77,9 @@ An **Unrestricted** key can read your secrets, change or delete anything in your
 | **Connect a tool…** | 1 day, 7 days, 30 days, 90 days | 30 days |
 | **Connect a tool…**, after **Show advanced options…** | the above, and Until revoked | 30 days |
 
-**New key** gives a token a fresh key and starts its lifetime again; the old key, and work it started, stop at once. **Revoke** stops the token at once, including work it already started. The key stays visible in Settings behind your passphrase.
+A token Odin makes for you lasts 1 to 90 days, 30 unless you say otherwise.
+
+**New key** gives a token a fresh key and starts its lifetime again; the old key, and work it started, stop at once. **Revoke** stops the token at once, including work it already started. The key stays visible in Settings behind your passphrase. A token made by one of your agents offers only **Revoke**.
 
 ## Logins
 

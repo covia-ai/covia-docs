@@ -13,7 +13,7 @@ This page is about your agent reaching other services. To let another program, s
 
 ## Open Connections
 
-Open **Settings** (the gear at the foot of the sidebar, or **Cmd+,** on macOS and **Ctrl+,** elsewhere) and choose **Connections**. The command palette (**Cmd+K**, Ctrl+K) also finds it as **Settings: Connections**, or by its old name, Integrations.
+Open **Settings** (at the foot of the sidebar, or press **Cmd+,** on macOS and **Ctrl+,** elsewhere) and choose **Connections**. The command palette (**Cmd+K**, Ctrl+K) also finds it as **Settings: Connections**, or by its old name, Integrations.
 
 The page has these tabs:
 
@@ -22,7 +22,8 @@ The page has these tabs:
 | **Platforms** | A card per platform: paste a token once, and your agent can work with it |
 | **MCP servers** | Remote MCP servers, added with a token or by signing in, and a switch for each of their tools |
 | **Web reading** | Sites your chats may open without asking, the search key in use, and the sites each chat was allowed |
-| **Discord**, **Moltbook**, **Claude Code** | The settings for each of these |
+| **Discord**, **Moltbook** | The settings for each of these |
+| **Claude Code** | Whether your assistant can hand coding jobs to Claude Code, and what a job may use. See [Claude Code jobs](#claude-code-jobs) |
 
 ## Before you start
 
@@ -34,7 +35,7 @@ The page has these tabs:
 
 1. On **Platforms**, find the platform. Until something is connected, the tab opens with **Most used** (GitHub, Slack, Linear, Notion, Jira, and GitLab), then every group: Code, Issues and projects, Docs and knowledge, Mail and calendar, Chat and support, Monitoring and incidents, Deploy and cloud, Business, and Web search. **Search platforms** filters them.
 2. Choose **Connect…** on its card. The **Connect `<Platform>` token** form opens.
-3. Choose **Create a token at `<Platform>`** to open the platform's own page for making one. Under **Choose**, the form says which scopes to pick: the narrowest that let your agent read.
+3. Choose **Create a token at `<Platform>`** to open the platform's own page for making one (for Zendesk the link is **About Zendesk API tokens**). Under **Choose**, the form says which scopes to pick: the narrowest that let your agent read.
 4. Paste the token. Platforms that live on a site of your own (Jira, Confluence, Zendesk, and Shopify) also ask for the **Site** (for example `yoursite.atlassian.net`) and, for Jira, Confluence, and Zendesk, your login **Email**. Tau checks the site belongs to the platform.
 5. Read the line under the form: "Your assistant can do whatever this token allows. Pick read-only unless you want it to make changes."
 6. Choose **OK**. Tau shows `Saving and testing <Platform>…`, stores the token encrypted on this computer, and tests it at once.
@@ -83,7 +84,7 @@ For a platform on a site of your own (Jira, Confluence, Zendesk, and Shopify), t
 | Telegram | Bot token | The token BotFather gives you; the bot sees only chats it is added to |
 | Twilio | Account SID, Auth token | These carry the whole account's access |
 | SendGrid | API key | A restricted key with read-only access |
-| Zendesk | Site, Email, API token | An API token; it acts with your own agent role |
+| Zendesk | Site, Email, API token | An API token you already have, which acts with your own agent role. Zendesk no longer lets anyone create one, and existing ones stop working on 30 April 2027. Tau can't use the OAuth tokens that replace them |
 | Intercom | Access token | From a private app, with read permissions only unless your agent should reply |
 | Sentry | Auth token | org:read, project:read and event:read only |
 | PagerDuty | API key | A read-only REST API key |
@@ -92,7 +93,7 @@ For a platform on a site of your own (Jira, Confluence, Zendesk, and Shopify), t
 | Vercel | Token | A token scoped to one team, with an expiry date |
 | Stripe | Restricted key | A restricted key with Read access to what your agent needs; avoid your full secret key |
 | HubSpot | Access token | A private app with read scopes only |
-| Shopify | Shop, Access token | An Admin API token with read_orders, read_products, and read_customers only |
+| Shopify | Shop, Access token | An Admin API token with read_orders, read_products, and read_customers only. One from a custom app made in your shop's admin keeps working. New apps are made in Shopify's Dev Dashboard, and their tokens last 24 hours, so you would replace yours each day |
 | Tavily, Exa | API key | See [Web search](#web-search) |
 
 **Gmail**, **Google Calendar**, and **Google Drive** sign in through Google's MCP servers instead: their cards say **Sign in…** and open the MCP servers tab ([Google Workspace](#google-workspace)). **Discord**'s card opens the Discord tab, which runs the bot.
@@ -121,11 +122,11 @@ Under **Sign in**, Notion, Linear, Sentry, Atlassian, and Cloudflare connect wit
 
 If you cancel before Tau has kept the sign-in, nothing is kept. A cancelled first sign-in is also ended at the provider where it can be. Cancelling **Sign in again** leaves your earlier connection as it was.
 
-Tau renews the sign-in by itself. If the provider stops accepting it, the card shows **Sign in again** and a notice arrives in your [Inbox](../concepts/inbox.md). A sign-in carried over from an older install also needs signing in again: Tau keeps none of its renewal details and sends nothing to the addresses it names. **Sign out…** ends the sign-in at the provider where it can, and removes its servers and tokens from this computer. Atlassian's card notes that your site admin may need to allow new apps first. Vercel's card says **Not yet**: use a Vercel token on the Platforms tab.
+Tau renews the sign-in by itself. If the provider stops accepting it, the card shows **Sign in again** and a notice arrives in your [Inbox](../concepts/inbox.md), with a **Sign in…** button that starts it from there. The notice goes once you are signed in again. A sign-in carried over from an older install also needs signing in again: Tau keeps none of its renewal details and sends nothing to the addresses it names. **Sign out…** ends the sign-in at the provider where it can, and removes its servers and tokens from this computer. Atlassian's card notes that your site admin may need to allow new apps first. Vercel's card says **Not yet**: use a Vercel token on the Platforms tab.
 
 ### Google Workspace
 
-Gmail, Google Calendar, and Google Drive need a Google client of your own, because Google does not let apps register themselves. Google's personal setup makes one for just your account, with no review and no cost. The **Connect Google Workspace** card walks through it:
+Gmail, Google Calendar, and Google Drive need a Google client of your own, because Google does not let apps register themselves. Google's personal setup makes one for just your account, with no review and no cost. The **Connect Google Workspace** page walks through it. You can go back to the other servers partway: Tau keeps what you pasted until you sign in, choose **Cancel**, or lock Tau.
 
 1. **Open Google's personal setup** (**Open Google Cloud**) and sign in with the Google Account your agent should use.
 2. **Choose a project**, or create one.
@@ -153,7 +154,7 @@ Under **Web search** on the Platforms tab, connect **Tavily** or **Exa** with yo
 
 - Searches go through Tau, which sends the words to that provider's address only. No agent is given the key.
 - With both connected, Tavily is used unless `searchProvider` in `config.json` names Exa.
-- With neither, your agent says web search is not set up and points you here.
+- With neither, and no `searchUrl` in `config.json`, your agent says web search is not set up and points you here.
 
 ## Web reading
 
@@ -164,6 +165,18 @@ Your agents read public web pages through Tau, with no key and no connection. Th
 - **Sites allowed in chats**: the sites each chat was allowed from an Inbox card, until the chat is closed or Tau restarts, with the pages opened and the characters sent to each. **Forget** makes that chat ask again.
 
 When a chat asks before reading, and why, is on [Private chats](../concepts/private-chats.md).
+
+## Claude Code jobs
+
+Your assistant can hand coding jobs to the Claude Code on this computer once you turn them on. On the **Claude Code** tab, **Review and turn on…** lists what a job can use before you agree, and **Turn off** stops every project, those in `config.json` included. Until you have used the switch, a project you declared yourself in `config.json` runs, and the tab says "On for the projects in config.json".
+
+| Setting | What it does |
+|---|---|
+| **Spending limit** | A job stops once it has used this much, as Claude Code estimates it. It starts at US$5 |
+| **Folder** | Jobs work in this folder. Anything outside it is refused unless **Other commands** is on |
+| **Other commands** | Off, any command outside building, testing, editing files, and git is refused. With **Let Claude Code decide** ticked, Claude Code's own safety checks decide, and an allowed script can do anything you can |
+| **Your GitHub sign-in** | Off to begin with. On, jobs can push and open pull requests as you |
+| **Internet** | On to begin with, for web search and package installs |
 
 ## Unrestricted and connections
 

@@ -14,7 +14,8 @@ What the hub holds to:
 - **Each key is bound to its platform's address.** A token you connect for GitHub, Slack, or another platform is granted to your assistant only at that platform's address, so it cannot be sent anywhere else.
 - **MCP tools that make changes start switched off.** When you add an MCP server, its tools that only read start on; the ones that change or delete things stay off until you switch them on.
 - **Coding agents get scoped, expiring tokens.** Claude Code, Codex, Cursor, and other MCP clients connect with a named token that carries only the access you choose and expires after the lifetime you pick.
-- **The Inbox holds the risky steps.** For an agent on scoped permissions, an overwrite, a delete, replacing a stored key, or giving an agent permissions waits in your Inbox for your answer. Sends through a connected platform's token, and MCP tools you have switched on, run without asking.
+- **The Inbox holds the risky steps.** For an agent on scoped permissions, an overwrite, a delete, replacing a stored key, or giving an agent permissions waits in your Inbox for your answer. For an overwrite or a delete in a place the card names, you can choose **Always allow**. Sends through a connected platform's token, and MCP tools you have switched on, run without asking.
+- **You choose who does the powerful things.** Creating and revoking access tokens, making envoys, and answering approval requests each have a setting in **Settings → Access**. To begin with, a new token needs your yes.
 - **You can see what left.** The Record's **Left this computer** filter lists every step that sent something away from this computer.
 
 These pages are written for two readers: people who run Tau, and the coding agents those people work with. Every Tau command, path, setting, operation, and message here was checked against Tau's source code. Steps that happen in another program (an installer warning, a client's settings screen, Ollama or Tailscale commands) follow that program's own behaviour and are marked where they were not checked.
@@ -49,7 +50,7 @@ See [llms.txt and Markdown pages](./build-on-tau/llms-txt.md) for how to feed th
 
 These pages describe the launch build of Tau, version 1.0.0, which is not released yet (see the [changelog](./help/changelog.md)).
 
-Where Tau does not do something yet, the page says so. For example, Tau does not configure A2A, agents have no keys of their own, and individual jobs are not signed.
+Where Tau does not do something yet, the page says so. For example, Tau has no screen for adding outside A2A agents yet, agents have no keys of their own, and individual jobs are not signed.
 
 ## Licence
 

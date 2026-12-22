@@ -11,7 +11,7 @@ This page says what Tau by Covia protects, how, and where the limits are. Tau is
 
 ## Local by default
 
-Tau runs a complete venue on your computer (see [Home and venue](./home-and-venue.md)). By default it listens on loopback only: `127.0.0.1`, and IPv6 loopback `::1` too, so other computers on your network or the internet cannot reach it. Programs on your own computer can send it requests, so the venue does not rely on location alone: anonymous access is off, and reading or changing anything needs a key.
+Tau runs a complete venue on your computer (see [Home and venue](./home-and-venue.md)). By default it listens on loopback only: `127.0.0.1`, and IPv6 loopback `::1` too, so other computers on your network or the internet cannot reach it. Programs on your own computer can send it requests, so the venue does not rely on location alone: anonymous access is off, and reading or changing anything needs a key. By default only you, the users you add, and the named tokens and logins you make can sign in: a key the venue does not know is refused.
 
 `GET /api/v1/status` is the one route that answers without a key. It gives the venue's name, its DID, and its version.
 
@@ -39,8 +39,9 @@ Tau sends no telemetry.
 
 Your venue checks capabilities on every venue operation (see [Permissions and tokens](./permissions-and-tokens.md)). Today:
 
-- The agents Tau makes for you hold scoped permissions: each starting point has its own set, and a new install's main assistant holds the scoped assistant set ([Agents](./agents.md#templates)). An assistant from an older install keeps the permissions it had until you choose **Use the scoped set…** on its page.
-- On scoped permissions, an overwrite, a delete, replacing a stored key, storing a new key under a name Tau binds to a platform, or giving an agent permissions waits for your answer in the [Inbox](./inbox.md), scheduled runs included. A write under a path that only looks like an agent's own notes or the shared memory asks like any other overwrite. Making something new does not ask.
+- The agents Tau makes for you hold scoped permissions: each starting point has its own set, and a new install's main assistant holds the scoped assistant set ([Agents](./agents.md#templates)). An assistant from an older install keeps the permissions it had, apart from making and revoking access tokens, until you choose **Use the scoped set…** on its page.
+- On scoped permissions, an overwrite, a delete, replacing a stored key, storing a new key under a name Tau binds to a platform, or giving an agent permissions waits for your answer in the [Inbox](./inbox.md), scheduled runs included. A write under a path that only looks like an agent's own notes or the shared memory asks like any other overwrite. So does an operation whose effect Tau cannot tell. Making something new does not ask, and neither does a change in a place where you answered **Always allow**; the agent's page lists those places and undoes them.
+- Making or revoking access tokens, making envoys, answering your approval requests, and changing these rules each follow a setting you choose in **Settings → Access**. To begin with, only you can answer requests or change the rules, making a token or an envoy waits for your approval, and Thor and Hermod can revoke a token without asking ([What agents may do](./permissions-and-tokens.md#what-agents-may-do)).
 - Sends are not gated. A message sent through a connected platform's token, and a call to an MCP server's write tools once you have switched them on, go ahead without a card.
 - **Unrestricted** is a labelled choice you make for an agent. Its deletes and overwrites do not ask, and it is not available while anything is connected, since it could send a connected key anywhere. The same holds for an agent whose permissions would let it use your keys at any address. While such an agent exists, nothing can be connected and no connection's key can be stored, by you or by an agent.
 - Each connected platform's key can be used only at that platform's address, and no agent ever sees a stored key's value.
@@ -52,7 +53,7 @@ Your agent's built-in instructions tell it to treat messages from anyone but you
 
 Other tools reach Tau with a key you make in **Access**:
 
-- A **named token** acts for you, but only with the tools and capabilities it carries, and each request it makes is labelled with the token's name. It stops working when its lifetime ends (30 days by default; 1, 7, or 90 days if you choose, or **Until revoked** after **Show advanced options…**), and **Revoke** ends it at once. Its key is kept sealed in the venue's secret store and never passes through your agent or a model; seeing it again takes your passphrase.
+- A **named token** acts for you at the MCP and A2A endpoints, but only with the capabilities it carries, and over MCP only with its tools, and each request it makes is labelled with the token's name. It stops working when its lifetime ends (30 days by default; 1, 7, or 90 days if you choose, or **Until revoked** after **Show advanced options…**), and **Revoke** ends it at once. Its key is kept sealed in the venue's secret store and never passes through your agent or a model; seeing it again takes your passphrase.
 - A **login** as you, or as the venue operator, carries everything that principal can do, and its requests look like that principal speaking.
 - The **Unrestricted** preset is a named token with everything you can do. Anyone with its key acts as you in all but name.
 
@@ -80,9 +81,9 @@ Tau copies the store, `identity.enc`, `vault.salt`, the settings files, and your
 
 ## Limits worth knowing
 
-- An Unrestricted agent holds your full authority. Such an agent could use the venue's own token operations to make a token and read its key.
+- An Unrestricted agent holds your full authority. Such an agent could use the venue's own token operations to make a token and read its key, whatever you chose under **What agents may do**.
 - Tau and its venue share one process. Anything that can read that process's memory, such as malware running as you, can read its keys while it runs. Quit Tau to clear them from memory.
-- Capabilities constrain venue operations, not native code. Claude Code, when your agent hands it work, runs as your computer account outside the venue's checks. Odin can load modules and relaunch Tau into another build.
+- Capabilities constrain venue operations, not native code. Claude Code, when your agent hands it work, runs as your computer account outside the venue's checks; coding jobs are off until you turn them on, except in a project you declare in `config.json`. Odin can load modules, and can relaunch Tau into another build once you approve that build in the Inbox. That approval is not a code signature or a sandbox.
 - A remembered passphrase is stored in plain text and protected only by your computer account. While it is remembered, revealing the primary seed or a secret's value does not ask for the passphrase.
 - Kept local-tool logins are plain-text files; any program running as you can read them until they expire.
 - A finished job's record does not keep which token it came through.

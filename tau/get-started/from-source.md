@@ -7,7 +7,7 @@ sidebar_position: 4
 
 # Build Tau by Covia from source
 
-Tau by Covia is open source under the Eclipse Public License 2.0 (as is the Covia runtime it embeds; the Covia SDKs are Apache 2.0). Building it yourself gives you `target/tau.jar`, which runs on any computer with Java 25. This is also the only way to run Tau before the first release is published; once it is, each release also carries the same jar as `tau-<version>.jar`, listed in its `SHA256SUMS.txt`. A build from source shows the plain τ glyph, while release installers carry the character art. This page builds the jar, runs it, runs the tests, and builds a native installer.
+Tau by Covia is open source under the Eclipse Public License 2.0 (as is the Covia runtime it embeds; the Covia SDKs are Apache 2.0). Building it yourself gives you `target/tau.jar`, which runs on any computer with Java 25. This is also the only way to run Tau before the first release is published; once it is, each release also carries the same jar as `tau-<version>.jar`, listed in its `SHA256SUMS.txt`. This page builds the jar, runs it, runs the tests, and builds a native installer.
 
 ## Before you start
 
@@ -42,7 +42,7 @@ Tau by Covia is open source under the Eclipse Public License 2.0 (as is the Covi
    mvn package
    ```
 
-   The result is `target/tau.jar`.
+   The result is `target/tau.jar`, with Tau's character art beside it in `target/character/`. Keep the two together: a jar without that folder beside it shows the plain τ glyph. The art is © Covia Labs Pte. Ltd., all rights reserved, and is not covered by the EPL-2.0 licence.
 
 4. Run it:
 

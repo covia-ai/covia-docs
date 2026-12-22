@@ -55,7 +55,8 @@ Hand this task to my Tau assistant and follow it to the end:
 Do it like this, using the `tau` MCP server:
 1. Call agent_request with
    {"agentId": "Tau", "input": {"task": "<the task above, self-contained>"}, "timeout": 0}.
-   (If my chat agent has another id in ~/.tau/config.json under chat.agentId, use that.)
+   (If my chat agent has another id in ~/.tau/config.json under chat.agentId, use that.
+   If Tau was brought over from Brightside, the id is "Brightside".)
 2. From the result, take the task's Job ID and tell me it.
 3. Call job_result with {"id": "<job id>", "timeout": 600000}. If that wait times out,
    call job_status with {"id": "<job id>"} and tell me the status; then wait again.

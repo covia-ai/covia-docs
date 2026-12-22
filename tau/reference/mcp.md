@@ -1,13 +1,13 @@
 ---
 title: MCP endpoint of Tau by Covia
 sidebar_label: MCP endpoint
-description: Tau's MCP endpoint at http://127.0.0.1:8085/mcp, the credentials it accepts and what each one sees, the stdio bridge, tool naming, A2A status, and a curl example.
+description: Tau's MCP endpoint at http://127.0.0.1:8085/mcp, the credentials it accepts and what each one sees, the stdio bridge, tool naming, the A2A endpoints, and a curl example.
 sidebar_position: 5
 ---
 
 # MCP endpoint of Tau by Covia
 
-Tau by Covia serves the Model Context Protocol from the Covia venue it embeds. Any MCP client on your computer (Claude Code, Codex, Cursor, Claude Desktop, or your own) can connect to it with a key, and sees the operations that key allows as MCP tools.
+Tau by Covia serves the Model Context Protocol from the Covia venue it embeds. Any MCP client on your computer (Antigravity, Claude Code, Codex, Cursor, Claude Desktop, or your own) can connect to it with a key, and sees the operations that key allows as MCP tools.
 
 ## Endpoint
 
@@ -32,7 +32,7 @@ Tau must be running, and opened with your passphrase since it started: the venue
 | Venue operator login | **Make a login…**, **As the venue operator** | The venue | As for Login as you, in the venue's own namespace. Not verified. |
 | `tool-token.json` | **Keep a login as you for local tools**, under **Show advanced options…** | You | As for Login as you. Not verified. |
 
-A named token is accepted at `/mcp` only. The REST API under `/api/v1/` refuses it; use a login there (see [HTTP API](./http-api.md)).
+A named token is accepted at `/mcp` and at the [A2A endpoints](#a2a). The REST API under `/api/v1/` refuses it; use a login there (see [HTTP API](./http-api.md)).
 
 A named token's tools are fixed when it is made. The calls it makes act within its capabilities and your authority, so it can never do more than you can. For each preset's exact tools and capabilities, see [Token presets](./token-presets.md).
 
@@ -133,14 +133,17 @@ For the bundled Java and jar paths of installed copies, see [cli](./cli.md). Whe
 
 | Tool | Token name | Where the settings go | Shape |
 |---|---|---|---|
+| Antigravity | `antigravity` | `~/.gemini/config/mcp_config.json`, then refresh under **Plugins → Installed → MCP Servers** | `mcpServers.tau` with `url` and `headers.Authorization` |
 | Claude Code | `claude-code` | A terminal, in the project you want it in | `claude mcp add --transport http --scope local tau http://127.0.0.1:8085/mcp --header "Authorization: Bearer <key>"` |
-| Codex | `codex` | `~/.codex/config.toml`, then restart Codex; `codex mcp list` shows it | `[mcp_servers.tau]` with `url` and `http_headers = { "Authorization" = "Bearer <key>" }` |
-| Cursor | `cursor` | `~/.cursor/mcp.json` (or `.cursor/mcp.json` in one project) | `mcpServers.tau` with `url` and `headers.Authorization` |
 | Claude Desktop | `claude-desktop` | `claude_desktop_config.json` (**Settings → Developer → Edit config**), then restart Claude Desktop | the stdio shape above |
-| Another MCP client (HTTP) | `mcp-client` | The client's MCP settings | `mcpServers.tau` with `url` and `headers.Authorization` |
+| A2A agent | `a2a-agent` | The agent's A2A client settings | `url` (your assistant's A2A address), `agentCard`, and `headers.Authorization`: see [A2A](#a2a) |
+| Another MCP client (HTTP), **Format** set to **JSON (most clients)** | `mcp-client` | The client's MCP settings | `mcpServers.tau` with `url` and `headers.Authorization` |
+| Another MCP client (HTTP), **Format** set to **TOML (clients set up in a .toml file)** | `mcp-client` | The client's TOML settings file, then restart the client | `[mcp_servers.tau]` with `url` and `http_headers = { "Authorization" = "Bearer <key>" }` |
 | Another MCP client (stdio) | `mcp-stdio` | The client's MCP settings | the stdio shape above |
 
-**Access** starts on **Read only** and offers only the scoped presets. **Expires in** offers 1 day, 7 days, 30 days (the default), and 90 days. **Test connection** sends `tools/list` and gives up when the venue's whole answer has not come within ten seconds; an answer that started and stalled is not asked for a second time. It reports one of:
+For Cursor, choose the HTTP client with the JSON format and put the settings in `~/.cursor/mcp.json` (or `.cursor/mcp.json` in one project). For Codex, choose the TOML format and put them in `~/.codex/config.toml`; `codex mcp list` then shows `tau`.
+
+**Access** starts on **Read only** and offers the scoped presets, and **Custom…** for tools and permissions you write yourself. **Unrestricted** joins them once the advanced options are shown. **Expires in** offers 1 day, 7 days, 30 days (the default), and 90 days. **Test connection** sends `tools/list` and gives up when the venue's whole answer has not come within ten seconds; a connection dropped before any answer is tried once more, and an answer that started and stalled is not asked for a second time. It reports one of:
 
 | Result | Meaning |
 |---|---|
@@ -153,13 +156,28 @@ For step-by-step setup per client, see [Connect Claude Code](../guides/connect-c
 
 ## A2A
 
-Tau does not enable A2A. Its default venue configuration has no `a2a` block, so the venue answers `POST /a2a` and `GET /.well-known/agent-card.json` with:
+Tau's venue also serves the A2A protocol (v1.0), so an agent that speaks A2A can message one of your agents directly.
+
+| Address | What it is |
+|---|---|
+| `http://127.0.0.1:8085/a2a/<your DID>/g/<Agent ID>` | One of your agents: JSON-RPC over `POST`. |
+| `http://127.0.0.1:8085/a2a/<your DID>/g/<Agent ID>/.well-known/agent-card.json` | That agent's Agent Card. |
+| `http://127.0.0.1:8085/.well-known/agent-card.json` | The venue's own Agent Card. It answers without a key. |
+| `http://127.0.0.1:8085/a2a` | The venue itself. Tau sets no agent to answer here, so a new message to it is refused. Use an agent's own address. |
+
+Apart from the venue's own card, every request needs `Authorization: Bearer <key>`. A named token reaches the agents its capabilities cover: for example, an **Ask the assistant** token reaches the agent it was made for.
+
+**Connect a tool** with **A2A agent** chosen gives you these settings, with your assistant's address in them:
 
 ```json
-{"error":"A2A is not configured on this venue","hint":"Add an \"a2a\" block with \"defaultChatOp\" to the venue config to enable the A2A protocol endpoints (POST /a2a and GET /.well-known/agent-card.json)."}
+{
+  "url": "http://127.0.0.1:8085/a2a/<your DID>/g/Tau",
+  "agentCard": "http://127.0.0.1:8085/a2a/<your DID>/g/Tau/.well-known/agent-card.json",
+  "headers": { "Authorization": "Bearer <key>" }
+}
 ```
 
-Agents over A2A are not available in Tau yet.
+To give an outside agent an agent of its own to deal with, make it an envoy: see [Remote agents](../guides/remote-agents.md).
 
 ## Related
 

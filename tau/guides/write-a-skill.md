@@ -43,7 +43,7 @@ Keep it to five bullets, lead with wins, plain language, no filler.
 
 ## Add a skill from a file
 
-1. Quit Tau (**Tau → Quit Tau**, or ⌘Q on macOS, Ctrl+Q elsewhere).
+1. Quit Tau (⌘Q on macOS, Ctrl+Q elsewhere).
 2. Put the skill in the `skills` folder in your data folder. Either layout works:
 
    | Layout | Example | Skill name |
@@ -54,7 +54,7 @@ Keep it to five bullets, lead with wins, plain language, no filler.
    `README.md` at the top level is ignored. Files in `scripts/`, `references/`, or `assets/` beside a `SKILL.md` are not imported: only the `SKILL.md` text is brought across.
 3. Start Tau and open it with your passphrase. The first time it opens in each launch, Tau imports every skill in the folder into your agent's own skills, at `w/skills/<name>`. A skill whose description and text have not changed is left alone. Import never deletes anything.
 
-If the folder does not exist, Tau creates it at launch with a short `README.md` about the format (that README says `name` is required; Tau does not read it, as above). Nothing is imported that time.
+If the folder does not exist, Tau creates it at launch with a short `README.md` about the format. Nothing is imported that time.
 
 A skill of yours with the same name as a shipped skill takes its place for your agent.
 
@@ -70,7 +70,7 @@ Your agent can write and refine its own skills, using its shipped skill-authorin
 
 It writes the skill to `w/skills/<name>`, where it can find and load it whenever the task comes up. A skill can keep detail behind a child skill (`w/skills/<parent>/<child>`) that appears only once the parent is loaded.
 
-On scoped permissions, your agent asks you in the Inbox before it overwrites or deletes one of your skills; an Unrestricted agent does not ask, and Tau has no undo. Keep your own copies of skills that matter in `~/.tau/skills`, and see [Backups and recovery](./backups-and-recovery.md).
+On scoped permissions, your agent asks you in the Inbox before it overwrites or deletes one of your skills, unless you chose **Always allow** on an earlier card for that place; an Unrestricted agent does not ask, and Tau has no way to bring the old version back. Keep your own copies of skills that matter in `~/.tau/skills`, and see [Backups and recovery](./backups-and-recovery.md).
 
 ## Delete a skill
 
@@ -78,7 +78,7 @@ Ask your agent: "Delete the skill weekly-report." It calls `v/ops/tau/delete-ski
 
 | Input | Meaning |
 |---|---|
-| `name` (required) | The name relative to `w/skills`, such as `weekly-report` or `release/notes` for a child. Each segment is 1 to 64 lower-case letters, digits, or hyphens. |
+| `name` (required) | The name relative to `w/skills`, such as `weekly-report` or `release/notes` for a child. Each segment is 1 to 64 lower-case letters, digits, or hyphens, and does not start or end with a hyphen. |
 
 | Output | Meaning |
 |---|---|

@@ -77,6 +77,8 @@ Your posts show under the token's name.
 
 Replace `<room-name>` with the room you made in Tau (**Rooms → New room**).
 
+In the **Ask the assistant** block, `Tau` is your assistant's Agent ID unless `chat.agentId` in `~/.tau/config.json` says otherwise. An assistant brought over from Brightside keeps the id `Brightside`: put that in the block instead.
+
 ## Optional: point at the skill
 
 If you installed the [working-with-tau skill](./working-with-tau-skill.md) for your coding agent, add one line to any block:

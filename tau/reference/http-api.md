@@ -13,7 +13,7 @@ Tau by Covia embeds a complete Covia venue, so the [Covia REST API](/docs/user-g
 
 - Tau is running. Check with the status route below.
 - You have a login: either a login as you from **Make a login…** on **Settings → Access**, or the login Tau keeps in `~/.tau/tool-token.json` while **Keep a login as you for local tools** is ticked. Both are behind **Show advanced options…** on the Access page, which asks you to confirm a warning first.
-- Named tokens do not work here: they are accepted at `/mcp` only. For a scoped credential, use the [MCP endpoint](./mcp.md).
+- Named tokens do not work here: they are accepted at the MCP and A2A endpoints only. For a scoped credential, use the [MCP endpoint](./mcp.md).
 
 :::warning
 A login as you carries everything you can do. Anyone who holds it can read your secrets and act as you until it expires. Prefer a named token over MCP when a tool does not need your full authority.
@@ -26,7 +26,7 @@ A login as you carries everything you can do. Anyone who holds it can read your 
 | Base URL | `http://127.0.0.1:8085/api/v1/` (the port is `venue.port`) |
 | Header | `Authorization: Bearer <login>` |
 | Content type | `application/json` |
-| Open without a key | `GET /api/v1/status` only |
+| Open without a key | `GET /api/v1/status` only, among the routes under this base URL |
 
 `tool-token.json` already holds the header, as `{"Authorization": "Bearer <jwt>"}`. To put it in a shell variable:
 
@@ -50,7 +50,7 @@ Send it without an `Authorization` header. The answer gives the venue's name, it
 
 ## Examples
 
-These follow the shapes in the [Covia REST API](/docs/user-guide/api/). Tau's own tests do not exercise these exact requests; they were run by hand against a build of the launch line.
+These follow the shapes in the [Covia REST API](/docs/user-guide/api/). Tau's own tests do not exercise these exact requests.
 
 ### Run v/ops/tau/info
 
@@ -63,7 +63,7 @@ curl -s -X POST http://127.0.0.1:8085/api/v1/run \
   -d '{"operation":"v/ops/tau/info","input":{}}'
 ```
 
-The result carries `app`, `version`, `venue`, `did`, `skills`, `store`, `storeVersion`, `pid`, and `started`.
+The result carries `app`, `version`, `venue`, `did`, `skills`, `store`, `storeVersion`, `adapterVersions`, `pid`, and `started`.
 
 ### Invoke an operation as a job and follow it
 
@@ -105,14 +105,14 @@ Read-only operations, such as reading data, leave no job, so they do not appear 
 
 ## Other routes
 
-The venue also serves a web dashboard (**Settings → General → Open dashboard** opens it in your browser) and the documentation routes Covia lists, such as `/openapi` and `/swagger`. A2A routes answer that A2A is not configured: see [MCP endpoint](./mcp.md#a2a).
+The venue also serves a web dashboard (**Settings → General → Open dashboard** opens it in your browser) and the documentation routes Covia lists, such as `/openapi` and `/swagger`. It serves your agents over A2A too: see [MCP endpoint](./mcp.md#a2a).
 
 ## If it goes wrong
 
 | Symptom | Cause |
 |---|---|
 | Connection refused | Tau is not running, or `venue.port` is not 8085. |
-| A named token's key is refused | Named tokens work at `/mcp` only. Use a login. |
+| A named token's key is refused | Named tokens work at the MCP and A2A endpoints only. Use a login. |
 | The login from `tool-token.json` is refused | The file is refreshed hourly and removed when Tau quits. Read it again, or check **Keep a login as you for local tools** (under **Show advanced options…**) is ticked. |
 
 See also [Troubleshooting](../help/troubleshooting.md).

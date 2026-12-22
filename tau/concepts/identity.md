@@ -31,6 +31,10 @@ If you forget the passphrase, choose **Forgot passphrase?** on the screen that a
 
 There is no online recovery service, no escrow, and no back door. Lose the phrase and the store together, and nothing comes back. See [Backups and recovery](../guides/backups-and-recovery.md).
 
+### Bringing over an older install
+
+On a computer with a `~/.brightside` folder and no Tau folder in use, Tau asks before first-run setup: **Bring it over**, **Start fresh**, or **Quit**. Bringing it over keeps your identity, chats, memory, skills, and keys, and your passphrase stays the same. The original folder is kept as `~/.brightside-before-tau`. Starting fresh sets up a new identity and leaves the old folder alone.
+
 ## DIDs
 
 Your venue, you, and each agent have a decentralised identifier (DID):
@@ -45,7 +49,7 @@ Your venue, you, and each agent have a decentralised identifier (DID):
 - Your **slug** is a lower-case form of the name you chose at first run, fixed once chosen. Renaming yourself changes your display name only; your DID stays the same. On every start Tau checks that your saved DID equals `<running venue DID>:u:<slug>`, so a copied or edited profile cannot move the app to another identity.
 - An **Agent ID** is an address under your identity. Agents have no key of their own and do not sign anything; per-agent keys are not available yet.
 
-**Settings → Identity** also shows the **Venue signing key** (the public key) and, behind your passphrase, the **Primary seed**. The seed reproduces your identity and your store key, so treat it like the phrase. The identicons beside the values help you compare them at a glance; compare the full value when it matters.
+**Settings → Identity** also shows the **Venue signing key** (the public key) and, behind your passphrase, the **Primary seed**. The DIDs, the key, and the seed are under **Advanced**. The seed reproduces your identity and your store key, so treat it like the phrase. The identicons beside the values help you compare them at a glance; compare the full value when it matters.
 
 **Switch user** on the same page lets you act as the venue operator for the session, to see the system agents and the venue's Inbox. Every launch starts as you.
 
@@ -62,6 +66,7 @@ Everything in the store is encrypted. Several files beside it are plain text.
 | `unlock.passphrase` | **plain text** | only if you ticked **Store my passphrase in plaintext on this computer**; anyone who can read it can open Tau |
 | `tool-token.json` | **plain text** login as you | only if you turned on **Keep a login as you for local tools**; valid for a day at most, removed on quit |
 | `operator-token.json` | **plain text** venue operator login | only if you turned on **Keep a venue operator login for local tools**; acts as the venue itself; removed on quit |
+| `claude-code-token.json` | **plain text** key of the access token `claude-code` | only if you set one up for [self-improvement](../guides/self-improvement.md); can read and post in rooms and read your workspace until it expires or you revoke it; quitting leaves it in place |
 | `config.json`, `prefs.properties`, `file-roots.json`, `trusted-sites.json` | plain text, no secrets | settings, folder choices, and your trusted sites |
 | `skills/`, `files/`, `code/` | plain text | your own files, outside the store |
 | `logs/` | plain text | may contain operational detail |

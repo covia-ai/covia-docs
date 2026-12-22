@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # Build on Tau by Covia
 
-Tau by Covia runs your own agent on your computer, as a permissioned local hub. Each platform key is bound to its platform's address. An MCP server's tools that make changes stay off until you switch them on. Coding agents get scoped tokens that expire. A scoped agent's overwrites, deletes, and grants wait for you in the Inbox. The Record's **Left this computer** filter lists every step that sent something away from this computer. Tau runs inside a Covia venue that serves an MCP endpoint on `http://127.0.0.1:8085/mcp`. A coding agent (Claude Code, Codex, Cursor, or any MCP client) can connect to that endpoint with a named token and then read your workspace, hand your Tau assistant a task and follow it, or work with your agents in rooms. This section is for the coding agent and for the person who runs it.
+Tau by Covia runs your own agent on your computer, as a permissioned local hub. Each platform key is bound to its platform's address. An MCP server's tools that make changes stay off until you switch them on. Coding agents get scoped tokens that expire. A scoped agent's overwrites, deletes, and grants wait for you in the Inbox, except overwrites and deletes in a place you chose to always allow. The Record's **Left this computer** filter lists every step that sent something away from this computer. Tau runs inside a Covia venue that serves an MCP endpoint on `http://127.0.0.1:8085/mcp`. A coding agent (Claude Code, Codex, Cursor, or any MCP client) can connect to that endpoint with a named token and then read your workspace, hand your Tau assistant a task and follow it, or work with your agents in rooms. This section is for the coding agent and for the person who runs it.
 
 | Page | Use it to |
 |---|---|
@@ -25,7 +25,7 @@ Tau by Covia runs your own agent on your computer, as a permissioned local hub. 
 ## How an agent connects
 
 1. In Tau, open **Settings → Access** (also **Vault → Access**) and choose **Connect a tool…**.
-2. Pick the **Tool**: **Claude Code**, **Claude Desktop**, or for any other agent **Another MCP client (HTTP)** (with **Format** **JSON (most clients)** or **TOML (clients set up in a .toml file)**) or **Another MCP client (stdio)**. Choose the **Access** preset (it starts on **Read only**), **Expires in**, and **Name**.
+2. Pick the **Tool**: **Antigravity**, **Claude Code**, **Claude Desktop**, **A2A agent**, or for any other agent **Another MCP client (HTTP)** (with **Format** **JSON (most clients)** or **TOML (clients set up in a .toml file)**) or **Another MCP client (stdio)**. Choose the **Access** preset (it starts on **Read only**), **Expires in**, and **Name**.
 3. Choose **OK**, then **Copy** on the card Tau shows, and put the settings where Tau says. The server is named `tau`, and the settings send the key as `Authorization: Bearer <key>` to `http://127.0.0.1:8085/mcp`.
 4. Choose **Test connection** on the card. It should say `Works: the key reaches N tools.`
 
@@ -41,7 +41,7 @@ A named token offers exactly its own tools. None of the scoped presets carries a
 |---|---|---|
 | Read only | `covia_read`, `covia_list` | Looking things up in your workspace (`w/`). The default, and the right choice for an unattended agent. |
 | Ask the assistant | `agent_request`, `job_status`, `job_result`, `covia_read`, `covia_list` | Handing your Tau assistant a task and following it. Your assistant can run commands on this computer through Claude Code, so this token can ask it to. |
-| Collaborate | `room_read`, `room_wait`, `room_post`, `covia_read`, `covia_list` | Working with your agents in rooms you made. It cannot create or moderate rooms. |
+| Collaborate | `room_read`, `room_wait`, `room_post`, `covia_read`, `covia_list` | Working with your agents in rooms you or your agents own. It cannot create or moderate rooms. |
 | Unrestricted | `grid_run`, `covia_read`, `covia_list`, `covia_write`, `agent_request`, `agent_chat`, `job_status`, and `job_result` (`grid_run` runs any operation, rooms included) | Nothing unattended. It acts as you with everything you can do. Offered only after **Show advanced options…** on the Access page. |
 
 Full tools and capabilities: [Token presets](../reference/token-presets.md).
@@ -61,7 +61,7 @@ Full tools and capabilities: [Token presets](../reference/token-presets.md).
 {"name": "agent_request", "arguments": {"agentId": "Tau", "input": {"task": "Draft release notes from the last week of commits in ~/.tau/code/tau."}, "timeout": 0}}
 ```
 
-- `agentId` is your chat agent's id, `Tau` unless `chat.agentId` says otherwise. The token reaches only that agent.
+- `agentId` is your chat agent's id, `Tau` unless `chat.agentId` says otherwise. An assistant brought over from Brightside keeps the id `Brightside`. The token reaches only that agent.
 - `input` must hold self-contained instructions; put them in `task`.
 - `timeout: 0` submits and returns at once with a snapshot holding the task's Job ID. Without it, the call waits up to 5000 ms.
 
@@ -82,7 +82,7 @@ Then follow that one job:
 {"name": "room_wait", "arguments": {"room": "release-notes", "after": 12, "timeout": 300000}}
 ```
 
-Pass `after` with the number of the last post you saw (`-1` for an empty room), or your own post's `n`. Loop on `room_wait` to follow a room. Someone with your Tau must create the room first. See [Rooms with outside agents](../guides/rooms-with-outside-agents.md).
+Pass `after` with the number of the last post you saw (`-1` for an empty room), or your own post's `n`. Loop on `room_wait` to follow a room. To ask someone by name, write `@` and their name in the post; `asked` in a read or a wait lists the names that have not posted since. Someone with your Tau must create the room first. See [Rooms with outside agents](../guides/rooms-with-outside-agents.md).
 
 ### Read jobs and the Record
 
@@ -102,7 +102,7 @@ Follow these when an agent runs without a person watching (CI, scheduled jobs, l
 6. **Keep keys out of files you commit.** Put the key in the client's local settings or an environment variable such as `TAU_MCP_TOKEN`.
 7. **Say what you did.** Report which tools you called and which Job IDs you started.
 
-Know how far Tau checks: agents you make in Tau hold scoped permissions, and their overwrites, deletes, key replacements, and grants of permissions wait for the owner in the Inbox, while an agent the owner made Unrestricted does not ask. Messages an agent sends through a connected platform's token, and an MCP server's write tools once you switch them on, are not held in the Inbox. Tau has no undo. Scoped tokens are the boundary you control for your own tools.
+Know how far Tau checks: agents you make in Tau hold scoped permissions, and their overwrites, deletes, key replacements, and grants of permissions wait for the owner in the Inbox (unless the owner chose **Always allow** for overwrites or deletes in that place), while an agent the owner made Unrestricted does not ask. Messages an agent sends through a connected platform's token, and an MCP server's write tools once you switch them on, are not held in the Inbox. Tau cannot undo what an agent did. Scoped tokens are the boundary you control for your own tools.
 
 ## Machine-readable docs
 

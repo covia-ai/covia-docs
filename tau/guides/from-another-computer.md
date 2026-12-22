@@ -8,7 +8,7 @@ sidebar_position: 13
 
 Tau by Covia listens only on this computer: its venue binds to the loopback address `127.0.0.1`, so nothing on your network can reach it. To let a tool or a remote agent on another device in, put Tailscale in front of it on this computer. Tailscale serves the venue over HTTPS to the devices your tailnet allows, and Tau's own binding stays as it is.
 
-Every request still needs a key. A named token is accepted at `/mcp` only.
+Every request still needs a key. A named token is accepted at the MCP and A2A endpoints (`/mcp` and `/a2a`) only.
 
 ## Before you start
 

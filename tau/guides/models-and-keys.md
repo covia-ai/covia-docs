@@ -18,7 +18,7 @@ When you use a hosted provider, each reply sends the context it needs to that pr
 
 ## Providers
 
-Shown in **Settings → Models** in this order. When you switch provider, its first model is selected.
+Shown in **Settings → Models** in this order. When you switch provider, its first model is selected. For Ollama, that is one you have installed.
 
 | Provider (as shown) | Key name | Models offered | Any model id? |
 |---|---|---|---|
@@ -29,7 +29,7 @@ Shown in **Settings → Models** in this order. When you switch provider, its fi
 | DeepSeek | `DEEPSEEK_API_KEY` | DeepSeek V4 Flash, DeepSeek V4 Pro | no |
 | Mistral | `MISTRAL_API_KEY` | Mistral Medium, Mistral Large | no |
 | OpenRouter | `OPENROUTER_API_KEY` | Claude Sonnet 5, GPT-5.4 mini, Gemini 3.5 Flash, DeepSeek V4 Flash, Mistral Medium, Auto (OpenRouter picks) | yes |
-| Ollama (local) | none | Qwen (local), plus models installed in Ollama | yes |
+| Ollama (local) | none | The models installed in Ollama; with none, `qwen3:8b` is suggested | yes |
 | Echo bot (offline, no key) | none | Echo bot (repeats your message) | no |
 
 For OpenRouter and Ollama the **Model** field is editable: type any model id the provider serves. OpenRouter's **Auto** may route a turn to a model without tool calls, which your agent needs, so a pinned model is the safer choice.
@@ -40,9 +40,11 @@ Model operations are named `v/models/<provider>/<model id>`, for example `v/mode
 
 1. Open **Settings → Models** (⌘, on macOS, Ctrl+, elsewhere). After first-run setup it opens for you.
 2. In the **Model** group, set **Provider** and **Model**.
-3. Paste your key into **API key**. The link `Get a <provider> key →` (or `Get an …` before a vowel) opens the provider's key page. If a key is already stored, leave the field blank to keep it ("Paste a new key to replace it (leave blank to keep)").
-4. Choose **Test**. Tau sends the model one short request ("Reply with the single word OK."), using the key in the field or else the stored one. Nothing is saved by a test.
-5. Choose **Save**. Tau shows "Saved. The new key applies from the next message."
+3. Paste your key into **API key**. The link `Get a <provider> key →` (or `Get an …` before a vowel) opens the provider's key page. If a key is already stored, leave the field blank to keep it ("A key is stored; paste a new one to replace it").
+4. Choose **Test**. Tau sends the model one short request ("Reply with the single word OK."), using the key in the field or else the stored one. Nothing is saved by a test. When it passes with a change you have not saved, **Save and start chatting** appears under the answer: it saves what was tested and opens your chat.
+5. Choose **Save**. Tau shows "Saved. The new key applies from the next message.", or "Saved." when you changed only the model.
+
+If you leave the page with a model or key unsaved, Tau asks whether to keep it, with **Save** and **Discard**.
 
 The key goes into the encrypted secret stores of the venue: yours, and the venue operator's, so your agents and Tau's own gods each find their copy. The model choice is kept in the venue store too, and it wins over `chat.llmOperation` in `config.json`.
 
@@ -108,7 +110,7 @@ Each agent you make has its own model. Choose it in the **New agent** form (**+ 
 
 | What you see | Cause and fix |
 |---|---|
-| `Couldn't store the key.` | The venue could not save it. Check Tau is open (not locked) and try again; see `~/.tau/logs/tau.log`. |
+| `Model saved, but the key couldn't be stored. Paste it again and press Save.` | The venue could not save the key. Paste it again; if it fails again, check Tau is open (not locked) and see `~/.tau/logs/tau.log`. |
 | Replies fail after a key change | A new key applies from the next message. Send another. |
 | `No model key is set.` with "ANTHROPIC_API_KEY in the environment reaches only Tau's own helpers" | The environment key does not reach your assistant. Paste the key in **Settings → Models** and save. |
 | `<Model> isn't available from <provider> any more.` | The provider no longer serves that model. Choose another in **Settings → Models**. |

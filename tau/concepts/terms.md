@@ -25,7 +25,7 @@ Tau by Covia uses everyday names on screen. Underneath, each one is a Covia conc
 | **Record** | the list of jobs run for you | job records | [Operations and jobs](/docs/user-guide/app/operations-and-jobs) |
 | **Jobs** | the working view of the same jobs | jobs (`j/`), Job ID | [Operations and jobs](/docs/user-guide/app/operations-and-jobs) |
 | an operation (`v/ops/...`) | something the venue can run | operation | [Operations and jobs](/docs/user-guide/app/operations-and-jobs) |
-| **Inbox** | requests waiting for your decision | HITL requests (`v/ops/hitl/request`) | [HITL](/docs/user-guide/adapters/hitl) |
+| **Inbox** | requests waiting for your decision, and notices of what was done or needs you | HITL requests (`v/ops/hitl/request`) and notifications | [HITL](/docs/user-guide/adapters/hitl) |
 | **Skills** | instructions and tools an agent can load | skill assets (`v/skills/...`, `w/skills/...`) | [Skills](/docs/overview/skills) |
 | **Skill feedback** | reports of where skills fell short | `w/skill-feedback/<id>` | [Skills](./skills.md#skill-feedback) |
 | **Vault** | where secrets and access live | secrets store (`s/`) | [Secrets](/docs/user-guide/adapters/secret) |
@@ -35,6 +35,7 @@ Tau by Covia uses everyday names on screen. Underneath, each one is a Covia conc
 | **Login as you** | a key that acts as you, with everything you can do | venue-signed bearer token (JWT) for the user | [Authentication](/docs/operator-guide/auth) |
 | **Venue operator login** | a key that acts as the venue | venue-signed bearer token for the operator | [Authentication](/docs/operator-guide/auth) |
 | **Permissions** | what a principal may do | capabilities | [Capabilities](/docs/user-guide/capabilities) |
+| **What agents may do** (**Settings → Access**) | who may do each powerful thing, such as making an access token or an envoy | `v/ops/tau/permissions`, abilities such as `tau/token/create` | [Permissions and tokens](./permissions-and-tokens.md) |
 | **Rooms** | shared conversations | rooms adapter state (`x/room/<name>`), `v/ops/room/*` | [Rooms](./rooms.md) |
 | **Workspace** | your shared data | `w/` | [Home and venue](./home-and-venue.md#namespaces-you-will-meet) |
 | **Memory** | what agents know about you, and their own notes | `w/memory` (shared), `n/memory` (per agent) | [Agents](./agents.md) |

@@ -50,6 +50,8 @@ Unknown option --foo (the options are --unlock and --takeover)
 
 If the config file cannot be loaded, Tau shows a dialog starting `Could not load the configuration file` and exits with code 66.
 
+On the default data folder, if data from an older install is in `~/.brightside` and Tau is not set up yet, Tau first offers to bring it over: see [File locations](./file-locations.md#data-from-an-older-install). **Quit** there exits with code 0.
+
 If something already answers on Tau's port:
 
 - On a computer where this data folder has no vault yet (first run), Tau explains that it seems to be running already and exits with code 0. To run two, give the new one another `venue.port`.
@@ -63,6 +65,7 @@ For a launch nobody is sitting at, such as a scheduled task. Tau opens with the 
 |---|---|---|
 | Tau is already running on the port (and `--takeover` is not given) | `Tau is already running on port 8085.` on standard output | 0 |
 | This data folder is not set up | `Tau is not set up yet; run it without --unlock first.` | 1 |
+| Data from an older install is waiting to be brought over | `There is data from before the rename in <folder>: open Tau without --unlock to bring it over.` on standard error, then the message above | 1 |
 | No passphrase is remembered | `No passphrase is remembered; unlock once with 'Store my passphrase in plaintext on this computer' ticked, or run without --unlock.` | 1 |
 | Opening with the remembered passphrase, or starting, fails | the reason, on standard error | 1 |
 
@@ -71,6 +74,8 @@ On Windows, **Settings → General → Startup → Start Tau when I sign in to W
 ### --takeover
 
 Takes over a running Tau without asking, and presses **Open Tau** with the remembered passphrase if there is one. The passphrase dialog still shows progress and accepts the passphrase by hand if the remembered one fails. With `--unlock`, the takeover also happens unattended. The setting **Settings → General → Startup → Take over a Tau that is already running, without asking** does the same on every launch.
+
+Tau leaves the running one alone when that one keeps its data in a newer format than this build reads.
 
 ## --mcp-stdio
 
@@ -102,7 +107,7 @@ When Tau is not running, the bridge starts it with `--unlock`, holding `mcp-star
 java -jar tau.jar --relaunch [path/to/config.json]
 ```
 
-Starts a new Tau with `--unlock --takeover` and exits at once. It is how a local tool, such as the self-improvement loop, brings in a new build without holding a login. A jar is first copied into `<data folder>/run/`, so the build can be replaced while its copy runs. It needs a remembered passphrase.
+Starts a new Tau with `--unlock --takeover` and exits at once. It is how a local tool, such as the self-improvement loop, brings in a new build without holding a login. A jar is first copied into `<data folder>/run/`, so the build can be replaced while its copy runs. It needs a remembered passphrase. Run from your own shell it asks nothing, while the [`v/ops/tau/relaunch`](./operations.md#relaunch) operation asks you before it starts another build.
 
 | Situation | Output | Exit code |
 |---|---|---|

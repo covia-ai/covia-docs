@@ -38,9 +38,9 @@ Paths in the venue start with a short prefix. You see them in skills, token perm
 
 ## Who acts in it
 
-- **You**, the owner: a user of the venue, `<venueDID>:u:<slug>`. The chat and Settings act as you. One venue serves one owner.
+- **You**, the owner: a user of the venue, `<venueDID>:u:<slug>`. The chat and Settings act as you. One venue serves one owner. Only you, and users you add, can sign in.
 - **Your agents**: sub-principals of you, `<your user DID>:g:<agentId>`.
-- **The operator**: the venue itself. It owns the system agents (see [Agents](./agents.md#system-agents)). **Settings → Identity → Switch user** lets you act as the operator for the session; every launch starts as you.
+- **The operator**: the venue itself. It owns the system agents (see [Agents](./agents.md#system-agents)). **Settings → Identity → Switch user** (also reached from the menu under your name at the top right) lets you act as the operator for the session; every launch starts as you.
 - **Outside tools**: they reach the venue with a named token or a login you make (see [Permissions and tokens](./permissions-and-tokens.md)).
 
 ## How it is reached
@@ -49,11 +49,12 @@ Paths in the venue start with a short prefix. You see them in skills, token perm
 |---|---|---|
 | HTTP API | `http://127.0.0.1:8085/api/v1/...` | needs a key, except `GET /api/v1/status` |
 | MCP | `http://127.0.0.1:8085/mcp` | needs a key |
+| A2A | `http://127.0.0.1:8085/a2a`, and `/a2a/<your user DID>/g/<agentId>` for one agent | needs a key |
 | stdio MCP bridge | the `--mcp-stdio` flag (see [CLI](../reference/cli.md)) | for clients that only speak stdio |
 
 The venue binds to `127.0.0.1` and also listens on IPv6 loopback `::1`, so only this computer reaches it. Anonymous access is off. `GET /api/v1/status` answers without a key and gives the venue's name, its DID, and its version. The port, bind address, and other venue settings live under `venue` in `config.json` (see [config.json](../reference/config-json.md)). To reach Tau from another device, see [From another computer](../guides/from-another-computer.md).
 
-Tau does not configure A2A. Agents over A2A and peers' agents are not available yet.
+An outside A2A client can reach your agents at the A2A addresses above. Adding other agents to Tau over A2A, and peers' agents, are not available yet.
 
 ## When the app is closed
 
