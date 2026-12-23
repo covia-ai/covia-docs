@@ -287,7 +287,9 @@ When a message fails, the chat shows what happened, what to try, and where the l
 | `The model's answer couldn't be read.` | Try again, or choose another model |
 | `<provider> didn't answer in time.` | Check your connection, then try again |
 | `Tau couldn't reach <provider>.` | Check your connection, then try again |
-| `The model took too long to answer, so Tau stopped waiting.` | Try again, or ask for a shorter reply |
+| `The connection to <provider> dropped before it answered.` | Send again to try once more |
+| `The connection to <provider> dropped before the reply was finished.` | Send again to try once more. What had arrived stays in the chat, marked `Interrupted` |
+| `The model stopped sending anything, so Tau stopped waiting.` | Try again. **Settings → General → Give up on a silent model** sets how long Tau waits (five minutes to begin with) |
 | `The model provider is busy or limiting how fast you can ask.` | Wait a minute, then send again |
 | `The model provider had a problem on its side.` | Try again in a few minutes |
 | `Couldn't reach the network.` | Check your connection and try again |
@@ -300,13 +302,13 @@ A provider's own words such as "requires X on Y" or "not permitted" are not read
 
 ### A reply is taking too long \{#stop-this-reply}
 
-After about 20 seconds the thinking bubble shows a stop control. It asks **Stop this reply?**:
+After about 20 seconds the thinking bubble shows a stop control. If the model has sent nothing for 30 seconds or more, the bubble says so: `Nothing from the model for …`. It asks **Stop this reply?**:
 
-- **Stop waiting** cancels the chat job only. You can carry on chatting at once; what the assistant is still doing finishes on its own, and its reply appears if it answers.
+- **Stop waiting** ends only the wait. You can carry on chatting at once; what the assistant is still doing finishes on its own, and its reply appears if it answers.
 - **Stop the assistant** also interrupts the step it is running now, such as a tool call that never returns, and frees it for your next message.
 - **Keep waiting** closes the question.
 
-Nothing that already happened is reversed. To cancel a single job, open **Jobs**, select it, and cancel it there ([Record and jobs](../concepts/record-and-jobs.md)).
+Nothing that already happened is reversed. To cancel a single job, open **Jobs**, select it, and cancel it there. Cancelling a chat's job stops the assistant's work on that reply ([Record and jobs](../concepts/record-and-jobs.md)).
 
 ## Skills
 

@@ -22,7 +22,7 @@ Shown in **Settings → Models** in this order. When you switch provider, its fi
 
 | Provider (as shown) | Key name | Models offered | Any model id? |
 |---|---|---|---|
-| Anthropic | `ANTHROPIC_API_KEY` | Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, Claude Haiku 5.5, and the previous Claude Opus 5, Claude Sonnet 5, Claude Haiku 4.5 | no |
+| Anthropic | `ANTHROPIC_API_KEY` | Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Fable 5.1, Claude Haiku 5.5, and the previous Claude Opus 5, Claude Sonnet 5, Claude Haiku 4.5 | no |
 | OpenAI | `OPENAI_API_KEY` | GPT-5.6, GPT-5.4 mini | no |
 | Grok (xAI) | `XAI_API_KEY` | Grok 4.3, Grok 4.5 | no |
 | Gemini (Google) | `GOOGLE_API_KEY` | Gemini 3.6 Flash, Gemini 3.5 Flash | no |
@@ -34,7 +34,7 @@ Shown in **Settings → Models** in this order. When you switch provider, its fi
 
 For OpenRouter and Ollama the **Model** field is editable: type any model id the provider serves. OpenRouter's **Auto** may route a turn to a model without tool calls, which your agent needs, so a pinned model is the safer choice.
 
-Model operations are named `v/models/<provider>/<model id>`, for example `v/models/anthropic/claude-sonnet-5-5`.
+Model operations are named `v/models/<provider>/<model id>`, for example `v/models/anthropic/claude-sonnet-5-6`.
 
 ## Add a key and choose a model
 
@@ -72,7 +72,7 @@ Stored keys are listed under **Vault → Secrets** (also **Settings → Secrets*
 
 ## The default model
 
-A new install uses `v/models/anthropic/claude-sonnet-5-5`, which needs an Anthropic key. Until a model can answer, Tau says so in the dialog after each start.
+A new install uses `v/models/anthropic/claude-sonnet-5-6`, which needs an Anthropic key. Until a model can answer, Tau says so in the dialog after each start.
 
 To change the default without the app, set `chat.llmOperation` in `~/.tau/config.json` and restart. A model chosen in **Settings → Models** still takes precedence.
 
@@ -98,7 +98,7 @@ The app works end to end and every reply repeats your message. It is useful for 
 
 ## Models for other agents
 
-Each agent you make has its own model. Choose it in the **New agent** form (**+ Agent** on the Agents screen) or later in the agent's settings. See [Agents](../concepts/agents.md).
+Each agent you make has its own model. Choose it in the **New agent** form (**+ Agent** on the Agents screen) or later in the agent's settings. An agent your assistant makes uses your assistant's model unless it was given one of its own. See [Agents](../concepts/agents.md#agents-your-assistant-makes).
 
 ## Check it worked
 
@@ -125,7 +125,7 @@ Paste this into your coding agent:
 
 ```text
 Help me choose and configure the model for Tau by Covia.
-1. Read ~/.tau/config.json (Windows: %USERPROFILE%\.tau\config.json) and tell me the current chat.llmOperation, or that it is unset (default v/models/anthropic/claude-sonnet-5-5). Do not add API keys to this file.
+1. Read ~/.tau/config.json (Windows: %USERPROFILE%\.tau\config.json) and tell me the current chat.llmOperation, or that it is unset (default v/models/anthropic/claude-sonnet-5-6). Do not add API keys to this file.
 2. Ask which provider I want. Tell me its key name (ANTHROPIC_API_KEY, OPENAI_API_KEY, XAI_API_KEY, GOOGLE_API_KEY, DEEPSEEK_API_KEY, MISTRAL_API_KEY, OPENROUTER_API_KEY; none for Ollama or the echo bot).
 3. Tell me to paste the key myself in Tau's Settings → Models, choose Test, then Save. Never ask me for the key or print it.
 4. If I want no key at all for now, set chat.llmOperation to "v/test/ops/llm" (the echo bot) and tell me to restart Tau.

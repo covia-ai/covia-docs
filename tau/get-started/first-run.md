@@ -83,11 +83,13 @@ Type a message and press **Enter** to send it. **Shift+Enter** (or **Ctrl+Enter*
 - **With a model and key**, your agent replies in the chat. Try "What can you help me with on this computer?". It loads skills for a task and keeps short notes of your preferences across conversations.
 - **With the echo bot**, the reply repeats your message.
 
-If a reply takes a while, a small stop control appears on the "thinking" bubble after about 20 seconds. It asks **Stop this reply?** with three choices:
+The reply appears as the model writes it. If it takes a while, a small stop control appears on the "thinking" bubble after about 20 seconds. It asks **Stop this reply?** with three choices:
 
 - **Stop waiting**: you can carry on chatting at once; whatever the assistant is still doing finishes on its own, and its reply appears if it answers.
 - **Stop the assistant**: also ends what it is doing now, such as a tool call that never returns.
 - **Keep waiting**: closes the question.
+
+A model that goes quiet or a reply that breaks off is explained in [Chats and sessions](../concepts/chats-and-sessions.md#silent-model).
 
 Stopping reverses nothing that already happened.
 

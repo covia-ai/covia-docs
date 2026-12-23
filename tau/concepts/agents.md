@@ -31,7 +31,11 @@ Right-click an agent for **Open**, **Agent info**, **Permissions…**, **Copy id
 
 **Create here** opens the **New agent** dialog: **Name**, **Starting point**, **Instructions**, **What it may do**, and **Model**. The instructions open every turn, scheduled runs included, and you can change them later on the agent's **Agent** tab. The model uses the keys already stored in **Settings → Models**. **What it may do** says in a sentence what the starting point allows, for example "It can read your workspace and files, keep notes, and ask you things in the Inbox. It checks with you before it overwrites or deletes anything. The full list is on its page."
 
-The agent's id is the name you typed, with any character a path cannot carry turned into `-`. The id never changes.
+Tau shows the agent under the name you typed. Its id is made from that name in plain letters, digits, `.`, `-`, and `_`: accents are dropped ("José María" becomes `Jose-Maria`), anything else becomes `-`, and a number is added when another agent has that id. A name with no Latin letter or digit gets the id `agent`, then `agent-2`, and so on. The id never changes. If you already have an agent shown by exactly that name, Tau opens it.
+
+### Agents your assistant makes \{#agents-your-assistant-makes}
+
+Your assistant can make agents to help it, once you approve any permissions it gives them. An agent it makes without a model of its own answers on the model you chose for your assistant, and follows it when you choose another. The helper's page shows that model. Neither the assistant nor the helper sees the key, and the permission covers only that model at its provider. The assistant's page lists it as "Let agents it makes use the model you chose for it, without seeing the key".
 
 ### Templates
 
@@ -54,7 +58,7 @@ An overwrite or a delete in a place the card can name also offers **Always allow
 
 ### What every agent you make shares
 
-Every agent Tau makes for you gets the same setup: the skill sources `w/skills` and `v/skills/tau-root` (in that order), a small set of starting tools (reading the venue, editing memory, reporting skill feedback, compacting its chat), your shared memory `w/memory`, its own private `n/memory`, and a context load that tells it who you are and the time. Each agent can take tasks, so a request, a schedule, or another agent can hand it work.
+Every agent Tau makes for you gets the same setup: the skill sources `w/skills` and `v/skills/tau-root` (in that order), a small set of starting tools (reading the venue, editing memory, reporting skill feedback, compacting its chat), your shared memory `w/memory`, its own private `n/memory`, and a context load that tells it who you are, and the day, date, and time zone when the chat began. Each agent can take tasks, so a request, a schedule, or another agent can hand it work.
 
 What it knows about you in `w/memory` is shared with your other agents. Its `n/memory` is its own.
 

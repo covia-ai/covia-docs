@@ -17,7 +17,7 @@ Your agent is an agent record in your venue (your **Home**, see [Home and venue]
 |---|---|---|
 | Name and Agent ID | Shown as `Tau` by default; its id comes from `chat.agentId` in `config.json` (default `"Tau"`), and its Agent ID is `<your user DID>:g:Tau` | `<your user DID>/g/Tau` in your venue |
 | Instructions | A built-in system prompt, or your own from `chat.systemPrompt` in `config.json` | the agent record |
-| Model | The model you pick in **Settings → Models**; until you pick one, `chat.llmOperation` (default `v/models/anthropic/claude-sonnet-5-5`) | the venue store |
+| Model | The model you pick in **Settings → Models**; until you pick one, `chat.llmOperation` (default `v/models/anthropic/claude-sonnet-5-6`) | the venue store |
 | Memory | What it knows about you, shared with your other agents (`w/memory`), plus its own private notes (`n/memory`) | the encrypted store |
 | Skills | Instructions and tools it can load when a task calls for them | see [Skills](./skills.md) |
 | Chats | Its conversations with you and with anything else that reaches it | see [Chats and sessions](./chats-and-sessions.md) |
@@ -33,7 +33,7 @@ In practice it can:
 - read your workspace (`w/`), its own notes, and the file folders Tau gives it (`~/.tau/files`, `~/.tau/code`, and the read-only `~/.tau/logs`), and write to them;
 - read public web pages and search the web through Tau, with no key of its own (a search needs a [search key](../guides/connect-your-tools.md#web-search));
 - use the platforms you connect, each key only at its own platform's address ([Connect your tools](../guides/connect-your-tools.md)), and the MCP tools you switch on;
-- make, ask, and message your other agents, run your schedules, and take part in rooms;
+- make agents of its own to help, which answer on [the model you chose for it](./agents.md#agents-your-assistant-makes); ask and message your other agents, run your schedules, and take part in rooms;
 - ask you for a decision, or leave you a notice, through the [Inbox](./inbox.md);
 - make an envoy for a remote agent, once you approve it, or without asking if your settings allow ([Remote agents](../guides/remote-agents.md));
 - hand coding work to Claude Code on this computer, if Claude Code is installed and you have turned coding jobs on in **Settings → Connections → Claude Code**, or declared a project in `config.json`. Claude Code then runs as your computer account, outside the venue's checks (see [Permissions and tokens](./permissions-and-tokens.md#what-sits-outside-the-checks)).

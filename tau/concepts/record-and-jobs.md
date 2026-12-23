@@ -48,7 +48,7 @@ Select a job and choose **Details** to see its operation, when it started and fi
 | **Message…** (**Send a message…** in the details) | sends a message to a job that accepts one |
 | **Cancel…** | cancels the job |
 
-Each action goes through Covia's job operations as you, and appears only when the job allows it. A job that timed out cannot be resumed or retried; cancel it to close it. Cancelling stops further work; it does not reverse what the job already did.
+Each action goes through Covia's job operations as you, and appears only when the job allows it. A job that timed out cannot be resumed or retried; cancel it to close it. Cancelling a chat's job stops the agent's work on that reply. Cancelling stops further work; it does not reverse what the job already did.
 
 Looking at either screen runs nothing. Each action you take leaves its own job record.
 

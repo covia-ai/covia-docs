@@ -62,6 +62,7 @@ The two-address rule covers the app adapter only. Web reading (`v/ops/tau/fetch`
 | `v/ops/tau/answer-approval` | Answer an approval request for the owner | no | `id*`, `approve*`, `reason` | `id`, `approved` |
 | `v/ops/tau/warn-owner` | Warn the owner of a threat | no | `title*`, `description*` | `notice` |
 | `v/ops/tau/confirm-change` | Confirm a change | yes | `operation*`, `input`, `caller*` | `allowed`, `approved` |
+| `v/ops/tau/confirm-model` | Confirm a model call | yes | `operation*`, `input`, `caller*` | `allowed` |
 | `v/ops/tau/trusted-sites` | Change the owner's web reading settings | no | `action*`, `site`, `chat`, `ticket*` | `action`, `trustedSites` |
 
 ### info
@@ -178,10 +179,14 @@ The gate on an agent's writes and deletes. Covia runs it for each call an agent 
 - A write that makes something new goes ahead (`allowed: true`).
 - An overwrite, a delete, giving an agent permissions, or storing a key under a name a connected platform uses raises an approval in your Inbox and waits about 20 seconds. So does an operation whose effect Tau cannot tell. Approved, the call goes ahead (`approved: true`). Unanswered, it is refused with a message that begins `Waiting for the owner's approval in the Inbox`, and nothing changes; once you approve, the agent can make the same call again. Declined, it is refused with `The owner declined to <what>. Nothing was changed.` A request left unanswered closes after seven days, and the agent is told `The owner did not answer in time whether to <what>. Nothing was changed. Ask again only if it is still needed.`
 - For an overwrite or a delete in a place Tau can name, such as one folder of your workspace or one folder root, the request also offers **Always allow**. That agent then makes that kind of change there without asking. The agent's page lists these under **Always allowed**, where you can take one back.
-- An agent's own notes (`n/`) and `w/memory` never ask.
+- An agent's own notes (`n/`) and `w/memory` never ask. The memory operation called without a path uses `w/memory`.
 - Permissions only you can give, such as Unrestricted, are refused outright, with a message that begins `Refused:` and ends `Nothing was changed.`
 
 Scheduled runs, with nobody at the window, wait in the Inbox the same way.
+
+### confirm-model
+
+The gate on the model your assistant shares with the agents it makes. Covia runs it for each such call. It lets through a call of the model the caller itself runs on, with the same provider options, and refuses any other. You do not call it yourself. See [Agents your assistant makes](../concepts/agents.md#agents-your-assistant-makes).
 
 ### trusted-sites
 

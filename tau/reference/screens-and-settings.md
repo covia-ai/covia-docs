@@ -89,7 +89,7 @@ So **Settings → Access** and **Vault → Access** are the same panel.
 
 | Group | Controls (as shown) |
 |---|---|
-| Chat | **New chat**, **Refresh conversations** |
+| Chat | **New chat**, **Refresh conversations**; **Give up on a silent model** (see below) |
 | Account | **Change name…**, **Lock** |
 | Startup | **Take over a Tau that is already running, without asking**; **Open Tau with my stored passphrase, without asking**; **Start Tau when I sign in to Windows** (Windows only) |
 | Voice | **Read replies aloud**; **Send when I pause** |
@@ -97,6 +97,8 @@ So **Settings → Access** and **Vault → Access** are the same panel.
 | Data store | **On disk** (the store's size); **Compact it the next time Tau starts**; **Remove kept files…**; **Back up now**; **Delete backups…** |
 | Advanced | **Open dashboard**, **Open settings file**, **Open logs folder**, **About** |
 | Application | **Quit Tau** |
+
+**Give up on a silent model** is how long your agents wait while a model sends nothing at all: 1, 2, 5 (the default), 10, 30, or 60 minutes. Anything the model sends starts the count again, so a long reply is not cut off. It applies to every agent you have, to the system agents, and to agents you make later. If an agent could not take the change, Tau names it.
 
 **Back up now** copies the store and what opening it needs into `~/.tau/backups/`; your passphrase and access tokens are never copied. **Delete backups…** deletes every snapshot, after asking: each still opens with the passphrase it was taken with, so delete them after setting a new one. It cannot be undone. See [File locations](./file-locations.md#backups).
 
@@ -146,10 +148,10 @@ Stopping a reply asks `Stop this reply?` with three choices:
 | Choice | Effect |
 |---|---|
 | Stop the assistant | Interrupts the step the assistant is running. |
-| Stop waiting | Cancels this reply's chat job only. |
+| Stop waiting | Ends only the wait. The assistant's work runs on, and its reply appears in the chat if it answers. |
 | Keep waiting | Closes the question. |
 
-Nothing is undone by either stop.
+Nothing is undone by either stop. In a chat you came back to, or one where something else started the work, it asks `Stop the assistant?`, with only **Stop the assistant** and **Keep waiting**.
 
 ## Related
 

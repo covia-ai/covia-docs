@@ -86,7 +86,7 @@ This is the file Tau writes when none exists, quoted exactly from the code (`App
 		// (Settings → Models) is kept in the venue store
 		// and takes precedence over this key.
 		// Use "v/test/ops/llm" for an offline echo bot.
-		"llmOperation": "v/models/anthropic/claude-sonnet-5-5"
+		"llmOperation": "v/models/anthropic/claude-sonnet-5-6"
 		// How the assistant should behave. Leave it out to use Tau's
 		// default persona (a warm, private personal assistant):
 		// ,"systemPrompt": "You are Tau, ..."
@@ -226,7 +226,7 @@ Point Covia at an Ollama server on another port:
 |---|---|---|---|
 | `chat.agentId` | string | `"Tau"` | The id of the agent the chat window talks to. It is created on first use at `<your DID>/g/<agentId>`. Set it before starting if an existing assistant has another id. An assistant brought over from an older install keeps its id, `Brightside`, without this key. |
 | `chat.operation` | string | `"v/ops/llmagent/chat"` | The agent's transition operation. |
-| `chat.llmOperation` | string | `"v/models/anthropic/claude-sonnet-5-5"` | The model operation used for replies. A model chosen in **Settings → Models** is kept in the store and wins over this key. `"v/test/ops/llm"` is the offline echo bot. |
+| `chat.llmOperation` | string | `"v/models/anthropic/claude-sonnet-5-6"` | The model operation used for replies. A model chosen in **Settings → Models** is kept in the store and wins over this key. `"v/test/ops/llm"` is the offline echo bot. |
 | `chat.systemPrompt` | string | unset | Replaces Tau's default persona. Leave it out to keep the default, a private assistant on your own computer that treats anyone but you as an outside party and asks you, through the Inbox when you are away, before sharing your private material or doing anything irreversible, outward-facing, or costly. |
 
 These settings are applied again at every start.

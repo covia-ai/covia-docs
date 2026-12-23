@@ -21,7 +21,7 @@ A message from a connected tool or a channel is captioned with where it came fro
 
 ## Sending and stopping
 
-**Enter** sends; **Shift+Enter** or **Ctrl+Enter** adds a new line. While the agent is working, its progress shows in a bubble with the reply's running time, and a tool call that has run for ten seconds gets a row of its own with its name, its own time, and **Stop step**, which ends that step alone; the reply carries on without its result. The stop control asks **Stop this reply?** with three choices:
+**Enter** sends; **Shift+Enter** or **Ctrl+Enter** adds a new line. The reply appears in the chat as the model writes it. While the agent is working, its progress shows in a bubble with the reply's running time, and a tool call that has run for ten seconds gets a row of its own with its name, its own time, and **Stop step**, which ends that step alone; the reply carries on without its result. The stop control asks **Stop this reply?** with three choices:
 
 | Choice | What happens |
 |---|---|
@@ -29,7 +29,19 @@ A message from a connected tool or a channel is captioned with where it came fro
 | **Stop waiting** | lets you carry on chatting at once; the agent's own work keeps running, and if it answers, the reply appears in the chat |
 | **Keep waiting** | closes the question and carries on |
 
-What a finished step did stays done. Every turn is a job, so you can also see and cancel it on the Jobs screen (see [The Record and jobs](./record-and-jobs.md)).
+What a finished step did stays done. Every turn is a job, so you can also see it on the Jobs screen. Cancelling a chat's job there stops the agent's work on that reply (see [The Record and jobs](./record-and-jobs.md)).
+
+If you open another chat or another agent while a reply is on its way, the bubble is there again when you come back, with the same running time and the reply so far. It also shows for work something else started in that chat, such as a queued message. There the stop control asks **Stop the assistant?**, with **Stop the assistant** and **Keep waiting**.
+
+### When a model goes quiet \{#silent-model}
+
+A reply has no time limit while the model keeps sending something. After 30 seconds with nothing at all, the bubble says `Nothing from the model for …` and offers the stop control. After five minutes of silence the reply fails. To change that, use **Settings → General → Give up on a silent model**; it applies to all your agents and to Tau's own system agents. Thinking counts as sending something, even when the provider does not show it.
+
+Tau does not send your message again by itself after a failure. Send another message when you want to try again.
+
+### When a reply breaks off \{#interrupted-reply}
+
+If the connection drops part way, or you stop the assistant while it is writing, what had arrived stays in the chat, marked `Interrupted: the rest of this reply never arrived.` The assistant knows that reply was cut short, so you can ask it to carry on.
 
 ## Inspecting a chat
 

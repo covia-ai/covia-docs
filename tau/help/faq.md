@@ -23,7 +23,7 @@ In a folder called `.tau` in your home folder (`~/.tau`; on Windows `%USERPROFIL
 
 ### Which models can I use? \{#models}
 
-Anthropic, OpenAI, Grok (xAI), Gemini (Google), DeepSeek, Mistral, and OpenRouter with your own key; local models through Ollama with no key; and the offline echo bot for trying the app. The default is Anthropic's Claude Sonnet 5.5. Choose in **Settings → Models**, and use **Test** before you rely on a key. See [Models and keys](../guides/models-and-keys.md).
+Anthropic, OpenAI, Grok (xAI), Gemini (Google), DeepSeek, Mistral, and OpenRouter with your own key; local models through Ollama with no key; and the offline echo bot for trying the app. The default is Anthropic's Claude Sonnet 5.6. Choose in **Settings → Models**, and use **Test** before you rely on a key. See [Models and keys](../guides/models-and-keys.md).
 
 ### Does it work offline? \{#offline}
 
