@@ -62,6 +62,14 @@ A skill of yours with the same name as a shipped skill takes its place for your 
 
 Edit the file and restart Tau: the changed skill is written over the imported copy. Deleting the file does **not** remove the imported skill, because import never deletes. Remove it as described under [Delete a skill](#delete-a-skill).
 
+## Write one on the Skills screen
+
+1. Open **Skills** (⌘8 on macOS, Ctrl+8 elsewhere) and open **Your skills**.
+2. Choose **New skill…** and name it in lower-case letters, digits, and hyphens, such as `weekly-report`.
+3. Choose **Edit**, fill in what it is for (one line your assistant sees before loading it) and the instructions, and choose **Save**.
+
+To change one of Tau's own skills, open it and choose **Copy to edit**. The copy goes to **Your skills**, and your assistant uses it in place of the original. A skill imported from `~/.tau/skills` is changed in its file instead.
+
 ## Ask your agent to write one
 
 Your agent can write and refine its own skills, using its shipped skill-authoring skill. Ask it in plain words:

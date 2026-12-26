@@ -32,10 +32,20 @@ The store cannot be opened without the seed behind your identity, and the phrase
 
 Tau copies its data store into `backups/` in your data folder:
 
-- **Before a new build first opens the store.** A build is known by its version and when it was built. Starting a build that has not opened this store before makes a backup first, with the store still closed, before any upgrade of the store's format runs. The folder is named `<yyyyMMdd-HHmmss>-before-<version>`, where the version is that of the new build about to open the store. The start-up progress shows "Backing up the data store before upgrading…".
+- **Before a new build first opens the store.** A build is known by its version and when it was built. Starting a build that has not opened this store before makes a backup first, with the store still closed, before any upgrade of the store's format runs. The folder is named `<yyyyMMdd-HHmmss>-before-<version>`, where the version is that of the new build about to open the store. The start-up progress shows "Backing up the data store before upgrading…". An upgrade makes one backup, however many starts it takes.
 - **When you ask.** **Settings → General**, under **Data store**, **Back up now**. The folder is named `<yyyyMMdd-HHmmss>-now`. Tau says: `Backed up to <folder>. The last 5 backups are kept; your passphrase and access tokens are never copied.`
 
-The newest **five** backups are kept; making a sixth removes the oldest. A first run, with no store yet, makes none.
+The newest **five** backups are kept, and with them the latest one from before an upgrade that changed how the store is written, because an older Tau can open only that one. **Open backups folder**, beside **Back up now**, shows them in your file manager. A first run, with no store yet, makes none.
+
+### When a backup can't be made \{#no-backup}
+
+If Tau can't make the backup before an upgrade, for example because the disk is full, it asks before it opens the store. Nothing has changed at that point:
+
+- **Try again**, once you have freed some space. The backup needs as much free space as your data takes now.
+- **Go on without a backup**. You may then be unable to go back to the version you had.
+- **Quit**.
+
+A start with nobody to ask (`--unlock`) stops and gives the reason.
 
 Each backup holds:
 
@@ -44,7 +54,7 @@ Each backup holds:
 | `venue.etch` | `unlock.passphrase` (your remembered passphrase) |
 | `identity.enc` | `tool-token.json` and `operator-token.json` (kept logins) |
 | `vault.salt` | `keys.enc` |
-| `config.json`, `prefs.properties`, `file-roots.json`, `trusted-sites.json` | |
+| `config.json`, `prefs.properties`, `file-roots.json`, `trusted-sites.json`, and an older install's `identity.json` | |
 
 So opening a backup takes your passphrase or your recovery phrase, as the store itself does.
 

@@ -43,27 +43,27 @@ Each screen has **Back** and a main button; **Enter** presses the main button. N
 4. **Your recovery phrase** (new identity). Tau shows twelve words. Write them down in order and keep them somewhere safe, away from this computer, then choose **I've saved it**. A **Copy** button exists; a phrase on the clipboard can be read by other programs, so paper is safer.
 5. **Confirm your phrase.** Type the two words Tau asks for (for example **Word #3** and **Word #9**) and choose **Continue**. A mismatch shows `Those words don't match; check your phrase.`
 
-   If you chose to import instead, **Import your recovery phrase** takes the 12 or 24 words from another Tau (or another BIP39 phrase) in place of steps 4 and 5. An invalid phrase shows `That's not a valid recovery phrase.`
+   If you chose to import instead, **Import your recovery phrase** takes a phrase of twelve to twenty-four words from another Tau (or another BIP39 phrase) in place of steps 4 and 5. If Tau's data is already on this computer, the phrase must open that data before anything is saved. An invalid phrase shows `That's not a valid recovery phrase.`
 
 6. **What should I call you?** Type your name in **Your name**. Under the field, your new identity appears as a generated mark and a short fingerprint. You can change the name later; your identity stays the same.
-7. Choose **Finish**. Tau shows `Setting things up…`, saves your identity and passphrase, starts your Home (the venue on this computer), and opens your chat.
+7. Choose **Finish**. Tau shows `Setting things up…`, saves your identity and passphrase, starts your Home (the venue on this computer), and goes on to the last step, [choosing a model](#choose-a-model).
 
 ### Your recovery phrase and your store
 
 The recovery phrase reproduces your identity, and with it the key that opens your store. Together with your store (`~/.tau`), it brings everything back: conversations, memory, skills, and saved keys. The phrase alone, without the store, restores your identity only. No one else holds a copy: there is no recovery service and no backdoor. Keep backups of your data as well (see [Backups and recovery](../guides/backups-and-recovery.md)).
 
-## Choose a model
+## Choose a model \{#choose-a-model}
 
-Once the chat is up, Tau opens **Settings → Models** in front of it.
+For the last step of setup, Tau opens **Settings → Models**.
 
 1. Under **Model**, pick a **Provider** and a **Model**. The first model listed for each provider is its default.
 2. Paste the provider's key in **API key**. **Get a `<Provider>` key →** (or **Get an** …, before a vowel) opens the provider's page for making one. For a provider that needs no key, the field reads `No key needed for this provider`.
 3. Choose **Test**. Tau sends the model one short request with that key. The key is not saved by testing.
-4. Choose **Save**. The note reads `Saved. The new key applies from the next message.` After a test that works, **Save and start chatting** does the same and opens your chat. If you leave the page without saving, Tau asks **Use `<model>`?** (or **Save your `<Provider>` key?**, when you only typed a key) with **Save** and **Discard**.
+4. Choose **Save and start chatting**. Tau saves the model and key and opens your chat, with the cursor in the message box. If the provider needs a key and there is none, Tau says so and stays on the page. When you come back to this page later, the button is **Save**, and **Save and start chatting** appears after a test that works. If you leave the page without saving, Tau asks **Use `<model>`?** (or **Save your `<Provider>` key?**, when you only typed a key) with **Save** and **Discard**.
 
 The key is stored encrypted in your venue's secret store, never in `config.json`.
 
-To try Tau with no key, choose the provider **Echo bot (offline, no key)** and **Save**. Every reply then echoes what you sent; everything else in the app works end to end. Pick a real model here later.
+To try Tau with no key, choose the provider **Echo bot (offline, no key)** and **Save and start chatting**. Every reply then echoes what you sent; everything else in the app works end to end. Pick a real model here later.
 
 You can also close the page without saving. You are in either way, and until a model can answer, Tau says so when it starts: `No <provider> API key is set, so <model operation> can't answer yet. Add the key in Settings → Models and it takes effect straight away.`
 
@@ -77,6 +77,8 @@ You can also close the page without saving. You are in either way, and until a m
 Each result is followed by the venue's reason, including the provider's own error. More on providers, models, and keys: [Models and keys](../guides/models-and-keys.md).
 
 ## Your first reply
+
+A new chat offers three things to try, each of which works with nothing connected. Choosing one puts it in the message box for you to change or send; nothing is sent for you.
 
 Type a message and press **Enter** to send it. **Shift+Enter** (or **Ctrl+Enter**) starts a new line.
 
@@ -125,7 +127,7 @@ With it stored, **Settings → General → Startup → Open Tau with my stored p
 
 ### Forgot your passphrase \{#forgot-your-passphrase}
 
-Choose **Forgot passphrase?** on the **Welcome back** window. In **Recover Tau**, enter your 12 or 24 words and a new passphrase twice, then choose **Recover**. Tau checks the phrase against your existing store before it changes anything, then reopens the store with the new passphrase. Your chats, memory, and saved API keys come back as they were.
+Choose **Forgot passphrase?** on the **Welcome back** window. In **Recover Tau**, enter your recovery phrase and a new passphrase twice, then choose **Recover**. Tau checks the phrase against your existing store before it changes anything, then reopens the store with the new passphrase. Your chats, memory, and saved API keys come back as they were.
 
 ### Lock
 

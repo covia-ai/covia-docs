@@ -22,7 +22,7 @@ Your agent is an agent record in your venue (your **Home**, see [Home and venue]
 | Skills | Instructions and tools it can load when a task calls for them | see [Skills](./skills.md) |
 | Chats | Its conversations with you and with anything else that reaches it | see [Chats and sessions](./chats-and-sessions.md) |
 
-The id never changes once the agent exists. Renaming yourself, or changing the agent's display name, does not move its memory or chats.
+Your agent is made by its first message; until then its page says it hasn't started. The id never changes once the agent exists. Renaming yourself, or changing the agent's display name, does not move its memory or chats.
 
 ## What it can do
 

@@ -17,7 +17,18 @@ An agent sees a skills index: one description line per skill. The description is
 - **Unloading** removes its tools and children, but instructions already in the conversation stay in its history.
 - **Pinned** skills load in every session and are rebuilt after compaction. Agents made from the Research, Software development, and Writing & editing templates pin `research`, `coding`, and `writing`.
 
-To see what an agent can discover, open the **Skills** screen (**⌘8** / **Ctrl+8**) while that agent is the one you have open. Each skill shows its **Name**, **Path**, **Directory** (the skillset or parent it is filed under), **What it is for** (its description), **Tools it grants**, and **What it reveals**. A skill marked shadowed has a skill of the same name earlier in the search order. To see what a session has loaded, open the chat's **Context** view, tabs **Skills** and **Loaded** (see [Chats and sessions](./chats-and-sessions.md#the-context-view)).
+To see what an agent can discover, open the **Skills** screen (**⌘8** / **Ctrl+8**) while that agent is the one you have open. Each directory and each skill is a page of its own, with a path along the top that leads back. A skill's page shows:
+
+- **State** (**Available**, or **Shadowed** when a skill of the same name comes earlier in the search order), and how many tools and further skills it brings;
+- **What it is for**, its description;
+- **Instructions**, folded until you open them;
+- **Tools it grants**, by name;
+- **Agents that can find it**, the agents of yours whose skill libraries lead to it;
+- **What it leads to**, each a row that opens.
+
+Looking at a skill here never loads it into a chat.
+
+To see what a session has loaded, open the chat's **Context** view, tabs **Skills** and **Loaded** (see [Chats and sessions](./chats-and-sessions.md#the-context-view)).
 
 ## Where skills come from
 
@@ -34,14 +45,19 @@ Tau ships its skill library inside the app and installs it under `v/skills/tau/.
 
 | Entry skill | What it leads to |
 |---|---|
-| `interactions` | talking with you, past chats, voice, asking for approval, delegating to agents, rooms, and remote agents |
-| `work` | writing, research, coding, planning, files, and automation |
+| `interactions` | what it can do for you, past chats, remembering what you prefer, voice, and asking for a decision or approval |
+| `collaboration` | handing work to your other agents, making agents, rooms, remote agents, and A2A |
+| `work` | writing, research, coding, planning, notes, reading documents, tables, files, and automation |
 | `integrations` | connected services, websites with APIs, messaging bots, and MCP tool servers |
 | `covia-grid` | operations across venues, jobs, assets, and lattice data |
-| `system` | finding your way round Tau's window, diagnostics and logs, administration, writing skills, and self-improvement |
+| `system` | Tau's window, the model in use, what each agent may do, approvals, backups, diagnostics and logs, administration, writing skills, and self-improvement |
 | `security` | secrets, privacy, permissions, and access tokens |
 
-Some of the skills they reveal come from the venue's own library, such as `v/skills/root/agents`. Only the venue writes `v/`, so you cannot edit a shipped skill in place; write one of your own with the same name to shadow it.
+Some of the skills they reveal come from the venue's own library, such as `v/skills/root/agents`. Only the venue writes `v/`, so you cannot edit a shipped skill in place. Choose **Copy to edit** on its page to make a copy in **Your skills**: your copy takes the original's place for your assistant, and an upgrade leaves it alone.
+
+### Skills you write yourself
+
+On the Skills screen, **Your skills** has **New skill…**, and each skill of your own has **Edit**, which changes its description and instructions where they are shown. **Save** is refused if the skill changed after you began, and what you typed is kept. Leaving with unsaved changes asks first. A skill imported from a file is changed in its file: its page names the file and offers no **Edit**.
 
 ### Skills your agent writes
 

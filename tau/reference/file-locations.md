@@ -50,7 +50,7 @@ Paths are relative to the data folder.
 | `themes/` | Extra `*.theme.json` themes (**Settings → Theme → Open themes folder**). | no |
 | `run/` | The copy of the jar a relaunch started from. Earlier copies are removed at the next relaunch. | no |
 | `backups/<yyyyMMdd-HHmmss>-<reason>/` | Snapshots of the store and what opening it needs. Owner-only permissions on macOS and Linux. See below. | yes (the store) |
-| `last-build` | Names the build that last opened the store. | no |
+| `last-build` | Names the build that last opened the store, and the format it left the store in. | no |
 | `soak/` | Only when `"soak": true` is set in `config.json`: a soak's samples, events, daily summaries, and report ([reference](./config-json.md#top-level-keys)). Safe to delete. | no |
 | `character/` | Optional: a character pack, put here by **Settings → Theme → Add character pack…**. Deleting it brings back the one an installed release carries, or the τ glyph. | no |
 | `cache/speech/` | The speech models and engine libraries that voice typing and reading aloud download once you agree. Safe to delete. | no |
@@ -64,7 +64,7 @@ Tau takes a snapshot into `backups/`:
 - automatically, when a new build first opens the store, as `<stamp>-before-<version>`;
 - when you choose **Settings → General → Data store → Back up now**, as `<stamp>-now`.
 
-Each snapshot holds the store and, when present, `identity.enc`, `vault.salt`, `config.json`, `prefs.properties`, `file-roots.json`, and `trusted-sites.json`. It never copies `unlock.passphrase`, `tool-token.json`, `operator-token.json`, or `keys.enc`. On macOS and Linux the `backups/` folder, each snapshot, and every file in it are readable by you alone; on Windows they take your user's own permissions. The last five snapshots are kept.
+Each snapshot holds the store and, when present, `identity.enc`, `vault.salt`, `config.json`, `prefs.properties`, `file-roots.json`, `trusted-sites.json`, and an older install's `identity.json`. It never copies `unlock.passphrase`, `tool-token.json`, `operator-token.json`, or `keys.enc`. On macOS and Linux the `backups/` folder, each snapshot, and every file in it are readable by you alone; on Windows they take your user's own permissions. The last five snapshots are kept, and the latest from before an upgrade that changed how the store is written.
 
 Each snapshot still opens with the passphrase it was taken with, even after you set a new one. **Settings → General → Data store → Delete backups…** deletes every snapshot, after asking. It cannot be undone.
 

@@ -52,6 +52,20 @@ In order, with the hint the app shows. Screens about the wider network carry a g
 
 **Home** is your own venue: the screen shows your main conversation there, and its list of conversations is **Chats** (each chat is a session underneath). **Vault** has three tabs: **Secrets**, **Access**, and **Passphrase**.
 
+### The Peers map \{#peers-map}
+
+**Peers** shows your Home, its users, their agents, and any peers you have saved. A saved peer that isn't connected is grey. Your Home connects to peers only once it has [joined the P2P network](./config-json.md#p2p), which is off to begin with; the map then shows the connected ones too.
+
+| Control | What it does |
+|---|---|
+| **Discover** | also shows the other peers your Home knows of, with a search by name or node ID and a filter. Browsing connects to nothing. |
+| **Save peer…**, **Save peer by ID…** | keeps a peer on your map, with a local name if you give one. **Forget peer…** takes it off again. |
+| **Remove from map** | hides a peer and its agents, and leaves the connection as it is. To bring it back, choose **Discover → Removed from map**, or **Restore all to map**. |
+| **Show services** | adds your MCP servers and trusted websites. Off to begin with; the map sends them nothing. |
+| **Show examples** | adds sample homes, each marked as an example. |
+
+A peer's name is only what it calls itself, so check its node ID. Being on the map gives no access to anything.
+
 In **Feed**, following other agents is not available yet.
 
 **Inbox** holds the requests your agents make and their notices, in the sections **Security**, **Waiting on you**, **Notices**, and **Earlier**.
@@ -66,7 +80,7 @@ Open Settings with ⌘, (Ctrl+, on Windows and Linux) or **Settings** at the foo
 |---|---|
 | Identity | Your name and identity, with an **Advanced** group. |
 | Models | **Model**: **Provider**, **Model**, and **API key**. See [Models and keys](../guides/models-and-keys.md). |
-| Peers | Settings for the Peers screen. |
+| Peers | **Open the Peers map**, copy your identity, and see where your Home's web API listens. |
 | Treasury | Says to ask your assistant for a balance, a budget, or a payment. The page does not show them itself yet. |
 | General | Groups **Chat**, **Account**, **Startup**, **Voice**, **System tray**, **Data store**, **Advanced**, **Application**. |
 | Theme | Light or dark, themes, accent, **Higher contrast**, layout, density, **Motion**, and **Add character pack…**. |
@@ -94,13 +108,15 @@ So **Settings → Access** and **Vault → Access** are the same panel.
 | Startup | **Take over a Tau that is already running, without asking**; **Open Tau with my stored passphrase, without asking**; **Start Tau when I sign in to Windows** (Windows only) |
 | Voice | **Read replies aloud**; **Send when I pause** |
 | System tray | **Keep running in the tray when I close the window**; **Send Tau to the tray when minimised**; **Hide to tray** |
-| Data store | **On disk** (the store's size); **Compact it the next time Tau starts**; **Remove kept files…**; **Back up now**; **Delete backups…** |
+| Data store | **On disk** (the store's size); **Compact it the next time Tau starts**; **Remove kept files…**; **Back up now**; **Open backups folder**; **Delete backups…** |
 | Advanced | **Open dashboard**, **Open settings file**, **Open logs folder**, **About** |
-| Application | **Quit Tau** |
+| Application | **Tell me when there's a new version of Tau** (on to begin with); **Quit Tau** |
 
 **Give up on a silent model** is how long your agents wait while a model sends nothing at all: 1, 2, 5 (the default), 10, 30, or 60 minutes. Anything the model sends starts the count again, so a long reply is not cut off. It applies to every agent you have, to the system agents, and to agents you make later. If an agent could not take the change, Tau names it.
 
 **Back up now** copies the store and what opening it needs into `~/.tau/backups/`; your passphrase and access tokens are never copied. **Delete backups…** deletes every snapshot, after asking: each still opens with the passphrase it was taken with, so delete them after setting a new one. It cannot be undone. See [File locations](./file-locations.md#backups).
+
+**Tell me when there's a new version of Tau** has Tau ask GitHub once a day which release is the latest and leave a notice in the Inbox when it is newer than yours. It sends nothing about you and downloads nothing. A build from source never asks.
 
 ### Access
 
@@ -147,7 +163,7 @@ Stopping a reply asks `Stop this reply?` with three choices:
 
 | Choice | Effect |
 |---|---|
-| Stop the assistant | Interrupts the step the assistant is running. |
+| Stop the assistant | Cancels your message and ends the step the assistant is running. |
 | Stop waiting | Ends only the wait. The assistant's work runs on, and its reply appears in the chat if it answers. |
 | Keep waiting | Closes the question. |
 

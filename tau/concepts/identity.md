@@ -11,7 +11,7 @@ Tau by Covia makes your identity on this computer, from a recovery phrase only y
 
 ## Recovery phrase and passphrase
 
-On first run Tau gives you a **recovery phrase** of twelve words (importing or recovering also accepts a valid twenty-four-word phrase). The phrase reproduces one secret seed, and that seed does two things:
+On first run Tau gives you a **recovery phrase** of twelve words (importing or recovering also accepts the other standard lengths, up to twenty-four words). The phrase reproduces one secret seed, and that seed does two things:
 
 - it makes your venue's key pair, and so its DID and its signing authority;
 - it derives the key that opens your encrypted store, `venue.etch`.

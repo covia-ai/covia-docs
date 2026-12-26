@@ -47,13 +47,14 @@ A card's first line says in plain words what it asks. The exact path and operati
 | **Security action: access token … revoked**, **Envoy … cut off**, **Permission changed: …**, or a warning from Thor | an agent acted on your access without asking you first, or Thor has something to warn you about | read it and press **Seen**; it stays at the top until you do. A notice about a revoked token or a changed permission also has **Open Access** |
 | **Sign in to `<provider>` again** | a connection needs you to sign in ([Connect your tools](../guides/connect-your-tools.md#sign-in)) | **Sign in…**; the notice goes once you have signed in |
 | **A search was not run** or **A page on `<site>` was not opened** | a run with nobody there wanted to search or open a page | **Open Web reading**; this one arrives without an alert |
+| **Tau `<version>` is available** | a newer release of Tau is out (one notice for each version) | **Open release page**. Tau downloads and installs nothing |
 | News from an agent | one of your agents, or a system agent, has something to tell you | read it |
 
 Opening the Inbox marks notices as read, except security notices. News is cleared 30 days after you read it; security notices stay. When an agent gave a reason, it is quoted under "The reason given", apart from what Tau says was done.
 
 ## Answering
 
-Each open request carries an amber **Waiting on you** badge. An agent with an open request reads **Waiting on you** in the sidebar, on the Agents map, and in the Agents table's State column, until you answer. Depending on what it asks, you can:
+Each open request carries an amber **Waiting on you** badge. An agent with an open request reads **Waiting on you** in the sidebar, on the Agents map, and in the Agents table's State column, until you answer. In the chat itself, a reply held up by a question from that chat reads **Waiting for your answer**, and **Answer** opens the request here. Depending on what it asks, you can:
 
 | Control | What it does |
 |---|---|
@@ -93,7 +94,7 @@ The Inbox is watched for as long as Tau runs, including while the window is mini
 
 Requests and ordinary notices from one agent alert at most once a minute, and the rest are told together. While you are in Tau the alert is a short message in the window. In another app it is a desktop notification, and choosing it opens the item. While Tau is locked it says only that there is a question, news, or a security action to show you, and an alert about a private agent says only which agent it is from. What was already waiting when you open Tau again is summed up in one line, such as "2 waiting for you, 1 expired, 3 notices".
 
-The amber count in the sidebar and the mark on the tray icon are for open requests only. With none open, a plain dot in the sidebar means unread notices, and a red one a security notice you have not marked as seen. The header shows when the next open request expires.
+The amber count in the sidebar and the mark on the tray icon are for open requests only. With none open, a plain dot in the sidebar means unread notices, and a red one a security notice you have not marked as seen. The header shows when the next open request expires, in days from two days on. In Chat, the Inbox panel beside the conversation counts what is waiting (**Inbox · 2 waiting**), and **Answer in Inbox** opens a request here.
 
 ## What the Inbox is
 

@@ -15,7 +15,11 @@ No. Setup asks for a passphrase, makes your identity from a recovery phrase that
 
 ### Does it send telemetry? \{#telemetry}
 
-No. Tau has no analytics and no update check. Data leaves your computer only through things you choose to use: the model provider you pick (it receives the context of each message), platforms, MCP servers, search providers, and other tools you connect, and the on-device voice model, which is downloaded only after you agree. See the [security model](../concepts/security-model.md).
+No. Tau has no analytics. Once a day an installed release asks GitHub which version of Tau is the latest. The request says nothing about you, your computer, or your version, though GitHub sees your network address, as any site does. To turn it off, untick **Tell me when there's a new version of Tau** in **Settings → General**. Your data leaves your computer only through things you choose to use: the model provider you pick (it receives the context of each message), platforms, MCP servers, search providers, and other tools you connect, and the on-device voice model, which is downloaded only after you agree. See the [security model](../concepts/security-model.md).
+
+### How do I know there is a new version? \{#new-version}
+
+Tau leaves one notice in the [Inbox](../concepts/inbox.md), with a button that opens the release page. It downloads and installs nothing: you install the new version over the old one, and your data stays where it is.
 
 ### Where is my data? \{#where-is-my-data}
 

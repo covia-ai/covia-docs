@@ -38,11 +38,11 @@ Model operations are named `v/models/<provider>/<model id>`, for example `v/mode
 
 ## Add a key and choose a model
 
-1. Open **Settings → Models** (⌘, on macOS, Ctrl+, elsewhere). After first-run setup it opens for you.
+1. Open **Settings → Models** (⌘, on macOS, Ctrl+, elsewhere). The last step of first-run setup opens it for you.
 2. In the **Model** group, set **Provider** and **Model**.
 3. Paste your key into **API key**. The link `Get a <provider> key →` (or `Get an …` before a vowel) opens the provider's key page. If a key is already stored, leave the field blank to keep it ("A key is stored; paste a new one to replace it").
 4. Choose **Test**. Tau sends the model one short request ("Reply with the single word OK."), using the key in the field or else the stored one. Nothing is saved by a test. When it passes with a change you have not saved, **Save and start chatting** appears under the answer: it saves what was tested and opens your chat.
-5. Choose **Save**. Tau shows "Saved. The new key applies from the next message.", or "Saved." when you changed only the model.
+5. Choose **Save**. Tau shows "Saved. The new key applies from the next message.", or "Saved." when you changed only the model. A model saved without its provider's key starts being used as soon as that key is stored, here or in **Vault → Secrets**. In first-run setup the button is **Save and start chatting**.
 
 If you leave the page with a model or key unsaved, Tau asks whether to keep it, with **Save** and **Discard**.
 

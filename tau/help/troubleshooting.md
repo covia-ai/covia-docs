@@ -79,7 +79,7 @@ An unattended start (`--unlock --takeover`, or a relaunch) stopped the running T
 
 ### `That passphrase didn't work.` \{#passphrase-didnt-work}
 
-On the **Welcome back** window. The passphrase is case-sensitive and checked exactly; try again, watching for Caps Lock and keyboard layout. If you have forgotten it, choose **Forgot passphrase?** and recover with your 12 or 24 words; Tau checks the phrase against your store before changing anything ([First run](../get-started/first-run.md#forgot-your-passphrase)). A wrong passphrase is reported only on this window, never in the log.
+On the **Welcome back** window. The passphrase is case-sensitive and checked exactly; try again, watching for Caps Lock and keyboard layout. If you have forgotten it, choose **Forgot passphrase?** and recover with your recovery phrase; Tau checks the phrase against your store before changing anything ([First run](../get-started/first-run.md#forgot-your-passphrase)). A wrong passphrase is reported only on this window, never in the log.
 
 ### `couldn't start up. See the logs.` \{#couldnt-start-up}
 
@@ -153,6 +153,10 @@ Tools you connected point at the old port, so update their URLs (`http://127.0.0
 ### `This data store was written by a newer Tau. Nothing was changed` \{#newer-store}
 
 The store was upgraded by a newer build, and this build cannot read it. Nothing was changed. Start the newer Tau. An older build cannot undo an upgrade; to go back, restore the backup taken before the upgrade (see [Backups and recovery](../guides/backups-and-recovery.md)).
+
+### `Your data couldn't be backed up` \{#no-backup}
+
+Shown before an upgrade, when Tau can't make the backup it takes first. Nothing has changed yet. Free some disk space (the backup needs as much as your data takes now) and choose **Try again**, or **Quit** and start the version you had. **Go on without a backup** upgrades anyway, and you may then be unable to go back. See [Backups and recovery](../guides/backups-and-recovery.md#no-backup).
 
 ### `Tau couldn't relaunch.` \{#couldnt-relaunch}
 

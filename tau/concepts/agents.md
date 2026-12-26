@@ -25,6 +25,8 @@ Tabs: **All**, **Yours**, **Connected**. Columns: **Agent**, **Kind**, **Lives o
 - **Connected · MCP: give it a named token**: for an agent you already use elsewhere; this opens token making in Access (see [Permissions and tokens](./permissions-and-tokens.md)).
 - **Connected · A2A (coming)** and **A peer's agent (coming)**: shown, but not available yet.
 
+Double-click an agent, or select it and press **Enter**, to open its chat. For a connected agent that opens its access instead.
+
 Right-click an agent for **Open**, **Agent info**, **Permissions…**, **Copy id**, **Copy Agent ID (DID)**, and **Delete…**. Deleting asks first ("Its conversations and memory will be removed. This can't be undone."). Rooms an agent owns pass to you when it is deleted.
 
 ## Making an agent
@@ -67,7 +69,8 @@ What it knows about you in `w/memory` is shared with your other agents. Its `n/m
 **Agent info** opens from an agent's right-click menu, or from its name and the info button in a chat's header. **Permissions…** in the same menu goes straight to what it may do.
 
 - **At the top:** its name, whether it is running (with **Stop**), its **Agent ID** as a short fingerprint with a copy button, **Permissions** (**Scoped** or **Unrestricted**) with **Change permissions**, and its **Model**.
-- **What it may do:** each permission in plain words, such as "Read your workspace", "Write to your file folders (asks you first before overwriting or deleting)", or, for a connection, "Use the key GITHUB_TOKEN without seeing it, only with api.github.com". For your main assistant it adds **Doesn't ask first** and **Needs an extra grant**. A private agent has a **Privacy** row.
+- **At a glance:** whether it is **Scoped** or **Unrestricted**, how many things it may do outright, and how many it asks you about first.
+- **What it may do:** each permission in plain words, with those that wait for your answer in a list of their own, **Asks you first**. They read, for example, "Read your workspace", "Write to your file folders (asks you first before overwriting or deleting)", or, for a connection, "Use the key GITHUB_TOKEN without seeing it, only with api.github.com". For your main assistant it adds **Doesn't ask first** and **Needs an extra grant**. A private agent has a **Privacy** row.
 - **Always allowed:** each place where you answered **Always allow**, such as "Replace anything in the vault", with **Ask me first again**. It shows only once there is one.
 - **Unrestricted:** **Make it Unrestricted…** asks first and says that its deletes and overwrites will then not ask, scheduled runs included. While something is connected the row reads **Not available**, with the reason and **Open Connections**. An agent that is already Unrestricted offers **Use the scoped set…**.
 - **Details** (folded): the technical rows, including its id, Agent ID, owner, model, operation, system prompt (with **Edit instructions**), and what loads in every turn.

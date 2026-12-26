@@ -176,6 +176,20 @@ Tau's web reading (the `v/ops/tau/fetch` and `v/ops/tau/search` operations, see 
 
 See [Connect your tools](../guides/connect-your-tools.md#web-reading) for the tab and [Private chats](../concepts/private-chats.md) for when a chat asks.
 
+### Joining the P2P network \{#p2p}
+
+Your Home stays off the P2P network unless you turn it on here. Once joined, other peers can learn your venue's key, name, and DID, and your Home may contact addresses it learns from them, so the starting points are not a limit on whom it contacts.
+
+| Key | Type | Default | Effect |
+|---|---|---|---|
+| `venue.adapters.p2p.join` | boolean | `false` | Starts a P2P node with your venue's key. |
+| `venue.adapters.p2p.peers` | list | none | Starting points. Each needs the node's `did:key` in `did` and its P2P `host:port` in `address`; a venue's web address is not enough. |
+| `venue.adapters.p2p.port` | integer | unset | Unset, your Home only dials out. Set, even to `0` for any free port, it opens a separate plain TCP listener on **every** network interface, whatever `venue.bindAddress` says. |
+| `venue.adapters.p2p.url` | string | unset | The address your node advertises to others. Needs `port`, and a publicly reachable host. |
+| `venue.adapters.p2p.relay` | boolean | `true` | Once joined, your Home passes signed messages on for other peers over the connections it has. Set `false` to opt out. |
+
+To leave, set `join` to `false` and restart Tau. Other peers may keep what they already learned. What the network shows is on [the Peers map](./screens-and-settings.md#peers-map).
+
 ### Covia keys left unset
 
 | Key | Default when unset | Effect |
@@ -248,6 +262,9 @@ Choices made in the app are saved in `prefs.properties` in the data folder. You 
 | `ui.window.bounds` | `x,y,width,height` | the window |
 | `ui.window.maximised` | `true`, `false` | the window |
 | `ui.peers.examples` | `on`, `off` | **Peers → Show examples** |
+| `ui.peers.services` | `on`, `off` | **Peers → Show services** |
+| `updates.check` | `true` (the default), `false` | **Settings → General → Tell me when there's a new version of Tau** |
+| `updates.lastCheck`, `updates.told` | written by Tau | when Tau last looked for a new version, and the version you have been told of |
 | `ui.developerMenu` | `shown`, or absent (hidden) | **Settings → Developer → Show the Developer menu in the menu bar** (macOS and Linux) |
 | `ui.homeSteps` | `shown`, or absent (hidden) | the command **Steps from Home: show or hide** |
 | `ui.reveal.<name>` | which folding panels, such as the Jobs timeline, were left open | the panel |

@@ -33,7 +33,7 @@ Local storage does not mean all processing is local:
 - A private agent runs on a model on this computer and has no way off it.
 - The Record's **Left this computer** filter lists the steps the venue's records show sending something away; what Tau itself sends and a finished subgoal's calls are not in it.
 
-Tau sends no telemetry.
+Tau sends no telemetry. Once a day an installed release asks GitHub which version of Tau is the latest; the request says nothing about you, your computer, or your version, and you can turn it off in **Settings → General**.
 
 ## What agents may do
 
@@ -77,7 +77,7 @@ Keep the recovery phrase offline, away from this computer and away from your dat
 
 ### Backups
 
-Tau copies the store, `identity.enc`, `vault.salt`, the settings files, and your trusted sites into `~/.tau/backups/` before a new build first opens the store, and when you choose **Back up now**. It keeps the last five, readable by your computer account alone. Each backup still opens with the passphrase it was taken with, so if an old passphrase may be known to someone else, **Delete backups…** in **Settings → General** removes them all, after asking. Restoring is a manual copy of a backup folder; see [Backups and recovery](../guides/backups-and-recovery.md).
+Tau copies the store, `identity.enc`, `vault.salt`, the settings files, and your trusted sites into `~/.tau/backups/` before a new build first opens the store, and when you choose **Back up now**. It keeps the last five, and the latest from before an upgrade that changed how the store is written, readable by your computer account alone. If it can't make the backup before an upgrade, it asks before going on. Each backup still opens with the passphrase it was taken with, so if an old passphrase may be known to someone else, **Delete backups…** in **Settings → General** removes them all, after asking. Restoring is a manual copy of a backup folder; see [Backups and recovery](../guides/backups-and-recovery.md).
 
 ## Limits worth knowing
 

@@ -29,7 +29,7 @@ Right-click a row for **Open in Jobs**, **Copy id**, or **Copy as JSON**. **Expo
 
 ### Left this computer
 
-**Left this computer**, beside **By hour** under the Record's header, shows only the steps that sent something off this computer: model calls, web and API calls, WebSocket connections, tool servers, Claude Code, remote agents, and messages. The columns become **Time**, **Agent**, **Destination**, and **Kind**, newest first. Web and API calls show the host only, each redirect hop included; an MCP server added in Tau shows by its name and host; model calls show each agent's model as it is set now. It reads the turns kept under a compacted stretch and a subgoal while it runs, and goes only by the venue's and Tau's own words on a call, never by text a page or server sent back. A request refused before anything was sent is left out. With nothing to show it reads `Nothing has left this computer in this period.` See [Private chats](./private-chats.md).
+**Left this computer**, beside **By hour** under the Record's header, shows only the steps that sent something off this computer: model calls, web and API calls, WebSocket connections, tool servers, Claude Code, remote agents, and messages. The columns become **Time**, **Agent**, **Destination**, and **Kind**, newest first. Web and API calls show the host only, each redirect hop included; an MCP server added in Tau shows by its name and host; model calls show each agent's model as it is set now. It reads the turns kept under a compacted stretch and a subgoal while it runs, and goes only by the venue's and Tau's own words on a call, never by text a page or server sent back. A request refused before anything was sent is left out, and so is a model test that failed for want of a key. Tau's own daily look for a new version shows as **Update check**, to `api.github.com`. With nothing to show it reads `Nothing has left this computer in this period.` See [Private chats](./private-chats.md).
 
 The Record offers no way to edit, delete, or reverse an entry. **Verify signatures** is shown but disabled: Verify is not available yet.
 
@@ -37,7 +37,13 @@ The Record offers no way to edit, delete, or reverse an entry. **Verify signatur
 
 **Jobs** (**⌘4** / **Ctrl+4**) shows the same jobs with filters and details. Filter by time range, by status (**All statuses** or one status, including **Queued** and **Refused**), and by who started them (**Started by**, default **Anyone**). A scheduled run counts as whoever scheduled it.
 
-Select a job and choose **Details** to see its operation, when it started and finished, who started it, the agent, a link to the agent's conversation or, for a room wait, to the room, the job it ran inside (if any), tokens used, its **Job ID**, and its **Input**, **Output**, **Error**, and **History**.
+Select a job and choose **Details** to open its page. At the top it says how the job went, who started it, and when. Below are:
+
+- **What ran**: the operation, when it started and finished, who started it, the agent, a link to the agent's conversation or, for a room wait, to the room, the job it ran inside (if any), and tokens used.
+- **What it produced**: the output or the error, when there is one.
+- **Record**: the **Job ID**, **Input**, and **History**, folded until you choose **Show the record**.
+
+`HIDDEN` in a job stands for a secret, or for something that may hold one. The job had the real value; the record doesn't keep it.
 
 ### Acting on a job
 

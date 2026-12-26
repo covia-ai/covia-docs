@@ -30,11 +30,12 @@ Tau by Covia is open source under the Eclipse Public License 2.0 (as is the Covi
    ```bash
    git clone -b develop https://github.com/covia-ai/covia.git ../covia   # once, beside tau
    cd ../covia
+   .github/scripts/install-convex.sh
    mvn -pl venue,workbench,covia-discord,covia-telegram,covia-claude-code,covia-speech -am install -DskipTests
    cd ../tau
    ```
 
-   Installing only `venue` leaves the other modules stale. Tau's own CI builds the snapshot from Covia's `develop` branch. Repeat this step when Tau moves to a newer Covia snapshot. If Covia itself then fails to resolve one of its own SNAPSHOT dependencies, follow the build steps in Covia's README first.
+   Installing only `venue` leaves the other modules stale. Tau's own CI builds the snapshot from Covia's `develop` branch. The script builds the one dependency Covia takes from unreleased source, at the commit Covia names, and does nothing when that dependency is a release. On Windows, run it in Git Bash. Repeat this step when Tau moves to a newer Covia snapshot.
 
 3. Build the jar:
 
@@ -122,6 +123,7 @@ Build Tau by Covia from source. Check java -version and mvn -version report Java
 Maven 3.9+. Clone https://github.com/covia-ai/tau.git into ./tau. If <covia.version> in
 tau/pom.xml ends in -SNAPSHOT, clone https://github.com/covia-ai/covia.git into ../covia
 beside it (branch develop) and run, in ../covia:
+.github/scripts/install-convex.sh
 mvn -pl venue,workbench,covia-discord,covia-telegram,covia-claude-code,covia-speech -am install -DskipTests
 Then in tau run mvn package and confirm target/tau.jar exists. Run mvn test and report
 failures. Do not run the jar against ~/.tau and do not change anything in ~/.tau; tell me

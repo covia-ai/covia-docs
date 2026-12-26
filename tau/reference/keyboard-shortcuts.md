@@ -83,10 +83,25 @@ These use a literal Ctrl and Alt on every OS, macOS included.
 | F5 | Refresh | anywhere in Files |
 | Ctrl+Shift+N | New folder | anywhere in Files |
 
+## Moving around
+
+Whatever a click does, the keyboard does too, and a ring shows where you are while you use it.
+
+| Key | Action |
+|---|---|
+| Tab, Shift+Tab | Next or previous control. A column of rows, such as the sidebar or the chats, is one stop. |
+| Arrow keys | Move within a column of rows. |
+| Enter or Space | Press the control. |
+| Shift+F10 or the menu key | Open the menu a right-click would. |
+| Escape | Close a dialog. |
+
+Fields and buttons have names for a screen reader.
+
 ## Other screens
 
 | Screen | Key | Action |
 |---|---|---|
+| Rooms | Enter | Post. Shift+Enter starts a new line. |
 | Agents list | Enter | Open the selected agent. |
 | Jobs list | Enter | Open the selected job. |
 | Set-up (onboarding) | Enter | Press the main button. |

@@ -42,7 +42,9 @@ The two-address rule covers the app adapter only. Web reading (`v/ops/tau/fetch`
 |---|---|---|---|---|
 | `v/ops/tau/info` | Tau Info | yes | - | `app`, `version`, `venue`, `did`, `skills`, `store`, `storeVersion`, `adapterVersions`, `pid`, `started` |
 | `v/ops/tau/context` | Tau Context | yes | `userName`, `modelOperation` | - |
-| `v/ops/tau/window` | Where the owner is | yes | `map` | `window`, `address`, `trail`, `places` |
+| `v/ops/tau/window` | Where the owner is | yes | `map` | `window`, `address`, `trail`, `facts`, `before`, `places` |
+| `v/ops/tau/show` | Offer a button in the chat | yes | `reason*`, and one of `place`, `connect`, `mcpServer` | `card`, `opens`, `place`, `connect`, `mcpServer`, `reason` |
+| `v/ops/tau/check-update` | Check for a new version of Tau | yes | `ticket*` | `answered`, `latest` |
 | `v/ops/tau/jobs` | List jobs | yes | `start`, `limit`, `status`, `caller`, `fields` | `jobs` |
 | `v/ops/tau/delete-skill` | Delete one of your skills | no | `name*` | `name`, `deleted` |
 | `v/ops/tau/report-skill-feedback` | Report Skill Feedback | no | `category*`, `summary*`, `details`, `failedAction`, `error` | `id`, `path`, `recorded` |
@@ -75,7 +77,15 @@ Assembles the read-only start-of-chat context for a Tau chat agent from the sign
 
 ### window
 
-Says which screen of Tau's window you are looking at, so an agent can help you with it. `window` is `open`, `hidden`, or `locked`, `address` is the screen's address (such as `settings/connections/mcp-servers`), and `trail` names each level as shown on screen. `map: true` adds `places`: every place in the window, with what it is for. It says where you are, leaves out what the screen shows, and cannot move you. It answers only for the person the window is open for.
+Says which screen of Tau's window you are looking at, so an agent can help you with it. `window` is `open`, `hidden`, or `locked`, `address` is the screen's address (such as `settings/connections/mcp-servers`), and `trail` names each level as shown on screen. `map: true` adds `places`: every place in the window, with what it is for. `before` is the screen you were on before this one, which is the one you usually mean when you ask from the chat. `facts` are the few things a screen says about itself, such as the model in use or a connection whose last test failed; most screens offer none, and they never hold typed text or a secret. It cannot move you. It answers only for the person the window is open for.
+
+### show
+
+Puts a card in the chat with one button for you to press. Nothing moves or opens until you press it, and the agent is not told when you do. The card can take you to a screen (`place`), open the form that connects a service (`connect`), or open the form that adds an MCP server with its name and address filled in (`mcpServer`). On that form, each field the agent filled in says so until you change it: check the address before you paste a token, since that server receives it. A card never holds a key, and one reply shows its latest three at most. Only an agent in a chat with the person the window is open for can use it, and a private agent or an envoy cannot.
+
+### check-update
+
+Asks GitHub which release of Tau is the latest. Only Tau itself can run it: it carries a one-time ticket made inside the app, so a call from an agent, a login, or a tool is refused and sends nothing.
 
 ### jobs
 

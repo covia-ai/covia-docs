@@ -21,6 +21,8 @@ A message from a connected tool or a channel is captioned with where it came fro
 
 ## Sending and stopping
 
+A chat with no messages offers three things to try. Choosing one puts it in the message box; nothing is sent until you send it.
+
 **Enter** sends; **Shift+Enter** or **Ctrl+Enter** adds a new line. The reply appears in the chat as the model writes it. While the agent is working, its progress shows in a bubble with the reply's running time, and a tool call that has run for ten seconds gets a row of its own with its name, its own time, and **Stop step**, which ends that step alone; the reply carries on without its result. The stop control asks **Stop this reply?** with three choices:
 
 | Choice | What happens |
@@ -30,6 +32,12 @@ A message from a connected tool or a channel is captioned with where it came fro
 | **Keep waiting** | closes the question and carries on |
 
 What a finished step did stays done. Every turn is a job, so you can also see it on the Jobs screen. Cancelling a chat's job there stops the agent's work on that reply (see [The Record and jobs](./record-and-jobs.md)).
+
+**Stop the assistant** cancels your message rather than trying it again. What had arrived of the reply stays, a message you sent meanwhile is answered next, and the agent's work in other chats carries on.
+
+When a reply is held up by a question from that chat, the bubble reads **Waiting for your answer**, and **Answer** opens the request in the [Inbox](./inbox.md).
+
+While Tau is still opening another agent's chat, a message you try to send stays in the message box until that chat is ready, so it only reaches the agent named on screen.
 
 If you open another chat or another agent while a reply is on its way, the bubble is there again when you come back, with the same running time and the reply so far. It also shows for work something else started in that chat, such as a queued message. There the stop control asks **Stop the assistant?**, with **Stop the assistant** and **Keep waiting**.
 
