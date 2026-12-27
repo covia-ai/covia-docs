@@ -30,11 +30,12 @@ Paths are relative to the data folder.
 | `venue.etch` | The store: conversations, memory, skills, agents, saved keys, personal drives, and the job record. | yes |
 | `venue.etch.unclean-<yyyyMMdd-HHmmss>` | The store as it was before a start-up repair after an unclean close. Remove it once the repaired store has proved itself (**Settings → General → Data store → Remove kept files…**). | yes |
 | `venue.etch.compact` | Present while compaction is asked for; the next start compacts the store and removes it. | no |
-| `vault.salt` | The non-secret salt for hardening your passphrase. | no |
-| `identity.enc` | Your identity key, encrypted with your passphrase. | yes |
+| `vault.salt` | The non-secret salt for hardening your passphrase. Made at setup or by a recovery, and kept when you change your passphrase. | no |
+| `vault.salt.damaged` | Normally absent: a damaged salt that a recovery replaced. | no |
+| `identity.enc` | Your identity key, encrypted with your passphrase. Rewritten when you change it. | yes |
 | `keys.enc` | Normally absent: provider keys an older install kept here are moved into the store at start and the file deleted. | yes |
 | `identity.json` | Normally absent: the name an older install kept here is moved into the store at start and the file deleted. | no |
-| `unlock.passphrase` | Your passphrase in plain text, only if you ticked **Store my passphrase in plaintext on this computer**. | no |
+| `unlock.passphrase` | Your passphrase in plain text, only if you ticked **Store my passphrase in plaintext on this computer**. Removed when you change your passphrase or recover with your phrase. | no |
 | `tool-token.json` | A login as you for local tools, as `{"Authorization": "Bearer <jwt>"}`. Kept only while **Keep a login as you for local tools** is ticked; valid 24 hours, replaced hourly, removed when Tau quits. Owner-only permissions on macOS and Linux. | no |
 | `operator-token.json` | The same for a venue operator login, while **Keep a venue operator login for local tools** is ticked. | no |
 | `claude-code-token.json` | The key of the access token `claude-code`, only if you put it there for the [self-improvement loop](../guides/self-improvement.md). Works until the token expires or you revoke it; quitting Tau leaves the file in place. | no |
@@ -66,7 +67,7 @@ Tau takes a snapshot into `backups/`:
 
 Each snapshot holds the store and, when present, `identity.enc`, `vault.salt`, `config.json`, `prefs.properties`, `file-roots.json`, `trusted-sites.json`, and an older install's `identity.json`. It never copies `unlock.passphrase`, `tool-token.json`, `operator-token.json`, or `keys.enc`. On macOS and Linux the `backups/` folder, each snapshot, and every file in it are readable by you alone; on Windows they take your user's own permissions. The last five snapshots are kept, and the latest from before an upgrade that changed how the store is written.
 
-Each snapshot still opens with the passphrase it was taken with, even after you set a new one. **Settings → General → Data store → Delete backups…** deletes every snapshot, after asking. It cannot be undone.
+Each snapshot still opens with the passphrase it was taken with, even after you set a new one. **Settings → General → Data store → Delete backups…** deletes every snapshot, after asking. It cannot be undone. A snapshot that could be deleted only in part holds a `PARTLY-DELETED.txt` file and can't be restored; Tau tries it again at the next snapshot.
 
 There is no restore button. To restore, quit Tau, then copy a snapshot's files back into the data folder by hand. See [Backups and recovery](../guides/backups-and-recovery.md).
 

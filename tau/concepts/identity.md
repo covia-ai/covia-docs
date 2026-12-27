@@ -16,7 +16,7 @@ On first run Tau gives you a **recovery phrase** of twelve words (importing or r
 - it makes your venue's key pair, and so its DID and its signing authority;
 - it derives the key that opens your encrypted store, `venue.etch`.
 
-The **passphrase** you choose (at least eight characters) protects that seed on this computer. It is stretched with Argon2id and used to encrypt the seed into `identity.enc`. You type it each time you open Tau.
+The **passphrase** you choose (at least eight characters) protects that seed on this computer. It is stretched with Argon2id and used to encrypt the seed into `identity.enc`. You type it each time you open Tau, and you can [change it](../guides/backups-and-recovery.md#change-passphrase) whenever you like. Changing it encrypts the same seed again: your recovery phrase, DIDs, and data stay as they are.
 
 | You have | You get back |
 |---|---|
@@ -27,7 +27,7 @@ The **passphrase** you choose (at least eight characters) protects that seed on 
 
 The phrase cannot recreate data you have lost, and a copy of your store cannot be opened without the phrase or your passphrase. Anyone holding both the phrase and a copy of your store has everything, so keep the phrase offline and apart from your backups.
 
-If you forget the passphrase, choose **Forgot passphrase?** on the screen that asks for your passphrase, enter the phrase, and choose a new passphrase. Tau checks the phrase against your store before it replaces anything.
+If you forget the passphrase, choose **Forgot passphrase?** on the screen that asks for your passphrase, enter the phrase, and choose a new passphrase. Tau checks the phrase against your store before it replaces anything. This also works when `identity.enc` or `vault.salt` is missing or damaged; see [Missing or damaged files](../guides/backups-and-recovery.md#damaged-files).
 
 There is no online recovery service, no escrow, and no back door. Lose the phrase and the store together, and nothing comes back. See [Backups and recovery](../guides/backups-and-recovery.md).
 
@@ -60,8 +60,8 @@ Everything in the store is encrypted. Several files beside it are plain text.
 | File or folder (in `~/.tau`) | Protection | Notes |
 |---|---|---|
 | `venue.etch` | encrypted with a key derived from the seed | conversations, memory, skills your agent wrote, agents, secrets (model keys, token keys), rooms, job records. Its index and file layout are not encrypted, so its size and shape are visible to someone who copies it |
-| `identity.enc` | the seed, encrypted under your passphrase (AES-256-GCM) | replaceable from the phrase |
-| `vault.salt` | not secret | needed to open Tau with your existing passphrase |
+| `identity.enc` | the seed, encrypted under your passphrase (AES-256-GCM) | replaceable from the phrase; rewritten when you change your passphrase |
+| `vault.salt` | not secret | needed to open Tau with your existing passphrase; kept when you change it |
 | `keys.enc` | encrypted | only on installs upgraded from an older version; moved into the store at launch |
 | `unlock.passphrase` | **plain text** | only if you ticked **Store my passphrase in plaintext on this computer**; anyone who can read it can open Tau |
 | `tool-token.json` | **plain text** login as you | only if you turned on **Keep a login as you for local tools**; valid for a day at most, removed on quit |

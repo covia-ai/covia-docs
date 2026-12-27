@@ -30,6 +30,7 @@ Local storage does not mean all processing is local:
 - A hosted model receives the context of each message, under its provider's terms. A model you run yourself, or the offline echo bot, avoids that.
 - Platforms, MCP servers, and search providers you connect receive what your agent sends them ([Connect your tools](../guides/connect-your-tools.md)).
 - Your agents read public web pages and search through Tau. Once a chat has used your private data, a new site, a long or encoded address, and every search ask you first ([Private chats](./private-chats.md)). Beyond that, an agent on scoped permissions reaches the internet only through the operations it runs: a connected platform's key only at that platform's address, the MCP tools you switch on, model calls, messages it sends, Claude Code, and Moltbook. An Unrestricted agent can reach any address.
+- A link or an email you approve for an agent opens in your own browser or mail app, and the site gets everything in the link ([Inbox](./inbox.md#links-emails-and-copied-text)).
 - A private agent runs on a model on this computer and has no way off it.
 - The Record's **Left this computer** filter lists the steps the venue's records show sending something away; what Tau itself sends and a finished subgoal's calls are not in it.
 
@@ -42,6 +43,7 @@ Your venue checks capabilities on every venue operation (see [Permissions and to
 - The agents Tau makes for you hold scoped permissions: each starting point has its own set, and a new install's main assistant holds the scoped assistant set ([Agents](./agents.md#templates)). An assistant from an older install keeps the permissions it had, apart from making and revoking access tokens, until you choose **Use the scoped set…** on its page.
 - On scoped permissions, an overwrite, a delete, replacing a stored key, storing a new key under a name Tau binds to a platform, or giving an agent permissions waits for your answer in the [Inbox](./inbox.md), scheduled runs included. A write under a path that only looks like an agent's own notes or the shared memory asks like any other overwrite. So does an operation whose effect Tau cannot tell. Making something new does not ask, and neither does a change in a place where you answered **Always allow**; the agent's page lists those places and undoes them.
 - Making or revoking access tokens, making envoys, answering your approval requests, and changing these rules each follow a setting you choose in **Settings → Access**. To begin with, only you can answer requests or change the rules, making a token or an envoy waits for your approval, and Thor and Hermod can revoke a token without asking ([What agents may do](./permissions-and-tokens.md#what-agents-may-do)).
+- Opening a link in your browser, starting an email in your mail app, and copying text to your clipboard wait for your own yes in Tau's window every time.
 - Sends are not gated. A message sent through a connected platform's token, and a call to an MCP server's write tools once you have switched them on, go ahead without a card.
 - **Unrestricted** is a labelled choice you make for an agent. Its deletes and overwrites do not ask, and it is not available while anything is connected, since it could send a connected key anywhere. The same holds for an agent whose permissions would let it use your keys at any address. While such an agent exists, nothing can be connected and no connection's key can be stored, by you or by an agent.
 - Each connected platform's key can be used only at that platform's address, and no agent ever sees a stored key's value.
@@ -72,6 +74,8 @@ The **Record** screen lists the jobs run for you, newest first, up to the newest
 ## Your identity and recovery
 
 Your identity comes from one secret, reproduced by your twelve-word recovery phrase. The phrase together with your store brings back everything. The phrase alone restores your identity, not your data, and a copy of your store cannot be opened without the phrase or your passphrase. There is no online recovery service, no escrow, and no back door.
+
+You can change your passphrase in **Settings → Vault** (**Vault → Passphrase** in the sidebar layout). It asks for the current one even when that is stored on this computer, and no agent or outside tool can do it. Someone who has already opened a copy of your data with the old passphrase has the seed, which a new passphrase does not change, and any token or login they took still works, so revoke those in **Settings → Access**. See [Change your passphrase](../guides/backups-and-recovery.md#change-passphrase).
 
 Keep the recovery phrase offline, away from this computer and away from your data backups: anyone holding both has everything. See [Identity](./identity.md).
 

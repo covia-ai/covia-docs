@@ -48,23 +48,34 @@ In order, with the hint the app shows. Screens about the wider network carry a g
 | Peers | The people, devices, and services your Tau knows | Public |
 | Skills | What your assistant can help with | |
 | Files | Browse folders and personal drives | |
-| Vault | Secrets, access tokens, and your stored passphrase | Private |
+| Vault | Secrets, access tokens, and your passphrase | Private |
 
 **Home** is your own venue: the screen shows your main conversation there, and its list of conversations is **Chats** (each chat is a session underneath). **Vault** has three tabs: **Secrets**, **Access**, and **Passphrase**.
 
 ### The Peers map \{#peers-map}
 
-**Peers** shows your Home, its users, their agents, and any peers you have saved. A saved peer that isn't connected is grey. Your Home connects to peers only once it has [joined the P2P network](./config-json.md#p2p), which is off to begin with; the map then shows the connected ones too.
+**Peers** shows your Home, its users, their agents, and any peers you have saved. A peer that isn't connected is grey. Your Home connects to peers only once it has [joined the P2P network](./config-json.md#p2p), which is off to begin with; the map then shows the connected ones and the starting points in your `config.json` too.
 
 | Control | What it does |
 |---|---|
 | **Discover** | also shows the other peers your Home knows of, with a search by name or node ID and a filter. Browsing connects to nothing. |
+| **Connect…** | on a peer that isn't connected, once your Home has joined the network: [connects your Home to it](#connect-to-a-peer). |
 | **Save peer…**, **Save peer by ID…** | keeps a peer on your map, with a local name if you give one. **Forget peer…** takes it off again. |
 | **Remove from map** | hides a peer and its agents, and leaves the connection as it is. To bring it back, choose **Discover → Removed from map**, or **Restore all to map**. |
 | **Show services** | adds your MCP servers and trusted websites. Off to begin with; the map sends them nothing. |
 | **Show examples** | adds sample homes, each marked as an example. |
 
 A peer's name is only what it calls itself, so check its node ID. Being on the map gives no access to anything.
+
+#### Connect to a peer \{#connect-to-a-peer}
+
+1. Ask the peer's operator for its node ID and its TCP address (`host:port`). A working web page does not mean its P2P port is open.
+2. Choose the peer on the map, or add it first with **Save peer by ID…**. Then choose **Connect…** and check the node ID shown.
+3. Enter the address and choose **Connect**. For a starting point, Tau fills in the address from `config.json`, and you change it there.
+
+Tau checks that the node at that address holds the key for the node ID. If your Home has not reached it within 15 seconds, Tau stops the attempt and the peer's card says what to check. Once the connection is made, your Home reconnects to that address until Tau closes; it is not kept for the next start. The peer can learn your network address and your Home's public identity, so use only an address you trust.
+
+The Record lists each **Connect…** you confirm. It does not list connections to starting points or to peers your Home finds for itself. Connecting gives neither side's agents access to anything.
 
 In **Feed**, following other agents is not available yet.
 
@@ -89,7 +100,7 @@ Open Settings with ⌘, (Ctrl+, on Windows and Linux) or **Settings** at the foo
 | Skill feedback | Entries agents recorded with `v/ops/tau/report-skill-feedback`. |
 | Jobs | Your jobs (moves to the Jobs screen in the sidebar layout). |
 | Secrets | Your secrets (moves to **Vault → Secrets** in the sidebar layout). |
-| Vault | Your stored passphrase (moves to **Vault → Passphrase** in the sidebar layout). |
+| Vault | **Change passphrase**, and whether your passphrase is stored on this computer (moves to **Vault → Passphrase** in the sidebar layout). |
 | Access | **Connect a tool…**, the connected tools, **What agents may do**, and, behind **Show advanced options…**, logins and local-tool logins. See below. |
 | Developer | See below. |
 

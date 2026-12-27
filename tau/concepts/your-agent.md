@@ -35,6 +35,7 @@ In practice it can:
 - use the platforms you connect, each key only at its own platform's address ([Connect your tools](../guides/connect-your-tools.md)), and the MCP tools you switch on;
 - make agents of its own to help, which answer on [the model you chose for it](./agents.md#agents-your-assistant-makes); ask and message your other agents, run your schedules, and take part in rooms;
 - ask you for a decision, or leave you a notice, through the [Inbox](./inbox.md);
+- ask to open a link in your browser, start an email in your mail app, or copy text for you to paste, each once you [approve it](./inbox.md#links-emails-and-copied-text);
 - make an envoy for a remote agent, once you approve it, or without asking if your settings allow ([Remote agents](../guides/remote-agents.md));
 - hand coding work to Claude Code on this computer, if Claude Code is installed and you have turned coding jobs on in **Settings → Connections → Claude Code**, or declared a project in `config.json`. Claude Code then runs as your computer account, outside the venue's checks (see [Permissions and tokens](./permissions-and-tokens.md#what-sits-outside-the-checks)).
 

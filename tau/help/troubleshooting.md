@@ -81,6 +81,25 @@ An unattended start (`--unlock --takeover`, or a relaunch) stopped the running T
 
 On the **Welcome back** window. The passphrase is case-sensitive and checked exactly; try again, watching for Caps Lock and keyboard layout. If you have forgotten it, choose **Forgot passphrase?** and recover with your recovery phrase; Tau checks the phrase against your store before changing anything ([First run](../get-started/first-run.md#forgot-your-passphrase)). A wrong passphrase is reported only on this window, never in the log.
 
+### `Part of the vault is missing or damaged, so no passphrase can open it.` \{#vault-damaged}
+
+On the **Welcome back** window. `vault.salt` in the data folder is missing, or it or `identity.enc` is damaged. Put both back from the same backup, or choose **Forgot passphrase?** and use your recovery phrase. See [Missing or damaged files](../guides/backups-and-recovery.md#damaged-files).
+
+### Your passphrase wasn't changed \{#passphrase-not-changed}
+
+On **Settings → Vault** (**Vault → Passphrase** in the sidebar layout). In every case your old passphrase still works, unless the files it needs are damaged.
+
+| Message | What to do |
+|---|---|
+| `That isn't your current passphrase. Nothing was changed.` | Type the passphrase you open Tau with now |
+| `Your passphrase wasn't changed: keys from an older version are still being moved.` | Quit Tau, open it again, then try again |
+| `Your passphrase can't be changed: part of the vault in the data folder is missing, damaged or changed since it was unlocked.` | Before you quit Tau, put `identity.enc` and `vault.salt` back from the same backup. With no backup, lock Tau, choose **Forgot passphrase?**, and use your recovery phrase |
+| `Your passphrase wasn't changed. Check that the disk isn't full and no other program has the data folder's files open, then try again.` | Free some space or close the other program. `tau.log` has the details |
+
+### The stored passphrase couldn't be deleted \{#stored-passphrase-left}
+
+Another program may have `unlock.passphrase` open. Close it, then delete that file from the data folder.
+
 ### `couldn't start up. See the logs.` \{#couldnt-start-up}
 
 The full message begins "Sorry" and names Tau. The venue failed to start after your passphrase was accepted. Open `~/.tau/logs/tau.log` and find `Venue failed to start`, followed by the cause. The sections below cover the common ones.
@@ -120,9 +139,9 @@ The copy of an older install's folder could not be made. The old folder is as it
 | `Another Tau has just set up <folder>.` | Quit, and open Tau again |
 | `The copy didn't finish: <reason>` | Read the reason, then choose **Try again** |
 
-### `Another Tau has been set up here since this one started, so nothing was saved.` \{#set-up-elsewhere}
+### `Tau is already set up here, so nothing was saved.` \{#set-up-elsewhere}
 
-During first setup. Another copy of Tau finished setup in the same data folder first. The message continues `Quit, and open Tau again.` It then opens with the passphrase of the copy that is set up.
+During first setup. The data folder already holds an identity this setup did not make, for example because another copy of Tau finished setup there first. The message continues `Quit, and open Tau again.` It then opens with the passphrase of the identity that is there.
 
 ### `The Tau already running on this computer has a different identity, so this one can't ask it to stop.` \{#different-identity}
 

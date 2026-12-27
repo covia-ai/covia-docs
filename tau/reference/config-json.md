@@ -186,7 +186,10 @@ Your Home stays off the P2P network unless you turn it on here. Once joined, oth
 | `venue.adapters.p2p.peers` | list | none | Starting points. Each needs the node's `did:key` in `did` and its P2P `host:port` in `address`; a venue's web address is not enough. |
 | `venue.adapters.p2p.port` | integer | unset | Unset, your Home only dials out. Set, even to `0` for any free port, it opens a separate plain TCP listener on **every** network interface, whatever `venue.bindAddress` says. |
 | `venue.adapters.p2p.url` | string | unset | The address your node advertises to others. Needs `port`, and a publicly reachable host. |
+| `venue.adapters.p2p.allowPrivateURL` | boolean | `false` | Set `true`, your Home may dial local addresses it learns from other peers, and may advertise a local `url`. Another peer can then point your Home at devices on your network, so leave it off unless you trust the network. |
 | `venue.adapters.p2p.relay` | boolean | `true` | Once joined, your Home passes signed messages on for other peers over the connections it has. Set `false` to opt out. |
+
+To connect two Homes on one local network, give one a `port`, and list it in the other's `peers` at its local address. You can also connect to one peer for this run with [**Connect…** on the Peers map](./screens-and-settings.md#connect-to-a-peer).
 
 To leave, set `join` to `false` and restart Tau. Other peers may keep what they already learned. What the network shows is on [the Peers map](./screens-and-settings.md#peers-map).
 

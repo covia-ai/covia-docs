@@ -44,6 +44,8 @@ The two-address rule covers the app adapter only. Web reading (`v/ops/tau/fetch`
 | `v/ops/tau/context` | Tau Context | yes | `userName`, `modelOperation` | - |
 | `v/ops/tau/window` | Where the owner is | yes | `map` | `window`, `address`, `trail`, `facts`, `before`, `places` |
 | `v/ops/tau/show` | Offer a button in the chat | yes | `reason*`, and one of `place`, `connect`, `mcpServer` | `card`, `opens`, `place`, `connect`, `mcpServer`, `reason` |
+| `v/ops/tau/open-link` | Ask to open a link | no | `url*` | `asked`, `request` |
+| `v/ops/tau/copy-text` | Ask to copy text | no | `text*` | `asked`, `request` |
 | `v/ops/tau/check-update` | Check for a new version of Tau | yes | `ticket*` | `answered`, `latest` |
 | `v/ops/tau/jobs` | List jobs | yes | `start`, `limit`, `status`, `caller`, `fields` | `jobs` |
 | `v/ops/tau/delete-skill` | Delete one of your skills | no | `name*` | `name`, `deleted` |
@@ -82,6 +84,16 @@ Says which screen of Tau's window you are looking at, so an agent can help you w
 ### show
 
 Puts a card in the chat with one button for you to press. Nothing moves or opens until you press it, and the agent is not told when you do. The card can take you to a screen (`place`), open the form that connects a service (`connect`), or open the form that adds an MCP server with its name and address filled in (`mcpServer`). On that form, each field the agent filled in says so until you change it: check the address before you paste a token, since that server receives it. A card never holds a key, and one reply shows its latest three at most. Only an agent in a chat with the person the window is open for can use it, and a private agent or an envoy cannot.
+
+### open-link and copy-text
+
+Each puts a card in your Inbox, and pressing **Approve** there is what does it. The call returns once the card is up: `asked` says so, and `request` is the card's id. The agent is not told when you answer; it can look the request up. See [Links, emails, and copied text](../concepts/inbox.md#links-emails-and-copied-text).
+
+- `open-link` takes an `http` or `https` address with no user name or password, or a `mailto:` link. A `mailto:` link holds up to ten plain addresses, then at most one subject and one body. `url` is at most 2,000 characters.
+- `copy-text` takes up to 4,000 characters of plain text. Spaces and line breaks at the end are left off.
+- Anything shaped like a key, and text with characters that do not show, is refused.
+- An agent has one card open at a time for each operation. A second is refused while the first waits, and for a minute after one you did not approve. A card closes after 24 hours, or when Tau restarts.
+- Only your own agents can call these, and not while Tau is locked. A login, an access token, an envoy, a private agent, and a system agent cannot.
 
 ### check-update
 

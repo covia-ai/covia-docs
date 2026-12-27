@@ -36,9 +36,25 @@ A request shows only what the agent put in it: a title, a description, its quest
 | A change to check, such as "Tau wants to delete your file report.md in the vault" | Tau, before a scoped agent overwrites or deletes something of yours, replaces a stored key, stores a new key under a name Tau binds to a platform (the card names the platform it would connect, as in "Store … and connect Telegram?"), or gives an agent permissions | **Approve**, **Decline**, **Reject…**, and **Always allow** on an overwrite or a delete in a place the card names |
 | A call to one of Tau's own powerful operations, such as making an access token or an envoy | Tau, when your setting or the call itself says to ask ([What agents may do](./permissions-and-tokens.md#what-agents-may-do)) | **Approve**, **Decline**, **Reject…** |
 | **Add the user …?**, **Issue a grant to …?**, or **Relaunch Tau from another build** | Tau, before a system agent's call that widens access or starts a different build | **Approve**, **Decline**, **Reject…** |
+| **Open a link to …?**, **Start an email to …?**, or **Copy text to your clipboard?** | One of your agents ([Links, emails, and copied text](#links-emails-and-copied-text)) | **Approve**, which does it there and then, **Decline**, **Reject…** |
 | **Search the web from this chat?** or **Open a page on `<site>`?** | Tau, from a [private chat](./private-chats.md) | **Allow once**, **Allow this site for this chat** (pages only), **Block** |
 
-A card's first line says in plain words what it asks. The exact path and operation of a change are under a folded **Details** line. A change to check expires after 7 days without an answer, and a web card after 24 hours.
+A card's first line says in plain words what it asks. The exact path and operation of a change are under a folded **Details** line. A change to check expires after 7 days without an answer. A web card, and a card for a link, an email, or copied text, expires after 24 hours.
+
+#### Links, emails, and copied text \{#links-emails-and-copied-text}
+
+An agent can ask to open a web link in your browser, start an email in your mail app, or put text on your clipboard. The card shows the whole link or text, and nothing happens until you choose **Approve**.
+
+- It asks every time. There is no **Always allow**, and only your own yes in Tau's window counts: one given through a login or a token, or by an agent you let answer requests, does nothing.
+- An email opens in your mail app with its addresses, subject, and body filled in. You send it yourself. A link that would add a hidden copy or an attachment is refused.
+- The card says when a link goes to this computer or your own network, how many lines a text has, and when an email or a text has letters that can look like others. That last check is a best effort, so read the card before you approve.
+- A web link is shown in plain characters, so a look-alike letter in it appears as a code. A site can still send your browser on to another one.
+- A link or text that is too long to check, hides characters, or looks like it holds a key is refused before it reaches you.
+- An agent can have one link or email card and one copy card open at a time, and after one you did not approve it waits a minute before it can ask again.
+- The agent is told that it has asked. To know your answer, it has to look the request up.
+- Tau never opens a file this way and never reads your clipboard.
+
+Only your own agents can ask, and not while Tau is locked. An envoy, a private agent, a system agent, and a tool with a token or login cannot.
 
 ### Notices
 
@@ -48,6 +64,7 @@ A card's first line says in plain words what it asks. The exact path and operati
 | **Sign in to `<provider>` again** | a connection needs you to sign in ([Connect your tools](../guides/connect-your-tools.md#sign-in)) | **Sign in…**; the notice goes once you have signed in |
 | **A search was not run** or **A page on `<site>` was not opened** | a run with nobody there wanted to search or open a page | **Open Web reading**; this one arrives without an alert |
 | **Tau `<version>` is available** | a newer release of Tau is out (one notice for each version) | **Open release page**. Tau downloads and installs nothing |
+| **A link you approved didn't open**, **An email you approved didn't open**, or **Text you approved wasn't copied** | this computer did not let Tau do what you approved | copy it from the request, which is still in the Inbox |
 | News from an agent | one of your agents, or a system agent, has something to tell you | read it |
 
 Opening the Inbox marks notices as read, except security notices. News is cleared 30 days after you read it; security notices stay. When an agent gave a reason, it is quoted under "The reason given", apart from what Tau says was done.
@@ -69,7 +86,7 @@ Each open request carries an amber **Waiting on you** badge. An agent with an op
 
 **Always allow** covers a whole file folder, drive, or the vault, or one top-level item in your workspace. Replacing and deleting are allowed separately. It is not offered for deleting a whole drive, for stored keys, access tokens, permissions, agents, and conversations, or for an operation whose effect Tau cannot tell. To take it back, choose **Ask me first again** under **Always allowed** on the agent's [Agent info](./agents.md#agent-info) page.
 
-Only you answer requests to begin with. In **Settings → Access** you can let the system agents you choose, or any agent you have allowed, answer a plain yes or no for you; the answer then says who gave it and why. A yes given outside Tau's window, by a login or a full-access token, to one of Tau's own cards counts only if that setting lets others answer.
+Only you answer requests to begin with. In **Settings → Access** you can let the system agents you choose, or any agent you have allowed, answer a plain yes or no for you; the answer then says who gave it and why. A yes given outside Tau's window, by a login or a full-access token, to one of Tau's own cards counts only if that setting lets others answer, and never for a link, an email, or copied text.
 
 Your answer goes through the venue's HITL operation as the request's owner, and only while the request is still open; if it changed while you had it open, Tau asks you to refresh rather than answering a stale form.
 
@@ -81,7 +98,7 @@ When you answer one of Tau's own cards after the agent stopped waiting (allowing
 
 Requests your agents raise survive a restart, and the answer still reaches the agent. Some cards are Tau's own, waited on by the running app:
 
-- A web card, a change check, or a system agent's approval left open when Tau stopped is closed when Tau next opens, with the line "No longer needed: Tau restarted after this was asked, so the request waiting for the answer has ended and nothing was done. If it is still wanted, it will be asked again."
+- A web card, a change check, a card for a link, an email, or copied text, or a system agent's approval left open when Tau stopped is closed when Tau next opens, with the line "No longer needed: Tau restarted after this was asked, so the request waiting for the answer has ended and nothing was done. If it is still wanted, it will be asked again."
 - Notices stay. A sign-in notice is withdrawn once you have signed in, or the connection is gone.
 
 ## Notifications

@@ -117,13 +117,17 @@ Once a chat has used anything private (your files, memory, or a connected tool),
 
 ## Opening it again
 
-Tau shows a small **Welcome back** window before the main window: "Enter your passphrase to open Tau." Type it in **Passphrase** and choose **Open Tau** (or press **Enter**). The main window appears once your Home is ready. A wrong passphrase shows `That passphrase didn't work.` on that window, not in the log.
+Tau shows a small **Welcome back** window before the main window: "Enter your passphrase to open Tau." Type it in **Passphrase** and choose **Open Tau** (or press **Enter**). The main window appears once your Home is ready. A wrong passphrase shows `That passphrase didn't work.` on that window, not in the log. If a file it needs is missing or damaged, the window says that instead and how to get back in ([Troubleshooting](../help/troubleshooting.md#vault-damaged)).
 
 ### Store your passphrase \{#store-your-passphrase}
 
 The **Store my passphrase in plaintext on this computer** checkbox on the **Welcome back** window keeps your passphrase in `~/.tau/unlock.passphrase` so Tau can open without asking. It is stored as plain text, protected only by your computer account: anyone who can read files as your account can open Tau. Use it only on a computer and account you trust. Untick it at the next open to delete the file.
 
 With it stored, **Settings → General → Startup → Open Tau with my stored passphrase, without asking** opens Tau at launch without the window, and the `--unlock` flag can start Tau unattended (see the install page for your system). A stored passphrase is never included in Tau's own backups.
+
+### Change your passphrase \{#change-your-passphrase}
+
+Open **Settings → Vault** (**Vault → Passphrase** in the sidebar layout). Under **Change passphrase**, enter your current passphrase, then the new one twice, and choose **Change passphrase**. Tau does not restart, and your recovery phrase stays the same. A passphrase stored on this computer is forgotten, so tick the box again at the next open if you still want it. For what happens to your backups, see [Change your passphrase](../guides/backups-and-recovery.md#change-passphrase).
 
 ### Forgot your passphrase \{#forgot-your-passphrase}
 

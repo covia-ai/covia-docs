@@ -30,8 +30,9 @@ The first release of Tau by Covia: your own agent, on your own computer, under y
 - Your own agent with the model you choose: Anthropic, OpenAI, Grok (xAI), Gemini (Google), DeepSeek, Mistral, or OpenRouter with your own key, local models through Ollama, or the offline echo bot. **Test** checks a model and key before you rely on them.
 - Replies appear in the chat as the model writes them. One that breaks off keeps what had arrived, marked as interrupted. **Settings → General → Give up on a silent model** sets how long your agents wait for a model that sends nothing.
 - A new chat offers three things to try, and your agent can put a button in the chat that takes you to the right screen or form; nothing moves until you press it.
-- The Peers map: your Home, its users, their agents, and the peers you save. Joining the peer-to-peer network is off until you turn it on in `config.json`.
-- Setup with no account: a passphrase, an identity made from a recovery phrase only you hold, and your name. If you forget the passphrase, the recovery phrase reopens your store on this computer, with your chats, memory, and saved keys.
+- Your agent can ask to open a link in your browser, start an email in your mail app, or copy text for you to paste. A card in the Inbox shows it in full, and nothing happens until you approve it.
+- The Peers map: your Home, its users, their agents, and the peers you save, with your starting points once you have joined the peer-to-peer network. **Connect…** connects your Home to a peer by its node ID and address. Joining is off until you turn it on in `config.json`.
+- Setup with no account: a passphrase, an identity made from a recovery phrase only you hold, and your name. If you forget the passphrase, the recovery phrase reopens your store on this computer, with your chats, memory, and saved keys. You can change the passphrase in **Settings → Vault**.
 - An encrypted store in `~/.tau` for conversations, memory, skills, and saved keys, with repair at launch after a crash.
 - Agents your assistant makes to help it answer on the model you chose, without seeing the key.
 - More agents of your own from templates, each with its own instructions, notes, and chats, and memory your agents share. A private agent runs on a local model and stays on this computer.

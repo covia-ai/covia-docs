@@ -69,7 +69,7 @@ Looking at either screen runs nothing. Each action you take leaves its own job r
 - A scheduled run's record does not say a schedule started it, so it shows as whoever scheduled it.
 - A time range can, rarely, include a job created just before it.
 - Per-job signatures and Verify are not available yet. The record is ordered, timestamped, and attributed; no individual job carries a signature or receipt.
-- **Left this computer** does not list a finished subgoal's calls, a bot's replies, or what Tau itself sends, such as connection tests and sign-ins.
+- **Left this computer** does not list a finished subgoal's calls, a bot's replies, a link you approve for an agent (it opens in your own browser, and its card stays in the Inbox), or what Tau itself sends, such as connection tests and sign-ins. On the P2P network, it lists each [**Connect…**](../reference/screens-and-settings.md#connect-to-a-peer) you confirm, and no other traffic.
 - The **Record** tab beside a chat is not available yet; use the Record and Jobs screens.
 
 ## Related

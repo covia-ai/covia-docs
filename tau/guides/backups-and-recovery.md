@@ -60,7 +60,7 @@ So opening a backup takes your passphrase or your recovery phrase, as the store 
 
 Where the file system has owner permissions (macOS and Linux), the `backups/` folder, each backup's folder, and every file in it can be read by you alone. On Windows they follow your user account's own access rules.
 
-Each backup's `identity.enc` stays under the passphrase it was taken with. If you set a new passphrase (see [Forgotten passphrase](#forgotten-passphrase)), an older backup still opens with the old one. If the old passphrase may be known to someone else, delete the backups: **Settings → General**, under **Data store**, **Delete backups…** removes every backup after asking ("This can't be undone.").
+Each backup's `identity.enc` stays under the passphrase it was taken with. If you [change your passphrase](#change-passphrase) or [recover with your phrase](#forgotten-passphrase), an older backup still opens with the old one. If the old passphrase may be known to someone else, delete the backups: **Settings → General**, under **Data store**, **Delete backups…** removes every backup after asking ("This can't be undone."). If another program has a backup's files open, Tau says how many it could not delete. One left in part holds a `PARTLY-DELETED.txt` file and can't be restored; Tau tries it again at the next backup.
 
 Not in backups: `skills/`, `files/`, and `code/`. They sit outside the store as plain files. Copy them yourself if they matter.
 
@@ -101,6 +101,24 @@ To be stopped instead, set `"repairStore": false`. The launch then ends with: `T
 
 If Tau was stopped part-way through compacting its store, it refuses to open it ("Tau was stopped part-way through compacting its data store, and can't open it until that is put right by hand.") Your data is still in the store. Keep every `venue.etch` file as it is and ask for help; see [Troubleshooting](../help/troubleshooting.md#interrupted-compaction).
 
+## Change your passphrase \{#change-passphrase}
+
+You need your current passphrase. If you have forgotten it, use your recovery phrase [instead](#forgotten-passphrase).
+
+1. Open **Settings → Vault** (**Vault → Passphrase** in the sidebar layout).
+2. Under **Change passphrase**, enter your **Current passphrase**, then the **New passphrase**, and the same again in **New passphrase again**. It must be at least 8 characters.
+3. Choose **Change passphrase**. Tau says `Passphrase changed. Use the new one from now on.`
+
+Nothing restarts. If the change fails, or the computer stops part-way, either the old passphrase or the new one opens Tau.
+
+| | After the change |
+|---|---|
+| Your recovery phrase, identity, conversations, and keys | the same |
+| Access tokens and logins | still work. If someone else has used your passphrase, revoke them in **Settings → Access** |
+| A passphrase stored on this computer | forgotten, and so is opening Tau without asking. Store the new one at the next open if you want that |
+| Backups | each still opens with the passphrase it was made under. Tau tells you how many there are |
+| A folder kept from an older install (`~/.brightside-before-tau`) | still opens with the passphrase it had, which may be stored in it. Tau names the folder; delete it once you no longer need it |
+
 ## Forgotten passphrase
 
 1. On the window that asks for your passphrase, choose **Forgot passphrase?**.
@@ -108,9 +126,20 @@ If Tau was stopped part-way through compacting its store, it refuses to open it 
 
 The **Recover Tau** window says the phrase reopens your chats, memory, and saved API keys as they are.
 
-Tau checks the phrase against the store in your data folder before it changes anything. Only then does it write a new `identity.enc` and clear any remembered passphrase. Your conversations, memory, skills, and provider keys come back with the store. A valid phrase for a different identity is refused when a store is present.
+Tau checks the phrase against the store in your data folder before it changes anything. Only then does it write a new `identity.enc`, and after that clear any remembered passphrase and the kept logins for local tools. Your conversations, memory, skills, and provider keys come back with the store. A valid phrase for a different identity is refused when a store is present.
 
 Backups made before the recovery still open with the old passphrase. If you are recovering because someone else may know it, use **Delete backups…** under **Settings → General → Data store** afterwards.
+
+## Missing or damaged files \{#damaged-files}
+
+`identity.enc` and `vault.salt` work as a pair. If `vault.salt` is missing, or either file is damaged, no passphrase can open Tau, and the **Welcome back** window says so. There are two ways back:
+
+- **From a backup.** Quit Tau and copy both files from the same backup into the data folder. Tau then opens with the passphrase that backup was made under.
+- **With your recovery phrase.** Choose **Forgot passphrase?** and follow the steps above. Tau makes a new `vault.salt` if it needs one, and keeps a damaged one as `vault.salt.damaged`.
+
+If `identity.enc` is gone altogether, Tau starts as a new install. Quit and put the pair back from a backup, or choose **Import an existing recovery phrase** and enter your phrase: it opens the store that is already there.
+
+Tau notices a file that is the wrong size. One that is the right size but holds something else looks the same as a wrong passphrase. If you are sure of your passphrase and it is refused, try the pair from a backup.
 
 ## Start again
 
@@ -131,6 +160,8 @@ Remove the folder only if you have a copy of anything you want to keep: without 
 | `Couldn't back up.` followed by a file error | Check free disk space and that you can write to the data folder. |
 | `This data store was written by a newer Tau. Nothing was changed: start the newer Tau to open it.` | Start the newer build, or restore a backup made before the upgrade. |
 | `Tau couldn't repair its data store:` followed by a reason | The repair failed. Keep every `venue.etch` file, restore a backup, or ask for help. |
+| `Part of the vault is missing or damaged, so no passphrase can open it.` | See [Missing or damaged files](#damaged-files). |
+| Tau `couldn't delete` one or more backups | Another program may have a file there open. Close it, then try again. |
 | A restored backup will not open with your passphrase | It holds the `identity.enc` from when it was taken, under the passphrase you had then. Use that passphrase, or your recovery phrase. |
 
 More fixes: [Troubleshooting](../help/troubleshooting.md).
