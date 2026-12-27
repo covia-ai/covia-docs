@@ -1,0 +1,9 @@
+{
+  "label": "Get started",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "title": "Get started",
+    "description": "Install Tau by Covia on macOS, Windows, or Linux, or build it from source, then set it up and get a first reply."
+  }
+}

@@ -68,7 +68,8 @@ const config: Config = {
       {
         hashed: true,
         indexBlog: false,
-        docsRouteBasePath: '/docs',
+        docsRouteBasePath: ['/docs', '/tau'],
+        docsDir: ['docs', 'tau'],
         highlightSearchTermsOnTargetPage: true,
       },
     ],
@@ -83,6 +84,19 @@ const config: Config = {
   // src/pages/index.tsx instead, so it also works in the dev server.
   plugins: [
     [
+      // Tau by Covia has its own docs section at /tau, with its own sidebar,
+      // so it can be versioned and exported to llms files on its own.
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'tau',
+        path: 'tau',
+        routeBasePath: 'tau',
+        sidebarPath: './sidebarsTau.ts',
+        showLastUpdateTime: true,
+        editUrl: 'https://github.com/covia-ai/covia-docs/tree/develop/',
+      },
+    ],
+    [
       '@docusaurus/plugin-client-redirects',
       {
         redirects: [
@@ -93,6 +107,18 @@ const config: Config = {
           { from: ['/docs/category/sdk'], to: '/docs/user-guide/sdk/' },
           { from: ['/docs/category/agents'], to: '/docs/user-guide/agents/' },
           { from: ['/docs/category/adapters'], to: '/docs/user-guide/adapters/' },
+          // Tau topic links the Tau app and tau.covia.ai open
+          // (docs.covia.ai/tau/<topic>): keep each one landing on its page.
+          { from: '/tau/quickstart', to: '/tau/get-started/first-run' },
+          { from: '/tau/connect-your-tools', to: '/tau/guides/connect-claude-code' },
+          { from: '/tau/rooms', to: '/tau/concepts/rooms' },
+          { from: '/tau/write-a-skill', to: '/tau/guides/write-a-skill' },
+          { from: '/tau/inbox', to: '/tau/concepts/inbox' },
+          { from: '/tau/record', to: '/tau/concepts/record-and-jobs' },
+          { from: '/tau/security-model', to: '/tau/concepts/security-model' },
+          { from: '/tau/models-and-keys', to: '/tau/guides/models-and-keys' },
+          { from: '/tau/troubleshooting', to: '/tau/help/troubleshooting' },
+          { from: '/tau/terms', to: '/tau/concepts/terms' },
         ],
       },
     ],
@@ -123,6 +149,36 @@ const config: Config = {
           'user-guide/mcp/*',
           'operator-guide/*',
           'protocol/*',
+        ],
+        includeUnmatchedLast: true,
+        ignoreFiles: ['tau/**'],
+      },
+    ],
+    [
+      // Tau's own llms files: /tau/llms.txt (an index) and
+      // /tau/llms-full.txt (every Tau page in one file).
+      'docusaurus-plugin-llms',
+      {
+        id: 'llms-tau',
+        docsDir: 'tau',
+        generateLLMsTxt: true,
+        generateLLMsFullTxt: true,
+        generateMarkdownFiles: true,
+        llmsTxtFilename: 'tau/llms.txt',
+        llmsFullTxtFilename: 'tau/llms-full.txt',
+        title: 'Tau by Covia',
+        description:
+          'Tau by Covia is a desktop app that runs your own agent on your computer, inside a Covia venue it embeds. These docs cover installing it, connecting your platforms and MCP servers with each key bound to its own platform, giving coding agents and other MCP clients scoped, expiring tokens, the Inbox where changes wait for you, what has left your computer, skills, rooms, backups, and the reference for its configuration, operations, endpoints, and files.',
+        includeOrder: [
+          '**/tau/index.md',
+          'index.md',
+          'get-started/first-run.md',
+          'get-started/**',
+          'concepts/**',
+          'guides/**',
+          'build-on-tau/**',
+          'reference/**',
+          'help/**',
         ],
         includeUnmatchedLast: true,
       },
@@ -216,6 +272,13 @@ const config: Config = {
           sidebarId: 'protocolSidebar',
           position: 'left',
           label: 'Protocol',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'tauSidebar',
+          docsPluginId: 'tau',
+          position: 'left',
+          label: 'Tau',
         },
 
         {

@@ -81,3 +81,17 @@
   background-color: #F5F5F9; /* Covia Light Gray */
   color: #1E2642;            /* Covia Dark Navy */
 }
+
+/* Tau pages: copy or open the page as Markdown (src/theme/DocItem/Footer) */
+.tau-page-markdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.tau-page-markdown__status {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}

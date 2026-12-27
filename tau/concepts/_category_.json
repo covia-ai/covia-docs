@@ -1,0 +1,9 @@
+{
+  "label": "Concepts",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "title": "Concepts",
+    "description": "What Tau by Covia is made of: your agent, your Home (venue), agents, chats, rooms, the Inbox, the Record, skills, identity, permissions, and the security model."
+  }
+}

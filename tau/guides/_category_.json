@@ -1,0 +1,9 @@
+{
+  "label": "Guides",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "title": "Guides",
+    "description": "One task per page: connect a coding agent or another MCP client, write a skill, bring outside agents into rooms, set up models, keep backups, and reach Tau from another computer."
+  }
+}

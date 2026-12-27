@@ -1,0 +1,9 @@
+{
+  "label": "Reference",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "title": "Reference",
+    "description": "Exact facts about Tau by Covia: config.json, command-line flags, environment variables, operations, the MCP endpoint, the HTTP API, file locations, keyboard shortcuts, screens and settings, and token presets."
+  }
+}
